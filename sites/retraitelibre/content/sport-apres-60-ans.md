@@ -5,7 +5,7 @@ description: "Découvrez les meilleurs sports après 60 ans, leurs bienfaits pou
 category: "profiter"
 date: 2026-01-13
 image: "../photos/sport-apres-60-ans.jpg"
-imageAlt: ""
+imageAlt: "Randonneur avec sac à dos et bâton de marche face à un lac de montagne"
 ---
 
 Passer le cap des 60 ans ne signifie pas qu’il faut renoncer à l’activité physique. Au contraire, pratiquer un **sport après 60 ans** est essentiel pour préserver sa santé, son autonomie et son bien-être. Cette étape de la vie est idéale pour découvrir de nouvelles disciplines ou redécouvrir le plaisir de bouger à son rythme. La pratique régulière d’un sport adapté permet de ralentir les effets du vieillissement, d’améliorer la condition physique et mentale, et de conserver une qualité de vie optimale.

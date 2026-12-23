@@ -10,12 +10,19 @@
     "seoTitre": "Retraite Libre : guides pratiques pour préparer et vivre sa retraite",
     "description": "Épargne, crédit après 60 ans, succession, voyages, logement : des guides clairs pour préparer votre retraite et en profiter.",
     "aproposTitre": "Un média indépendant, sans jargon",
-    "aproposTexte": "Retraite Libre s’adresse à celles et ceux qui veulent faire leurs propres choix : comprendre avant de signer, comparer avant de placer, et garder du temps pour le reste."
+    "aproposTexte": "Retraite Libre s’adresse à celles et ceux qui veulent faire leurs propres choix : comprendre avant de signer, comparer avant de placer, et garder du temps pour le reste.",
+    "imageAlt": "Couple de dos sous un parasol, face à la mer"
   },
   "blog": {
     "titre": "Que cherchez-vous ?",
     "aide": "Un mot suffit : prêt, voyage, fauteuil…",
     "description": "Tous les guides de Retraite Libre : épargne, crédit, succession, voyages, santé et logement. Cherchez par sujet ou par mot-clé."
+  },
+  "contact": {
+    "bouton": "Nous contacter",
+    "court": "Contact",
+    "titre": "Une question sur ce sujet ?",
+    "texte": "Un point n’est pas clair, ou une information a changé ? Écrivez à la rédaction."
   },
   "note": "Ce guide donne une information générale. Avant de vous engager, vérifiez les montants en vigueur et parlez-en à un notaire, à votre banque ou à un conseiller agréé.",
   "editeur": {

@@ -5,7 +5,7 @@ description: "Découvrez tout ce qu'il faut savoir sur le prêt immobilier pour 
 category: "investissement"
 date: 2025-11-07
 image: "../photos/pret-immobilier-senior.jpg"
-imageAlt: ""
+imageAlt: "Main tenant des clés de maison devant un escalier"
 ---
 
 La retraite rime souvent avec liberté, projets personnels et nouveaux choix de vie. Pour de nombreux seniors, cela peut inclure l’achat d’une résidence principale adaptée, d’une maison secondaire ou encore un investissement locatif. Contrairement aux idées reçues, il est possible d’obtenir un prêt immobilier même après 60 ou 70 ans. La clé est de comprendre les règles, de préparer un dossier solide et de connaître toutes les solutions adaptées aux seniors.

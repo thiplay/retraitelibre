@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import site from '@site/site.json';
 export type Article = CollectionEntry<'articles'>;
-type Rubrique = { nom: string; question: string; intro: string; couleur: string; note: boolean; groupes: { titre: string; slugs: string[] }[] };
+type Rubrique = { nom: string; question: string; intro: string; couleur: string; note: boolean; action?: { titre: string; texte: string; bouton: string; lien: string }; groupes: { titre: string; slugs: string[] }[] };
 export const SITE = site;
 export const RUBRIQUES = site.rubriques as Record<string, Rubrique>;
 export const EDITEUR = site.editeur as Record<string, string | null>;

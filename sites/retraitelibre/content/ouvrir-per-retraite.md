@@ -5,7 +5,7 @@ description: "Découvrez comment ouvrir un PER à la retraite pour optimiser vot
 category: "epargner"
 date: 2025-11-07
 image: "../photos/ouvrir-per-retraite.jpg"
-imageAlt: ""
+imageAlt: "Personne prenant des notes, une calculatrice à la main"
 faq:
   - q: "Quelle est la fiscalité du Plan d'Épargne Retraite (PER) ?"
     a: "La fiscalité est un aspect crucial à considérer lors de l'ouverture d'un PER. Les versements effectués sur un PER sont déductibles de votre revenu imposable, ce qui peut réduire votre impôt sur le revenu.Lors de la sortie du PER, les sommes récupérées sont soumises à l'impôt sur le revenu. Vous avez le choix entre une imposition au barème progressif ou un prélèvement forfaitaire unique.En plus de la déduction des versements, le PER permet également de bénéficier d'une exonération de droits de succession dans certaines conditions, ce qui en fait un outil intéressant pour la transmission de patrimoine.En conclusion, le PER offre des avantages fiscaux significatifs pour la préparation de votre retraite."

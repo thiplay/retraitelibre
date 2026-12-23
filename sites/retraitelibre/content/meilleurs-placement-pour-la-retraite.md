@@ -5,7 +5,7 @@ description: "Découvrez les meilleurs placements pour votre retraite et apprene
 category: "epargner"
 date: 2025-07-25
 image: "../photos/meilleurs-placement-pour-la-retraite.jpg"
-imageAlt: ""
+imageAlt: "Mains versant de la terre dans des petits pots de semis"
 ---
 
 Préparer sa retraite est une étape essentielle pour garantir son bien-être et son indépendance financière une fois que l’on cesse de travailler. Entre la baisse des revenus, l’allongement de l’espérance de vie et l’inflation, il est primordial d’anticiper cette période avec une stratégie d’épargne et d’investissement adaptée. Heureusement, il existe de nombreuses solutions pour constituer un complément de revenu et vivre sa retraite sereinement. Cet article vous guide à travers les meilleures options d’investissement pour assurer votre avenir.

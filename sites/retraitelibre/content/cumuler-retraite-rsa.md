@@ -5,7 +5,7 @@ description: "Découvrez si le cumul de retraite et RSA est possible, ainsi que 
 category: "epargner"
 date: 2026-01-13
 image: "../photos/cumuler-retraite-rsa.jpg"
-imageAlt: ""
+imageAlt: "Pièces en euros sorties d’un bocal en verre"
 ---
 
 Les retraités peuvent-ils bénéficier du **Revenu de Solidarité Active (RSA)** en plus de leur pension de retraite ? Cette question est essentielle pour de nombreux seniors, notamment ceux qui n’ont pas cotisé suffisamment au cours de leur carrière ou qui disposent d’une pension de retraite insuffisante. Le RSA est une aide sociale qui garantit un revenu minimum, mais ses conditions d’attribution et son cumul avec d’autres revenus peuvent prêter à confusion. Découvrons les critères, les plafonds et l’impact de cette aide sur le quotidien des retraités.

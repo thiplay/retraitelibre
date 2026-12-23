@@ -5,7 +5,7 @@ description: "Découvrez le prêt viager hypothécaire : une solution pour obten
 category: "investissement"
 date: 2025-11-07
 image: "../photos/pret-viager-hypothecaire.jpg"
-imageAlt: ""
+imageAlt: "Maison ancienne en pierre au toit d’ardoise, entourée d’un jardin"
 ---
 
 Le **prêt viager hypothécaire** est un dispositif de financement innovant destiné aux propriétaires souhaitant mobiliser leur patrimoine immobilier tout en conservant la jouissance de leur logement. Il se situe entre la vente en viager et le prêt hypothécaire classique, offrant aux seniors une solution pour disposer de liquidités sans s’endetter de manière traditionnelle.

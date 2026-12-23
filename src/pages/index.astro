@@ -10,7 +10,7 @@ const og = await getImage({ src: accueil, width: 1200, height: 630, fit: 'cover'
 <Base title={SITE.accueil.seoTitre} description={SITE.accueil.description} image={og.src} jsonld={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nom, url: SITE.url, inLanguage: 'fr' }]}>
 <div class="hero"><div class="w duo">
   <div><h1>{SITE.accueil.titre}</h1><p class="chapo">{SITE.accueil.intro}</p></div>
-  <Image src={accueil} alt="" widths={[600, 1000, 1500]} sizes="(max-width:900px) 100vw, 620px" width={1500} height={1000} fit="cover" loading="eager" fetchpriority="high" quality={72} />
+  <Image src={accueil} alt={SITE.accueil.imageAlt} widths={[600, 1000, 1500]} sizes="(max-width:900px) 100vw, 620px" width={1500} height={1000} fit="cover" loading="eager" fetchpriority="high" quality={72} />
 </div></div>
 <nav class="w portes" aria-label="Choisir un sujet">{Object.entries(RUBRIQUES).map(([s, r]) => <a href={`/${s}`} style={`--c:${r.couleur}`}><span class="q">{r.question}</span><span class="n">{r.nom}</span></a>)}</nav>
 <section class="w sec"><div class="ligne"><h2>Les derniers guides</h2><a href="/blog">Voir les {liste.length} guides</a></div><div class="grille">{liste.slice(0, 6).map((a) => <Carte a={a} />)}</div></section>

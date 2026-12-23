@@ -12,6 +12,8 @@ const liste = await articlesPublies();
 <div class="w sec"><p class="meta" id="n" aria-live="polite">{liste.length} guides</p><div class="grille">{liste.map((a) => <Carte a={a} niveau="h2" />)}</div></div>
 </Base>
 <script>
+  // Arrivée depuis « Rechercher » : le curseur est déjà dans le champ.
+  if (location.hash === '#q') document.getElementById('q')!.focus();
   const q = document.querySelector<HTMLInputElement>('#q')!, n = document.getElementById('n')!, cartes = [...document.querySelectorAll<HTMLElement>('.carte')], bs = [...document.querySelectorAll<HTMLButtonElement>('[data-f]')];
   const net = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); let f = '';
   const maj = () => { let c = 0; const mots = net(q.value).split(/\s+/).filter(Boolean); cartes.forEach((k) => { const ok = (!f || k.dataset.rubrique === f) && mots.every((m) => net(k.dataset.texte!).includes(m)); k.hidden = !ok; if (ok) c++; }); n.textContent = c ? `${c} guide${c > 1 ? 's' : ''}` : 'Aucun guide ne correspond. Essayez un mot plus court ou une autre rubrique.'; };

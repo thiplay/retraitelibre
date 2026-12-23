@@ -5,7 +5,7 @@ description: "Découvrez comment organiser votre succession, réduire les droits
 category: "transmettre"
 date: 2025-11-14
 image: "../photos/ancitiper-transmission-patrimoine.jpg"
-imageAlt: ""
+imageAlt: "Main d’un bébé posée sur celle d’une personne âgée"
 ---
 
 Transmettre son patrimoine n’est pas une démarche à improviser. Qu’il s’agisse de biens immobiliers, de placements financiers ou d’autres actifs, anticiper cette transmission permet de protéger ses héritiers, de réduire les droits de succession et de préserver sa qualité de vie. Cet article détaille les principales solutions disponibles et les bonnes pratiques pour organiser votre succession efficacement.

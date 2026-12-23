@@ -5,7 +5,7 @@ description: "Emprunter après 70 ans peut sembler difficile. Découvrez nos con
 category: "investissement"
 date: 2026-01-13
 image: "../photos/emprunter-apres-70-ans.jpg"
-imageAlt: ""
+imageAlt: "Couple âgé regardant un ordinateur portable sur un canapé"
 ---
 
 ## Comprendre la situation financière des seniors

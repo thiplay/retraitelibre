@@ -5,7 +5,7 @@ description: "Découvrez nos conseils pour maintenir le lien social, rompre la s
 category: "profiter"
 date: 2026-01-13
 image: "../photos/isolement-personnes-ages.jpg"
-imageAlt: ""
+imageAlt: "Personnes âgées discutant et souriant autour d’une boisson"
 ---
 
 La vie sociale est essentielle à tous les âges, mais elle prend une importance particulière à mesure que l’on vieillit. L’isolement peut avoir un impact réel sur le bien-être physique et mental des seniors. Heureusement, il existe de nombreuses solutions pour maintenir le lien social et préserver sa qualité de vie.

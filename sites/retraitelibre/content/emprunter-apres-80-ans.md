@@ -5,7 +5,7 @@ description: "Découvrez comment emprunter après 80 ans avec des conseils prati
 category: "investissement"
 date: 2026-01-13
 image: "../photos/emprunter-apres-80-ans.jpg"
-imageAlt: ""
+imageAlt: "Homme âgé écrivant sur une feuille à table"
 ---
 
 Passé 80 ans, il est tout à fait légitime d’avoir des projets nécessitant un financement : améliorer son logement, faire face à des dépenses imprévues, ou encore aider ses proches. Contrairement aux idées reçues, il est possible d’emprunter à cet âge. Ce guide a pour but de vous accompagner pas à pas, avec bienveillance et clarté, pour comprendre vos options et prendre les bonnes décisions.

@@ -5,7 +5,7 @@ description: "Découvrez comment la prévoyance retraite permet de protéger vos
 category: "epargner"
 date: 2025-11-07
 image: "../photos/prevoyance-retraite.jpg"
-imageAlt: ""
+imageAlt: "Deux personnes âgées assises sur un banc au bord de l’eau"
 ---
 
 Partir à la retraite n’est pas seulement une étape administrative ou un changement de rythme de vie : c’est aussi le moment où certains risques deviennent plus visibles. Même si votre situation financière est stable et que vos besoins ne changent pas drastiquement, la fin de la couverture prévoyance de votre entreprise peut laisser un vide important. La **prévoyance retraite** est alors un outil essentiel pour se protéger et protéger sa famille contre l’incertitude, qu’il s’agisse d’un accident, d’une maladie grave, d’une perte d’autonomie ou du décès prématuré.

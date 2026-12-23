@@ -5,7 +5,7 @@ description: "Découvrez des stratégies efficaces pour transmettre un bien immo
 category: "transmettre"
 date: 2025-07-25
 image: "../photos/transmettre-patrimoine-enfants.jpg"
-imageAlt: ""
+imageAlt: "Famille de plusieurs générations réunie dans le jardin d’une maison"
 ---
 
 Transmettre un bien immobilier à ses enfants est un projet à la fois personnel, familial et patrimonial. Ce geste peut répondre à différentes intentions : anticiper sa succession, aider ses enfants à se loger, répartir équitablement un patrimoine, ou tout simplement faire les choses à son rythme, de son vivant. Mais pour que la transmission se passe dans de bonnes conditions, mieux vaut connaître les règles, les choix possibles, et les conséquences fiscales.

@@ -5,7 +5,7 @@ description: "Découvrez comment réduire les droits de succession et transmettr
 category: "transmettre"
 date: 2025-11-07
 image: "../photos/optimiser-succession.jpg"
-imageAlt: ""
+imageAlt: "Mains tenant un album de photos de famille en noir et blanc"
 ---
 
 La succession peut être source de stress pour vos héritiers, tant sur le plan émotionnel que financier. Heureusement, il existe des solutions légales pour **réduire les droits de succession** et transmettre votre patrimoine dans les meilleures conditions. Ce guide complet vous explique tout ce que vous devez savoir, avec des conseils pratiques et des stratégies éprouvées.

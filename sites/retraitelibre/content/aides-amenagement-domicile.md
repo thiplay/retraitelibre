@@ -5,7 +5,7 @@ description: "Ma Prime Adapt’, CNAV, APA… Tour d’horizon 2025 des aides po
 category: "amenager"
 date: 2025-11-07
 image: "../photos/aides-amenagement-domicile.jpg"
-imageAlt: ""
+imageAlt: "Salle de bain adaptée avec barres d’appui et douche de plain-pied"
 ---
 
 Avec l’âge, notre logement peut devenir moins fonctionnel, voire dangereux. Adapter son domicile permet de prévenir les chutes, de rester autonome plus longtemps, et de continuer à vivre chez soi dans de bonnes conditions. Ce guide passe en revue toutes les aides existantes pour financer ces travaux, en s’adressant directement aux retraités et seniors.

@@ -8,7 +8,8 @@ export async function getStaticPaths() { return (await articlesPublies()).map((a
 const { a } = Astro.props;
 const d = a.data, r = RUBRIQUES[d.category];
 const { Content, headings } = await render(a);
-const h2 = headings.filter((h) => h.depth === 2);
+const h2 = headings.filter((h) => h.depth === 2 && !/^(conclusion|en résumé)/i.test(h.text));
+const action = r.action ?? { ...SITE.contact, lien: '/contact' };
 const tous = await articlesPublies();
 const groupe = r.groupes.find((g) => g.slugs.includes(a.id))?.slugs ?? [];
 const suite = tous.filter((x) => x.id !== a.id && x.data.category === d.category).sort((x, y) => Number(groupe.includes(y.id)) - Number(groupe.includes(x.id))).slice(0, 3);
@@ -33,7 +34,7 @@ const ld: object[] = [
   <div class="w corps">
     <aside class="cote">
       <div class="outils"><button class="btn clair taille" aria-pressed="false">Agrandir le texte</button></div>
-      {h2.length > 3 && <details class="sommaire" open><summary>Dans ce guide</summary><ol>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+      {h2.length > 3 && <nav aria-label="Sur cette page"><p class="titre-som" aria-hidden="true">Sur cette page</p><details class="sommaire" id="sommaire" open><summary>Sur cette page</summary><ol>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details></nav>}
     </aside>
     <div class="lecture">
       {d.essentiel && <section class="essentiel"><h2>L’essentiel</h2><ul>{d.essentiel.map((e) => <li>{e}</li>)}</ul></section>}
@@ -42,6 +43,7 @@ const ld: object[] = [
       {d.faq && <section class="faq"><h2>Questions fréquentes</h2>{d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>}
       {d.sources && <section class="faq"><h2>Sources</h2><ul>{d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul></section>}
       {r.note && <p class="note"><strong>Bon à savoir.</strong> {SITE.note}</p>}
+      {!d.offre && <aside class="action"><h2>{action.titre}</h2><p>{action.texte}</p><a class="btn" href={action.lien}>{action.bouton}</a></aside>}
     </div>
   </div>
 </article>
@@ -53,9 +55,13 @@ const ld: object[] = [
   maj(); t.addEventListener('click', () => { const g = root.classList.toggle('grand'); try { g ? localStorage.setItem('grand', '1') : localStorage.removeItem('grand'); } catch {} maj(); });
   const s = document.querySelector<HTMLDetailsElement>('.sommaire');
   if (s) {
-  if (matchMedia('(max-width:900px)').matches) s.open = false;
+  // Replié sur mobile, toujours ouvert sur ordinateur (y compris après rotation ou redimensionnement).
+  const petit = matchMedia('(max-width:900px)'), regler = () => { s.open = !petit.matches; };
+  regler(); petit.addEventListener('change', regler);
+  // Mobile : un retour au sommaire avant chaque nouvelle section, à partir de la deuxième.
+  document.querySelectorAll('.prose h2').forEach((h, i) => { if (i < 1) return; const p = document.createElement('p'); p.className = 'retour'; const l = document.createElement('a'); l.href = '#sommaire'; l.textContent = 'Retour au sommaire'; l.addEventListener('click', () => { s.open = true; }); p.append(l); h.before(p); });
   const liens = new Map([...s.querySelectorAll('a')].map((l) => [decodeURIComponent(l.hash.slice(1)), l]));
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { liens.forEach((l) => l.removeAttribute('aria-current')); liens.get(e.target.id)?.setAttribute('aria-current', 'true'); } }), { rootMargin: '0px 0px -70% 0px' });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && liens.has(e.target.id)) { liens.forEach((l) => l.removeAttribute('aria-current')); liens.get(e.target.id)?.setAttribute('aria-current', 'true'); } }), { rootMargin: '0px 0px -70% 0px' });
   document.querySelectorAll('.prose h2').forEach((h) => io.observe(h));
   }
 </script>
@@ -65,15 +71,17 @@ const ld: object[] = [
 .photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);margin-bottom:-3.5rem}
 .corps{display:grid;grid-template-columns:270px minmax(0,36rem);gap:clamp(2rem,6vw,5.5rem);padding-block:5.5rem 3rem}
 .cote{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;padding:4px}
-.outils{margin-bottom:1.25rem}.sommaire summary{font:700 1.1rem var(--titre);cursor:pointer;padding:.4rem 0}
+.outils{margin-bottom:1.25rem}.titre-som{font:700 1.1rem var(--titre);margin:0;padding:.4rem 0}.sommaire summary{display:none;font:700 1.1rem var(--titre);cursor:pointer;padding:.4rem 0}
 .sommaire ol{list-style:none;margin:.4rem 0 0;padding:0}.sommaire a{display:block;padding:.45rem .8rem;color:var(--lien);font-size:.94rem;line-height:1.35;border-radius:10px}.sommaire a:hover{background:var(--brume)}.sommaire a[aria-current]{background:var(--c);color:var(--encre)}
 .essentiel{background:var(--brume);border-radius:var(--r);padding:1.5rem 1.6rem;margin-bottom:2.25rem}.essentiel h2{font-size:1.3rem;margin-bottom:.7rem}.essentiel ul{margin:0;padding-left:1.2rem}.essentiel li+li{margin-top:.5rem}
 .prose{font-size:1.06rem}.prose :global(>p:first-child){font-size:1.2rem;line-height:1.55}
 .prose :global(h2){margin:3rem 0 1rem}.prose :global(h3){margin:2rem 0 .7rem}.prose :global(li){margin-bottom:.55rem}.prose :global(ul),.prose :global(ol){padding-left:1.3rem;margin:0 0 1.3rem}.prose :global(li::marker){color:var(--lien);font-weight:700}
 .prose :global(table){display:block;overflow-x:auto;border-collapse:collapse;margin:1.5rem 0;font-size:.98rem}.prose :global(th){text-align:left;background:var(--c)}.prose :global(th),.prose :global(td){padding:.75rem .9rem;border-bottom:1px solid var(--trait);vertical-align:top}
+.prose :global(.retour){display:none}
+.action{margin-top:2rem;padding:1.6rem;background:var(--c);border-radius:var(--r)}.action h2{font-size:1.4rem;margin-bottom:.6rem}
 .faq{margin-top:3rem}.faq h2{margin-bottom:1rem}.faq details{border-top:1px solid var(--trait)}.faq summary{padding:1rem 0;font-weight:700;cursor:pointer}
 .offre{margin-top:3rem;padding:1.5rem;border:2px solid var(--encre);border-radius:var(--r)}.offre h2{font-size:1.4rem;margin-bottom:.6rem}.sponso{background:#fff}
 .note{margin:3rem 0 0;padding:1.2rem 1.4rem;background:var(--brume);border-radius:var(--r);font-size:.96rem}
 .suite{background:var(--brume)}.suite h2{margin-bottom:1.75rem}.tout{margin:2.25rem 0 0}
-@media(max-width:900px){.duo{grid-template-columns:1fr;gap:0}.intro{padding-bottom:1.5rem}.photo{aspect-ratio:3/2}.corps{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:5rem}.cote{position:static;max-height:none}.sommaire{background:var(--brume);border-radius:var(--r);padding:.6rem 1.1rem}.sommaire a{padding:.65rem 0;color:var(--encre)}.sommaire a[aria-current]{background:none}}
+@media(max-width:900px){.duo{grid-template-columns:1fr;gap:0}.intro{padding-bottom:1.5rem}.photo{aspect-ratio:3/2}.corps{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:5rem}.cote{position:static;max-height:none}.titre-som{display:none}.sommaire summary{display:list-item;padding:.6rem 0}.prose :global(.retour){display:block;margin:1.75rem 0 0}.prose :global(.retour a){display:inline-block;padding:.6rem 0}.prose :global(.retour + h2){margin-top:1.25rem}.sommaire{background:var(--brume);border-radius:var(--r);padding:.6rem 1.1rem}.sommaire a{padding:.65rem 0;color:var(--encre)}.sommaire a[aria-current]{background:none}}
 </style>

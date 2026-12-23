@@ -5,7 +5,7 @@ description: "Découvrez les différences entre PEL et PER pour choisir le meill
 category: "epargner"
 date: 2025-07-25
 image: "../photos/pel-ou-per.jpg"
-imageAlt: ""
+imageAlt: "Tirelire cochon rouge à pois blancs sur une table en bois"
 ---
 
 Entre préparer un projet immobilier ou anticiper sa retraite, choisir entre le Plan Épargne Logement (PEL) et le Plan Épargne Retraite (PER) peut vite devenir un casse-tête. Ces deux dispositifs d’épargne réglementés répondent à des objectifs différents, mais peuvent parfois se chevaucher dans leur utilité. Dans un contexte économique incertain, bien comprendre leurs atouts, leurs limites et leurs conditions d’utilisation est essentiel pour faire le bon choix. Voici un comparatif complet pour vous aider à y voir plus clair.

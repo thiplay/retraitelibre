@@ -29,17 +29,18 @@ const url = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), SITE.url).href
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header><div class="w barre">
   <a class="logo" href="/"><Image src={logo} alt="" width={36} loading="eager" />{SITE.nom}</a>
+  <a class="btn contact" href="/contact"><span class="long">{SITE.contact.bouton}</span><span class="court">{SITE.contact.court}</span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Rubriques">
     {Object.entries(RUBRIQUES).map(([s, r]) => <a href={`/${s}`} aria-current={path === `/${s}` ? 'page' : undefined} style={`--c:${r.couleur}`}>{r.nom}</a>)}
-    <a href="/blog" aria-current={path === '/blog' ? 'page' : undefined}>Tous les guides</a>
+    <a class="chercher" href="/blog#q" aria-current={path === '/blog' ? 'page' : undefined}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>Rechercher</a>
   </nav>
 </div></header>
 <main id="contenu"><slot /></main>
 <footer><div class="w pied">
   <div><strong class="nom">{SITE.nom}</strong><p>{SITE.baseline}</p></div>
   <nav aria-label="Rubriques, bas de page">{Object.entries(RUBRIQUES).map(([s, r]) => <a href={`/${s}`}>{r.nom}</a>)}</nav>
-  <nav aria-label="Informations"><a href="/a-propos-de-nous">À propos</a><a href="/contact">Contact</a><a href="/mentions-legales">Mentions légales</a><a href="/cookies">Cookies</a>{SITE.ga4 && <button type="button" data-choix>Gérer les cookies</button>}</nav>
+  <nav aria-label="Informations"><a href="/blog">Tous les guides</a><a href="/a-propos-de-nous">À propos</a><a href="/contact">Contact</a><a href="/mentions-legales">Mentions légales</a><a href="/cookies">Cookies</a>{SITE.ga4 && <button type="button" data-choix>Gérer les cookies</button>}</nav>
 </div></footer>
 <Mesure />
 <script>
@@ -48,11 +49,13 @@ const url = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), SITE.url).href
 </script>
 <style>
 header{border-bottom:1px solid var(--trait)}
-.barre{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--titre);letter-spacing:-.02em;color:var(--encre);text-decoration:none}
-#nav{display:flex;gap:.2rem}#nav a{color:var(--encre);text-decoration:none;padding:.6rem .75rem;border-radius:99px}#nav a:hover,#nav a[aria-current]{background:var(--c)}
+.barre{display:flex;align-items:center;gap:.6rem;min-height:76px;flex-wrap:wrap}
+.logo{margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--titre);letter-spacing:-.02em;color:var(--encre);text-decoration:none}
+.court{display:none}.contact{order:3;white-space:nowrap;padding-inline:1.15rem}#nav{display:flex;gap:.1rem}.chercher{display:flex;align-items:center;gap:.4rem;--c:var(--brume)}#nav a{color:var(--encre);text-decoration:none;padding:.6rem .75rem;border-radius:99px}#nav a:hover,#nav a[aria-current]{background:var(--c)}
 .menu{display:none;min-height:48px;padding:0 1.2rem;border-radius:99px;border:2px solid var(--encre);background:#fff;color:var(--encre);font:700 1rem var(--texte)}
-@media(max-width:900px){.menu{display:block}#nav{display:none;width:100%;flex-direction:column;padding-bottom:1rem}#nav.ouvert{display:flex}#nav a{padding:.8rem .75rem}}
+@media(max-width:1120px){.menu{display:block;order:4}#nav{order:5;display:none;width:100%;flex-direction:column;padding-bottom:1rem}#nav.ouvert{display:flex}#nav a{padding:.8rem .75rem}}
+@media(max-width:480px){.long{display:none}.court{display:inline}.barre{gap:.4rem}.logo{font-size:1.08rem;gap:.35rem}.logo :global(img){width:28px}.contact,.menu{font-size:.9rem;padding-inline:.75rem}}
+@media(max-width:350px){.logo :global(img){display:none}}
 footer{background:var(--encre);color:#fff;padding:3rem 0}
 .pied{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}.pied p{color:#cfe0e5;max-width:36ch;margin:.5rem 0 0}.nom{font:700 1.3rem var(--titre)}
 .pied nav{display:flex;flex-direction:column}.pied nav a,.pied nav button{color:#fff;padding:.5rem 0}.pied nav button{background:none;border:0;font:inherit;text-align:left;text-decoration:underline;cursor:pointer}

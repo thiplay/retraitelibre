@@ -1,0 +1,25 @@
+---
+import { getImage, Image } from 'astro:assets';
+import accueil from '@site/photos/accueil.jpg';
+import Base from '../layouts/Base.astro';
+import Carte from '../components/Carte.astro';
+import { articlesPublies, RUBRIQUES, SITE } from '../data/site';
+const liste = await articlesPublies();
+const og = await getImage({ src: accueil, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+---
+<Base title={SITE.accueil.seoTitre} description={SITE.accueil.description} image={og.src} jsonld={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nom, url: SITE.url, inLanguage: 'fr' }]}>
+<div class="hero"><div class="w duo">
+  <div><h1>{SITE.accueil.titre}</h1><p class="chapo">{SITE.accueil.intro}</p></div>
+  <Image src={accueil} alt="" widths={[600, 1000, 1500]} sizes="(max-width:900px) 100vw, 620px" width={1500} height={1000} fit="cover" loading="eager" fetchpriority="high" quality={72} />
+</div></div>
+<nav class="w portes" aria-label="Choisir un sujet">{Object.entries(RUBRIQUES).map(([s, r]) => <a href={`/${s}`} style={`--c:${r.couleur}`}><span class="q">{r.question}</span><span class="n">{r.nom}</span></a>)}</nav>
+<section class="w sec"><div class="ligne"><h2>Les derniers guides</h2><a href="/blog">Voir les {liste.length} guides</a></div><div class="grille">{liste.slice(0, 6).map((a) => <Carte a={a} />)}</div></section>
+<section class="apropos sec"><div class="w"><h2>{SITE.accueil.aproposTitre}</h2><p>{SITE.accueil.aproposTexte}</p><a class="btn" href="/a-propos-de-nous">Qui sommes-nous ?</a></div></section>
+</Base>
+<style>
+.hero{background:var(--accent)}.duo{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding-block:clamp(2rem,5vw,3.5rem) 6.5rem}.chapo{font-size:1.22rem;margin:1.25rem 0 0;max-width:34ch}.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.portes{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:-4rem}.portes a{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;min-height:172px;padding:1.15rem;background:var(--c);border-radius:var(--r);color:var(--encre);text-decoration:none;border:3px solid #fff;transition:transform .2s}.portes a:hover{transform:translateY(-6px)}.q{font:700 1.2rem/1.2 var(--titre)}.n{text-decoration:underline;text-underline-offset:.2em}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}
+.apropos{background:var(--brume)}.apropos p{font-size:1.15rem;max-width:56ch;margin:1rem 0 1.6rem}
+@media(max-width:900px){.duo{grid-template-columns:1fr;padding-bottom:5.5rem}.portes{grid-template-columns:1fr}.portes a{min-height:0;flex-direction:row;align-items:center;gap:1rem}}
+</style>

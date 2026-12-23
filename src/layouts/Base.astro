@@ -1,0 +1,61 @@
+---
+import '@site/theme.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '@site/logo.png';
+import Mesure from '../components/Mesure.astro';
+import { RUBRIQUES, SITE } from '../data/site';
+interface Props { title: string; description?: string; image?: string; type?: string; jsonld?: object[]; noindex?: boolean }
+const { title, description, image, type = 'website', jsonld = [], noindex } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
+const url = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), SITE.url).href;
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+{(noindex || SITE.enConstruction) && <meta name="robots" content="noindex">}
+<link rel="canonical" href={url}><link rel="icon" href="/favicon.png">
+<meta property="og:title" content={title}><meta property="og:type" content={type}><meta property="og:url" content={url}><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content={SITE.nom}>
+{description && <meta property="og:description" content={description}>}
+{image && <meta property="og:image" content={new URL(image, SITE.url).href}>}
+<meta name="twitter:card" content="summary_large_image">
+{jsonld.map((j) => <script is:inline type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, '\\u003c')} />)}
+<script is:inline>try{if(localStorage.getItem('grand'))document.documentElement.classList.add('grand')}catch{}</script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header><div class="w barre">
+  <a class="logo" href="/"><Image src={logo} alt="" width={36} loading="eager" />{SITE.nom}</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Rubriques">
+    {Object.entries(RUBRIQUES).map(([s, r]) => <a href={`/${s}`} aria-current={path === `/${s}` ? 'page' : undefined} style={`--c:${r.couleur}`}>{r.nom}</a>)}
+    <a href="/blog" aria-current={path === '/blog' ? 'page' : undefined}>Tous les guides</a>
+  </nav>
+</div></header>
+<main id="contenu"><slot /></main>
+<footer><div class="w pied">
+  <div><strong class="nom">{SITE.nom}</strong><p>{SITE.baseline}</p></div>
+  <nav aria-label="Rubriques, bas de page">{Object.entries(RUBRIQUES).map(([s, r]) => <a href={`/${s}`}>{r.nom}</a>)}</nav>
+  <nav aria-label="Informations"><a href="/a-propos-de-nous">À propos</a><a href="/contact">Contact</a><a href="/mentions-legales">Mentions légales</a><a href="/cookies">Cookies</a>{SITE.ga4 && <button type="button" data-choix>Gérer les cookies</button>}</nav>
+</div></footer>
+<Mesure />
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.menu')!;
+  b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(o)); document.getElementById('nav')!.classList.toggle('ouvert', o); });
+</script>
+<style>
+header{border-bottom:1px solid var(--trait)}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--titre);letter-spacing:-.02em;color:var(--encre);text-decoration:none}
+#nav{display:flex;gap:.2rem}#nav a{color:var(--encre);text-decoration:none;padding:.6rem .75rem;border-radius:99px}#nav a:hover,#nav a[aria-current]{background:var(--c)}
+.menu{display:none;min-height:48px;padding:0 1.2rem;border-radius:99px;border:2px solid var(--encre);background:#fff;color:var(--encre);font:700 1rem var(--texte)}
+@media(max-width:900px){.menu{display:block}#nav{display:none;width:100%;flex-direction:column;padding-bottom:1rem}#nav.ouvert{display:flex}#nav a{padding:.8rem .75rem}}
+footer{background:var(--encre);color:#fff;padding:3rem 0}
+.pied{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}.pied p{color:#cfe0e5;max-width:36ch;margin:.5rem 0 0}.nom{font:700 1.3rem var(--titre)}
+.pied nav{display:flex;flex-direction:column}.pied nav a,.pied nav button{color:#fff;padding:.5rem 0}.pied nav button{background:none;border:0;font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.pied{grid-template-columns:1fr 1fr}.pied>div{grid-column:1/-1}}
+</style>
+</body></html>

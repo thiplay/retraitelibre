@@ -1,0 +1,35 @@
+// Socle commun : un seul code, un dossier par site dans /sites. Choix du site : SITE=<nom> npm run build
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { existsSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const SITE = process.env.SITE || 'retraitelibre';
+const dossier = `./sites/${SITE}`;
+if (!existsSync(`${dossier}/site.json`)) throw new Error(`Site inconnu : ${dossier}/site.json est introuvable.`);
+const site = JSON.parse(readFileSync(`${dossier}/site.json`, 'utf8'));
+const maj = Object.fromEntries(readdirSync(`${dossier}/content`).filter((f) => f.endsWith('.md')).map((f) => {
+  const t = readFileSync(`${dossier}/content/${f}`, 'utf8');
+  return [`/blog/${f.slice(0, -3)}`, (t.match(/^updated: *(\S+)/m) ?? t.match(/^date: *(\S+)/m))?.[1]];
+}));
+const fichiers = {
+  name: 'fichiers-du-site',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const out = (f) => fileURLToPath(new URL(f, dir));
+      writeFileSync(out('_redirects'), Object.entries({ '/sitemap.xml': '/sitemap-index.xml', ...site.redirections }).map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n');
+      writeFileSync(out('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap-index.xml\n`);
+      copyFileSync(`${dossier}/favicon.png`, out('favicon.png'));
+    },
+  },
+};
+export default defineConfig({
+  site: site.url,
+  trailingSlash: 'never',
+  build: { format: 'file', inlineStylesheets: 'always' }, // URL sans slash final
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  integrations: [
+    sitemap({ filter: (p) => !/\/(cookies|mentions-legales|404)$/.test(p), serialize: (i) => { const d = maj[new URL(i.url).pathname]; return d ? { ...i, lastmod: d } : i; } }),
+    fichiers,
+  ],
+  vite: { resolve: { alias: { '@site': fileURLToPath(new URL(dossier, import.meta.url)) } }, define: { 'import.meta.env.SITE_SLUG': JSON.stringify(SITE) } },
+});

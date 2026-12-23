@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { RUBRIQUES, minutes, type Article } from '../data/site';
+interface Props { a: Article; rubrique?: boolean; niveau?: 'h2' | 'h3' }
+const { a, rubrique = true, niveau: H = 'h3' } = Astro.props;
+const r = RUBRIQUES[a.data.category];
+---
+<article class="carte" style={`--c:${r.couleur}`} data-rubrique={a.data.category} data-texte={(a.data.title + ' ' + a.data.description).toLowerCase()}>
+  <Image src={a.data.image} alt="" widths={[360, 640]} sizes="(max-width:700px) 100vw, 360px" width={640} height={420} fit="cover" quality={70} />
+  <div class="bas">{rubrique && <span class="puce">{r.nom}</span>}<span class="meta">{minutes(a)} min de lecture</span></div>
+  <H><a href={`/blog/${a.id}`}>{a.data.title}</a></H>
+</article>
+<style>
+.carte{position:relative}.carte img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
+.bas{display:flex;gap:.7rem;align-items:center;margin:.85rem 0 .5rem}
+.carte a{color:var(--encre);text-decoration:none}.carte a::after{content:'';position:absolute;inset:0}.carte:hover a{text-decoration:underline;text-decoration-thickness:2px}
+h2,h3{font-size:1.25rem;line-height:1.25}
+</style>

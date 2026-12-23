@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+html{font-size:112.5%;scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+html.grand{font-size:131%}
+body{margin:0;font-family:var(--texte);color:var(--encre);background:var(--fond);line-height:1.65}
+h1,h2,h3{font-family:var(--titre);line-height:1.12;letter-spacing:-.02em;font-weight:700;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:700}h2{font-size:clamp(1.5rem,3vw,2.05rem)}h3{font-size:1.25rem}
+p{margin:0 0 1.1rem}img{display:block;max-width:100%;height:auto}a{color:var(--lien);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--lien);outline-offset:3px;border-radius:4px}
+.w{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.saut{position:absolute;left:-999px}.saut:focus{left:1rem;top:1rem;background:#fff;padding:.7rem 1rem;z-index:9}
+.puce{display:inline-block;background:var(--c);color:var(--encre);font-weight:700;font-size:.89rem;padding:.2rem .75rem;border-radius:99px;text-decoration:none}
+a.puce:hover{text-decoration:underline}
+.meta{color:var(--doux);font-size:.92rem}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.35rem;border:2px solid var(--encre);border-radius:99px;background:var(--encre);color:#fff;font:700 1rem var(--texte);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--lien);border-color:var(--lien)}.btn.clair{background:transparent;color:var(--encre)}.btn.clair:hover{background:var(--brume)}
+.sec{padding-block:clamp(2.75rem,6vw,4.75rem)}
+.fil{font-size:.92rem;color:var(--doux)}.fil a{color:inherit;display:inline-block;padding-block:.3rem}.fil span{margin-inline:.45rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2.25rem 1.75rem}
+.tete{padding:1.25rem 0 clamp(2rem,5vw,3.5rem);background:var(--c)}.tete h1{margin:.9rem 0 1rem;max-width:18ch}.tete .intro{font-size:1.2rem;max-width:54ch;margin:0}.tete .fil,.tete .fil a{color:var(--encre)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,footer,.sommaire,.outils,.suite{display:none!important}}

@@ -1,0 +1,79 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Carte from '../../components/Carte.astro';
+import { articlesPublies, dateFr, minutes, RUBRIQUES, SITE } from '../../data/site';
+export async function getStaticPaths() { return (await articlesPublies()).map((a) => ({ params: { slug: a.id }, props: { a } })); }
+const { a } = Astro.props;
+const d = a.data, r = RUBRIQUES[d.category];
+const { Content, headings } = await render(a);
+const h2 = headings.filter((h) => h.depth === 2);
+const tous = await articlesPublies();
+const groupe = r.groupes.find((g) => g.slugs.includes(a.id))?.slugs ?? [];
+const suite = tous.filter((x) => x.id !== a.id && x.data.category === d.category).sort((x, y) => Number(groupe.includes(y.id)) - Number(groupe.includes(x.id))).slice(0, 3);
+const og = await getImage({ src: d.image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const url = `${SITE.url}/blog/${a.id}`;
+const ld: object[] = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, image: SITE.url + og.src, datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(), inLanguage: 'fr', mainEntityOfPage: url, author: { '@type': 'Organization', name: SITE.nom, url: SITE.url + '/a-propos-de-nous' }, publisher: { '@type': 'Organization', name: SITE.nom, url: SITE.url } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Accueil', SITE.url + '/'], [r.nom, `${SITE.url}/${d.category}`], [d.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+];
+---
+<Base title={d.seoTitle} description={d.description} image={og.src} type="article" jsonld={ld}>
+<article style={`--c:${r.couleur}`}>
+  <div class="haut"><div class="w duo">
+    <div class="intro">
+      <nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span><a href={`/${d.category}`}>{r.nom}</a></nav>
+      <h1>{d.title}</h1>
+      {d.partenaire && <p class="puce sponso">Article sponsorisé par {d.partenaire}</p>}
+      <p class="infos">Par la rédaction. {d.updated ? `Mis à jour le ${dateFr(d.updated)}` : `Publié le ${dateFr(d.date)}`}, {minutes(a)} min de lecture</p>
+    </div>
+    <Image class="photo" src={d.image} alt={d.imageAlt} widths={[480, 800, 1200]} sizes="(max-width:900px) 100vw, 560px" width={1200} height={900} fit="cover" loading="eager" fetchpriority="high" quality={72} />
+  </div></div>
+  <div class="w corps">
+    <aside class="cote">
+      <div class="outils"><button class="btn clair taille" aria-pressed="false">Agrandir le texte</button></div>
+      {h2.length > 3 && <details class="sommaire" open><summary>Dans ce guide</summary><ol>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+    </aside>
+    <div class="lecture">
+      {d.essentiel && <section class="essentiel"><h2>L’essentiel</h2><ul>{d.essentiel.map((e) => <li>{e}</li>)}</ul></section>}
+      <div class="prose"><Content /></div>
+      {d.offre && <aside class="offre"><p class="meta">Lien partenaire : nous pouvons toucher une commission.</p><h2>{d.offre.titre}</h2><p>{d.offre.texte}</p><a class="btn" rel="sponsored nofollow noopener" href={d.offre.url}>{d.offre.bouton}</a></aside>}
+      {d.faq && <section class="faq"><h2>Questions fréquentes</h2>{d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>}
+      {d.sources && <section class="faq"><h2>Sources</h2><ul>{d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul></section>}
+      {r.note && <p class="note"><strong>Bon à savoir.</strong> {SITE.note}</p>}
+    </div>
+  </div>
+</article>
+<section class="suite sec"><div class="w"><h2>À lire ensuite</h2><div class="grille">{suite.map((x) => <Carte a={x} rubrique={false} />)}</div><p class="tout"><a class="btn clair" href={`/${d.category}`}>Tous les guides « {r.nom} »</a></p></div></section>
+</Base>
+<script>
+  const t = document.querySelector<HTMLButtonElement>('.taille')!, root = document.documentElement;
+  const maj = () => { const g = root.classList.contains('grand'); t.setAttribute('aria-pressed', String(g)); t.textContent = g ? 'Texte normal' : 'Agrandir le texte'; };
+  maj(); t.addEventListener('click', () => { const g = root.classList.toggle('grand'); try { g ? localStorage.setItem('grand', '1') : localStorage.removeItem('grand'); } catch {} maj(); });
+  const s = document.querySelector<HTMLDetailsElement>('.sommaire');
+  if (s) {
+  if (matchMedia('(max-width:900px)').matches) s.open = false;
+  const liens = new Map([...s.querySelectorAll('a')].map((l) => [decodeURIComponent(l.hash.slice(1)), l]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { liens.forEach((l) => l.removeAttribute('aria-current')); liens.get(e.target.id)?.setAttribute('aria-current', 'true'); } }), { rootMargin: '0px 0px -70% 0px' });
+  document.querySelectorAll('.prose h2').forEach((h) => io.observe(h));
+  }
+</script>
+<style>
+.haut{background:var(--c)}.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-block:1.75rem 0}
+.intro{padding-bottom:2rem}h1{font-size:clamp(1.95rem,3.9vw,3rem);margin:1rem 0 1.1rem}.haut .fil,.haut .fil a,.infos{color:var(--encre)}.infos{margin:0}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);margin-bottom:-3.5rem}
+.corps{display:grid;grid-template-columns:270px minmax(0,36rem);gap:clamp(2rem,6vw,5.5rem);padding-block:5.5rem 3rem}
+.cote{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;padding:4px}
+.outils{margin-bottom:1.25rem}.sommaire summary{font:700 1.1rem var(--titre);cursor:pointer;padding:.4rem 0}
+.sommaire ol{list-style:none;margin:.4rem 0 0;padding:0}.sommaire a{display:block;padding:.45rem .8rem;color:var(--lien);font-size:.94rem;line-height:1.35;border-radius:10px}.sommaire a:hover{background:var(--brume)}.sommaire a[aria-current]{background:var(--c);color:var(--encre)}
+.essentiel{background:var(--brume);border-radius:var(--r);padding:1.5rem 1.6rem;margin-bottom:2.25rem}.essentiel h2{font-size:1.3rem;margin-bottom:.7rem}.essentiel ul{margin:0;padding-left:1.2rem}.essentiel li+li{margin-top:.5rem}
+.prose{font-size:1.06rem}.prose :global(>p:first-child){font-size:1.2rem;line-height:1.55}
+.prose :global(h2){margin:3rem 0 1rem}.prose :global(h3){margin:2rem 0 .7rem}.prose :global(li){margin-bottom:.55rem}.prose :global(ul),.prose :global(ol){padding-left:1.3rem;margin:0 0 1.3rem}.prose :global(li::marker){color:var(--lien);font-weight:700}
+.prose :global(table){display:block;overflow-x:auto;border-collapse:collapse;margin:1.5rem 0;font-size:.98rem}.prose :global(th){text-align:left;background:var(--c)}.prose :global(th),.prose :global(td){padding:.75rem .9rem;border-bottom:1px solid var(--trait);vertical-align:top}
+.faq{margin-top:3rem}.faq h2{margin-bottom:1rem}.faq details{border-top:1px solid var(--trait)}.faq summary{padding:1rem 0;font-weight:700;cursor:pointer}
+.offre{margin-top:3rem;padding:1.5rem;border:2px solid var(--encre);border-radius:var(--r)}.offre h2{font-size:1.4rem;margin-bottom:.6rem}.sponso{background:#fff}
+.note{margin:3rem 0 0;padding:1.2rem 1.4rem;background:var(--brume);border-radius:var(--r);font-size:.96rem}
+.suite{background:var(--brume)}.suite h2{margin-bottom:1.75rem}.tout{margin:2.25rem 0 0}
+@media(max-width:900px){.duo{grid-template-columns:1fr;gap:0}.intro{padding-bottom:1.5rem}.photo{aspect-ratio:3/2}.corps{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:5rem}.cote{position:static;max-height:none}.sommaire{background:var(--brume);border-radius:var(--r);padding:.6rem 1.1rem}.sommaire a{padding:.65rem 0;color:var(--encre)}.sommaire a[aria-current]{background:none}}
+</style>

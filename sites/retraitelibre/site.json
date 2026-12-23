@@ -1,0 +1,170 @@
+{
+  "nom": "Retraite Libre",
+  "url": "https://www.retraitelibre.fr",
+  "enConstruction": true,
+  "ga4": null,
+  "baseline": "Des guides clairs pour décider de sa retraite : argent, logement, famille et temps libre.",
+  "accueil": {
+    "titre": "La retraite, comme vous l’entendez",
+    "intro": "Des guides clairs sur l’argent, le logement, la famille et le temps libre. Par quoi voulez-vous commencer ?",
+    "seoTitre": "Retraite Libre : guides pratiques pour préparer et vivre sa retraite",
+    "description": "Épargne, crédit après 60 ans, succession, voyages, logement : des guides clairs pour préparer votre retraite et en profiter.",
+    "aproposTitre": "Un média indépendant, sans jargon",
+    "aproposTexte": "Retraite Libre s’adresse à celles et ceux qui veulent faire leurs propres choix : comprendre avant de signer, comparer avant de placer, et garder du temps pour le reste."
+  },
+  "blog": {
+    "titre": "Que cherchez-vous ?",
+    "aide": "Un mot suffit : prêt, voyage, fauteuil…",
+    "description": "Tous les guides de Retraite Libre : épargne, crédit, succession, voyages, santé et logement. Cherchez par sujet ou par mot-clé."
+  },
+  "note": "Ce guide donne une information générale. Avant de vous engager, vérifiez les montants en vigueur et parlez-en à un notaire, à votre banque ou à un conseiller agréé.",
+  "editeur": {
+    "Éditeur (nom ou raison sociale)": null,
+    "Forme juridique": null,
+    "Adresse": null,
+    "SIRET": null,
+    "E-mail": null,
+    "Téléphone": null,
+    "Directeur de la publication": null
+  },
+  "redirections": {
+    "/categorie/:slug": "/:slug",
+    "/media": "/blog",
+    "/elements-to-blog-post": "/blog"
+  },
+  "rubriques": {
+    "epargner": {
+      "nom": "Épargner",
+      "question": "Avoir un peu plus chaque mois",
+      "couleur": "#ffd45c",
+      "note": true,
+      "intro": "Compléter sa pension, choisir entre un PER et un PEL, protéger ses proches : les bases pour garder la main sur son budget.",
+      "groupes": [
+        {
+          "titre": "Augmenter ses revenus",
+          "slugs": [
+            "augmenter-sa-retraite",
+            "cumuler-retraite-rsa"
+          ]
+        },
+        {
+          "titre": "Choisir où placer son argent",
+          "slugs": [
+            "meilleurs-placement-pour-la-retraite",
+            "pel-ou-per",
+            "ouvrir-per-retraite"
+          ]
+        },
+        {
+          "titre": "Se protéger, soi et ses proches",
+          "slugs": [
+            "prevoyance-retraite"
+          ]
+        }
+      ]
+    },
+    "investissement": {
+      "nom": "Investir",
+      "question": "Emprunter ou investir après 60 ans",
+      "couleur": "#9bd9ea",
+      "note": true,
+      "intro": "Oui, on peut encore emprunter. Ce que les banques regardent selon votre âge, et les autres façons de financer un projet.",
+      "groupes": [
+        {
+          "titre": "Emprunter, selon votre âge",
+          "slugs": [
+            "pret-immobilier-senior",
+            "emprunter-apres-70-ans",
+            "pret-immobilier-apres-70-ans",
+            "emprunter-apres-80-ans"
+          ]
+        },
+        {
+          "titre": "Financer sans vendre son logement",
+          "slugs": [
+            "pret-viager-hypothecaire"
+          ]
+        },
+        {
+          "titre": "Préparer ses revenus futurs",
+          "slugs": [
+            "placements-retraite"
+          ]
+        }
+      ]
+    },
+    "transmettre": {
+      "nom": "Transmettre",
+      "question": "Préparer ma succession",
+      "couleur": "#c4c4f3",
+      "note": true,
+      "intro": "Donner de son vivant, transmettre un logement, limiter les droits : les étapes à anticiper pour ses enfants.",
+      "groupes": [
+        {
+          "titre": "S’y prendre à temps",
+          "slugs": [
+            "ancitiper-transmission-patrimoine",
+            "optimiser-succession"
+          ]
+        },
+        {
+          "titre": "Transmettre un bien immobilier",
+          "slugs": [
+            "transmettre-patrimoine-enfants"
+          ]
+        }
+      ]
+    },
+    "profiter": {
+      "nom": "Profiter",
+      "question": "Voyager, bouger, voir du monde",
+      "couleur": "#ffa48c",
+      "note": false,
+      "intro": "Préparer un voyage, choisir un sport adapté, garder des liens : des idées pour occuper son temps comme on l’entend.",
+      "groupes": [
+        {
+          "titre": "Partir en voyage",
+          "slugs": [
+            "voyager-apres-60-ans",
+            "voyager-apres-65-ans"
+          ]
+        },
+        {
+          "titre": "Garder la forme et le lien",
+          "slugs": [
+            "sport-apres-60-ans",
+            "isolement-personnes-ages"
+          ]
+        }
+      ]
+    },
+    "amenager": {
+      "nom": "Aménager",
+      "question": "Rester bien chez moi",
+      "couleur": "#acdcbc",
+      "note": false,
+      "intro": "Adapter son logement, trouver les aides, choisir le bon équipement ou envisager une résidence.",
+      "groupes": [
+        {
+          "titre": "Financer ses travaux",
+          "slugs": [
+            "aides-amenagement-domicile",
+            "travaux-pour-seniors"
+          ]
+        },
+        {
+          "titre": "S’équiper",
+          "slugs": [
+            "choisir-son-fauteuil-reveleur"
+          ]
+        },
+        {
+          "titre": "Changer de logement",
+          "slugs": [
+            "residence-senior-ou-ehpad"
+          ]
+        }
+      ]
+    }
+  }
+}

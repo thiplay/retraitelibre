@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import { EDITEUR, SITE } from '../data/site';
+---
+<Page title="Mentions légales" noindex>
+<h2>Éditeur du site</h2><dl>{Object.entries(EDITEUR).map(([k, v]) => <><dt>{k}</dt><dd>{v ?? <mark>À compléter</mark>}</dd></>)}</dl>
+<h2>Hébergement</h2><p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. cloudflare.com</p>
+<h2>Propriété intellectuelle</h2><p>Les contenus de {new URL(SITE.url).hostname} sont protégés par le droit de la propriété intellectuelle. Toute reproduction, totale ou partielle, nécessite l’accord écrit préalable de l’éditeur.</p>
+<h2>Données personnelles</h2><p>Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression des données vous concernant. Pour l’exercer, écrivez-nous depuis la <a href="/contact">page contact</a>.</p>
+<h2>Responsabilité</h2><p>Les informations publiées sont générales et ne remplacent pas l’avis d’un professionnel. L’éditeur ne peut garantir leur exhaustivité ni leur exactitude à tout moment.</p></Page>

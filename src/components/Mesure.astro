@@ -1,0 +1,19 @@
+---
+// Google Analytics : chargé uniquement après accord, refus aussi simple que l'accord, choix gardé 6 mois.
+import { SITE } from '../data/site';
+const id = SITE.ga4 as string | null;
+---
+{id && <section class="mesure" data-ga4={id} aria-label="Choix des cookies" hidden><p><strong>Vos données, votre choix.</strong> Acceptez-vous une mesure d’audience pour nous aider à améliorer les guides ? Aucune publicité. <a href="/cookies">En savoir plus</a></p><div><button class="btn clair" data-non>Refuser</button><button class="btn clair" data-oui>Accepter</button></div></section>}
+<script>
+  const m = document.querySelector<HTMLElement>('.mesure');
+  if (m) {
+    const id = m.dataset.ga4!, w = window as any, K = 'mesure';
+    const lire = () => { try { const c = JSON.parse(localStorage.getItem(K) || 'null'); return c && Date.now() - c.t < 182 * 864e5 ? c.ok : null; } catch { return null; } };
+    const charger = () => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.append(s); w.dataLayer = []; w.gtag = function () { w.dataLayer.push(arguments); }; w.gtag('js', new Date()); w.gtag('config', id); };
+    const choix = (ok: boolean) => { const avant = lire(); try { localStorage.setItem(K, JSON.stringify({ ok, t: Date.now() })); } catch {} m.hidden = true; if (ok && !avant) charger(); if (!ok && avant) { document.cookie.split('; ').filter((c) => c.startsWith('_ga')).forEach((c) => { document.cookie = `${c.split('=')[0]}=;max-age=0;path=/;domain=.${location.hostname.replace(/^www\./, '')}`; }); location.reload(); } };
+    const c = lire(); if (c === null) m.hidden = false; else if (c) charger();
+    m.querySelector('[data-oui]')!.addEventListener('click', () => choix(true)); m.querySelector('[data-non]')!.addEventListener('click', () => choix(false));
+    document.querySelector('[data-choix]')?.addEventListener('click', () => { m.hidden = false; m.querySelector('button')!.focus(); });
+  }
+</script>
+<style>.mesure{position:fixed;left:1rem;bottom:1rem;z-index:5;width:min(26rem,100% - 2rem);background:#fff;border:2px solid var(--encre);border-radius:var(--r);padding:1.2rem}.mesure div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mesure .btn{justify-content:center}</style>

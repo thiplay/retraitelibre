@@ -1,0 +1,6 @@
+/* Tout ce qui change d'un site à l'autre : polices, couleurs, arrondis */
+@import '@fontsource-variable/gabarito/wght.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400-italic.css';
+:root{--encre:#14323d;--doux:#48616a;--lien:#0b5f78;--fond:#fff;--brume:#eef6f8;--trait:#c9d9de;--accent:#9bd9ea;--c:var(--accent);--titre:'Gabarito Variable',sans-serif;--texte:'Atkinson Hyperlegible',sans-serif;--r:18px}

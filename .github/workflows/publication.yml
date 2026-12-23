@@ -1,0 +1,16 @@
+# Relance le build chaque matin : les articles dont la date est arrivée sortent automatiquement.
+# Secret à créer dans le dépôt : CLOUDFLARE_DEPLOY_HOOK (URL du deploy hook Cloudflare). Sans lui, la tâche ne fait rien.
+name: Publication quotidienne
+on:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "CLOUDFLARE_DEPLOY_HOOK absent : rien à lancer."; exit 0; fi
+          curl --fail -X POST "$HOOK"

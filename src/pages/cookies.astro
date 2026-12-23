@@ -1,0 +1,5 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site';
+---
+<Page title="Cookies" noindex>{SITE.ga4 ? <p>Avec votre accord seulement, Google Analytics mesure les pages consultées. Rien n’est chargé avant votre choix, modifiable à tout moment avec « Gérer les cookies » en bas de page. Aucun cookie publicitaire.</p> : <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience.</p>}<p>Si vous agrandissez le texte d’un guide, ce choix est enregistré dans votre navigateur, sur votre appareil uniquement. Vous pouvez l’effacer en revenant au texte normal.</p></Page>

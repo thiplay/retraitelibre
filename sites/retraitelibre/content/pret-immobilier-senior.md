@@ -1,9 +1,12 @@
 ---
 title: "Prêt immobilier pour seniors : guide complet et conseils utiles"
-category: "investissement"
-date: 2025-11-07
-image: "../photos/pret-immobilier-senior.jpg"
-imageAlt: "Main tenant des clés de maison devant un escalier"
+image:
+  photo: "../photos/pret-immobilier-senior.jpg"
+  alt: "Main tenant des clés de maison devant un escalier"
+classement:
+  category: "investissement"
+publication:
+  date: 2025-11-07
 meta:
   title: "Prêt immobilier pour seniors : guide pratique"
   description: "Découvrez tout ce qu'il faut savoir sur le prêt immobilier pour seniors, les taux, l'assurance et les meilleures options pour financer vos projets."

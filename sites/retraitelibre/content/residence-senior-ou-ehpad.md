@@ -1,9 +1,12 @@
 ---
 title: "Résidence Senior vs EHPAD : Quel choix pour vos proches ?"
-category: "amenager"
-date: 2025-07-18
-image: "../photos/residence-senior-ou-ehpad.jpg"
-imageAlt: "Deux personnes marchant sur une terrasse, l’une avec un déambulateur"
+image:
+  photo: "../photos/residence-senior-ou-ehpad.jpg"
+  alt: "Deux personnes marchant sur une terrasse, l’une avec un déambulateur"
+classement:
+  category: "amenager"
+publication:
+  date: 2025-07-18
 meta:
   title: "Résidence senior ou EHPAD : quel logement senior choisir ?"
   description: "Résidence senior ou EHPAD : découvrez les différences clés pour choisir le bon hébergement."

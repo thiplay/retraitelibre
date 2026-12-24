@@ -1,9 +1,12 @@
 ---
 title: "Prévoyance retraite : comment bien anticiper et protéger son avenir ?"
-category: "epargner"
-date: 2025-11-07
-image: "../photos/prevoyance-retraite.jpg"
-imageAlt: "Deux personnes âgées assises sur un banc au bord de l’eau"
+image:
+  photo: "../photos/prevoyance-retraite.jpg"
+  alt: "Deux personnes âgées assises sur un banc au bord de l’eau"
+classement:
+  category: "epargner"
+publication:
+  date: 2025-11-07
 meta:
   title: "Prévoyance retraite : protéger ses proches et sécuriser son avenir"
   description: "Découvrez comment la prévoyance retraite permet de protéger vos proches, sécuriser vos revenus et anticiper les aléas pour une retraite sereine."

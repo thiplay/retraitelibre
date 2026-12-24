@@ -1,9 +1,12 @@
 ---
 title: "Placement pour la retraite : comment préparer vos revenus futurs"
-category: "investissement"
-date: 2025-11-14
-image: "../photos/placements-retraite.jpg"
-imageAlt: "Deux hommes âgés jouant aux échecs"
+image:
+  photo: "../photos/placements-retraite.jpg"
+  alt: "Deux hommes âgés jouant aux échecs"
+classement:
+  category: "investissement"
+publication:
+  date: 2025-11-14
 meta:
   title: "Placement pour la retraite : comment préparer vos revenus futurs"
   description: "Découvrez les meilleurs placements pour la retraite et comment constituer un revenu complémentaire pour profiter pleinement de vos années futures."

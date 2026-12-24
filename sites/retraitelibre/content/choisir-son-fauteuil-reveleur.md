@@ -1,9 +1,12 @@
 ---
 title: "Guide complet pour choisir votre fauteuil releveur"
-category: "amenager"
-date: 2026-01-13
-image: "../photos/choisir-son-fauteuil-reveleur.jpg"
-imageAlt: "Femme âgée souriante assise dans un fauteuil en cuir"
+image:
+  photo: "../photos/choisir-son-fauteuil-reveleur.jpg"
+  alt: "Femme âgée souriante assise dans un fauteuil en cuir"
+classement:
+  category: "amenager"
+publication:
+  date: 2026-01-13
 meta:
   title: "Fauteuil releveur : confort, sécurité et autonomie à domicile"
   description: "Découvrez comment choisir le fauteuil releveur idéal pour confort, sécurité et autonomie à domicile, adapté à votre morphologie et vos besoins."

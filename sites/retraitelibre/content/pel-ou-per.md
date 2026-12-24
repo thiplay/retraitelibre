@@ -1,9 +1,12 @@
 ---
 title: "PEL ou PER : Quel investissement choisir pour 2025 ?"
-category: "epargner"
-date: 2025-07-25
-image: "../photos/pel-ou-per.jpg"
-imageAlt: "Tirelire cochon rouge à pois blancs sur une table en bois"
+image:
+  photo: "../photos/pel-ou-per.jpg"
+  alt: "Tirelire cochon rouge à pois blancs sur une table en bois"
+classement:
+  category: "epargner"
+publication:
+  date: 2025-07-25
 meta:
   title: "Pel ou PER : Quel investissement choisir ?"
   description: "Découvrez les différences entre PEL et PER pour choisir le meilleur investissement en 2024, selon vos objectifs d'épargne et de fiscalité."

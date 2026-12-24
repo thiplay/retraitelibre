@@ -1,9 +1,12 @@
 ---
 title: "Les meilleurs placements pour optimiser votre retraite financière"
-category: "epargner"
-date: 2025-07-25
-image: "../photos/meilleurs-placement-pour-la-retraite.jpg"
-imageAlt: "Mains versant de la terre dans des petits pots de semis"
+image:
+  photo: "../photos/meilleurs-placement-pour-la-retraite.jpg"
+  alt: "Mains versant de la terre dans des petits pots de semis"
+classement:
+  category: "epargner"
+publication:
+  date: 2025-07-25
 meta:
   title: "Meilleurs placements pour votre retraite en 2025"
   description: "Découvrez les meilleurs placements pour votre retraite et apprenez comment investir intelligemment pour garantir votre avenir financier serein."

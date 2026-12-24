@@ -1,9 +1,12 @@
 ---
 title: "Droits de succession : comprendre, anticiper et optimiser sa transmission"
-category: "transmettre"
-date: 2025-11-07
-image: "../photos/optimiser-succession.jpg"
-imageAlt: "Mains tenant un album de photos de famille en noir et blanc"
+image:
+  photo: "../photos/optimiser-succession.jpg"
+  alt: "Mains tenant un album de photos de famille en noir et blanc"
+classement:
+  category: "transmettre"
+publication:
+  date: 2025-11-07
 meta:
   title: "Droits de succession : Comment réduire les impôts et transmettre son patrimoine aux enfants"
   description: "Découvrez comment réduire les droits de succession et transmettre son patrimoine aux enfants grâce à l’assurance vie, au démembrement, aux donations et au prêt viager hypothécaire."

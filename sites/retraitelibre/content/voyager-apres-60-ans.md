@@ -1,9 +1,12 @@
 ---
 title: "Voyager sereinement après 60 ans : conseils et destinations pour un voyage inoubliable"
-category: "profiter"
-date: 2026-01-13
-image: "../photos/voyager-apres-60-ans.jpg"
-imageAlt: "Train rouge longeant un lac de montagne turquoise"
+image:
+  photo: "../photos/voyager-apres-60-ans.jpg"
+  alt: "Train rouge longeant un lac de montagne turquoise"
+classement:
+  category: "profiter"
+publication:
+  date: 2026-01-13
 meta:
   title: "Voyager après 60 ans : Guide complet"
   description: "Voyager sereinement après 60 ans : conseils pratiques sur les destinations, la préparation, la sécurité, la santé et les équipements pour des vacances réussies."

@@ -1,9 +1,12 @@
 ---
 title: "Voyager sereinement à la retraite"
-category: "profiter"
-date: 2026-01-13
-image: "../photos/voyager-apres-65-ans.jpg"
-imageAlt: "Amis attablés à une terrasse au bord de la mer"
+image:
+  photo: "../photos/voyager-apres-65-ans.jpg"
+  alt: "Amis attablés à une terrasse au bord de la mer"
+classement:
+  category: "profiter"
+publication:
+  date: 2026-01-13
 meta:
   title: "Voyager sereinement à la retraite"
   description: "Voyager après 65 ans, c’est possible et épanouissant : conseils, destinations et astuces pour des vacances sereines, adaptées et sans stress."

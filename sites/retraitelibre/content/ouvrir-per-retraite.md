@@ -1,14 +1,17 @@
 ---
 title: "Ouvrir un PER à la retraite : Guide pratique"
-category: "epargner"
-date: 2025-11-07
-image: "../photos/ouvrir-per-retraite.jpg"
-imageAlt: "Personne prenant des notes, une calculatrice à la main"
 faq:
   - q: "Quelle est la fiscalité du Plan d'Épargne Retraite (PER) ?"
     a: "La fiscalité est un aspect crucial à considérer lors de l'ouverture d'un PER. Les versements effectués sur un PER sont déductibles de votre revenu imposable, ce qui peut réduire votre impôt sur le revenu.Lors de la sortie du PER, les sommes récupérées sont soumises à l'impôt sur le revenu. Vous avez le choix entre une imposition au barème progressif ou un prélèvement forfaitaire unique.En plus de la déduction des versements, le PER permet également de bénéficier d'une exonération de droits de succession dans certaines conditions, ce qui en fait un outil intéressant pour la transmission de patrimoine.En conclusion, le PER offre des avantages fiscaux significatifs pour la préparation de votre retraite."
   - q: "Quels sont les frais du PER ?"
     a: "Avant d'ouvrir un PER, il est important de comprendre les frais qui peuvent y être associés. Ces frais peuvent varier d'un établissement à l'autre et peuvent influencer le rendement de votre épargne.Les frais les plus courants incluent les frais de souscription, les frais de gestion annuels, et les frais de sortie. Les frais de souscription sont prélevés lors de l'ouverture du PER, tandis que les frais de gestion sont prélevés chaque année sur le montant total de votre épargne.Il est essentiel de comparer les frais des différents PER avant de faire votre choix, car des frais élevés peuvent réduire significativement votre rendement à long terme.En résumé, soyez vigilant sur les frais lorsque vous choisissez votre PER."
+image:
+  photo: "../photos/ouvrir-per-retraite.jpg"
+  alt: "Personne prenant des notes, une calculatrice à la main"
+classement:
+  category: "epargner"
+publication:
+  date: 2025-11-07
 meta:
   title: "Ouvrir un PER à la retraite : est-ce encore possible ?"
   description: "Découvrez comment ouvrir un PER à la retraite pour optimiser votre épargne et préparer sereinement votre avenir financier tout en profitant pleinement de cette période."

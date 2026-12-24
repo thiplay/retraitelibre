@@ -1,9 +1,12 @@
 ---
 title: "Prêt immobilier après 70 ans : nos conseils pour réussir"
-category: "investissement"
-date: 2025-07-25
-image: "../photos/pret-immobilier-apres-70-ans.jpg"
-imageAlt: "Maison en pierre à la façade couverte de fleurs violettes"
+image:
+  photo: "../photos/pret-immobilier-apres-70-ans.jpg"
+  alt: "Maison en pierre à la façade couverte de fleurs violettes"
+classement:
+  category: "investissement"
+publication:
+  date: 2025-07-25
 meta:
   title: "Prêt immobilier après 70 ans : conseils clés"
   description: "Découvrez nos conseils pour obtenir un prêt immobilier après 70 ans. Profitez de votre retraite tout en réalisant vos projets immobiliers."

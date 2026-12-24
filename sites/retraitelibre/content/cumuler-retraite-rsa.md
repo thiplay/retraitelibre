@@ -1,9 +1,12 @@
 ---
 title: "Cumul retraite et RSA : peut-on effectivement cumuler ?"
-category: "epargner"
-date: 2026-01-13
-image: "../photos/cumuler-retraite-rsa.jpg"
-imageAlt: "Pièces en euros sorties d’un bocal en verre"
+image:
+  photo: "../photos/cumuler-retraite-rsa.jpg"
+  alt: "Pièces en euros sorties d’un bocal en verre"
+classement:
+  category: "epargner"
+publication:
+  date: 2026-01-13
 meta:
   title: "RSA et retraite est il possible de cumuler ?"
   description: "Découvrez si le cumul de retraite et RSA est possible, ainsi que ses implications financières et sociales. Informez-vous sur vos droits !"

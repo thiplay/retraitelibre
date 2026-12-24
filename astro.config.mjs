@@ -5,16 +5,16 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { existsSync, readFileSync, readdirSync, writeFileSync, copyFileSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { adresse } from './src/data/adresse.mjs';
+import { adresse, aplatir } from './src/data/adresse.mjs';
 const SITE = process.env.SITE || 'retraitelibre';
 const dossier = `./sites/${SITE}`;
 if (!existsSync(`${dossier}/site.json`)) throw new Error(`Site inconnu : ${dossier}/site.json est introuvable.`);
 const site = JSON.parse(readFileSync(`${dossier}/site.json`, 'utf8'));
 const articles = readdirSync(`${dossier}/content`).filter((f) => f.endsWith('.md')).map((f) => {
   const d = parse(readFileSync(`${dossier}/content/${f}`, 'utf8').split(/^---\r?$/m)[1]) ?? {};
-  return { ...d, url: `/blog/${adresse(f, d)}` };
+  return { ...aplatir(d), url: `/blog/${adresse(f, d)}` };
 });
-const maj = Object.fromEntries(articles.map((a) => [a.url, a.updated ?? a.date]));
+const maj = Object.fromEntries(articles.map((a) => [a.url, a.updated || a.date]));
 let sortie;
 const fichiers = {
   name: 'fichiers-du-site',

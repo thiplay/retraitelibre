@@ -1,9 +1,12 @@
 ---
 title: "Transmettre un bien immobilier à ses enfants : les meilleures stratégies pour le faire en toute sérénité"
-category: "transmettre"
-date: 2025-07-25
-image: "../photos/transmettre-patrimoine-enfants.jpg"
-imageAlt: "Famille de plusieurs générations réunie dans le jardin d’une maison"
+image:
+  photo: "../photos/transmettre-patrimoine-enfants.jpg"
+  alt: "Famille de plusieurs générations réunie dans le jardin d’une maison"
+classement:
+  category: "transmettre"
+publication:
+  date: 2025-07-25
 meta:
   title: "Transmettre un logement à ses enfants : les clés à savoir en 2025"
   description: "Découvrez des stratégies efficaces pour transmettre un bien immobilier à vos enfants en toute sérénité. Préparez l'avenir familial tout en optimisant vos investissements."

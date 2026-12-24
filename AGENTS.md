@@ -7,12 +7,13 @@ sites/<nom>/site.json   nom, URL, rubriques, textes d'accueil, éditeur, redirec
 sites/<nom>/theme.css   polices et couleurs (polices.ts : celles à précharger)
 sites/<nom>/nom.svg     lettrage du logo, facultatif (sinon : police des titres). nom-mobile.svg : version sur deux lignes
 sites/<nom>/content/    un article = un fichier .md (URL : `meta.url`, sinon le nom du fichier)
+sites/<nom>/auteurs/    une fiche .yml par personne qui signe, reliée par `publication.auteur` (vide : la rédaction)
 sites/<nom>/photos/     images d'origine, le site crée les versions légères
 ```
 
 - `SITE=<nom> npm run dev` : tout est visible, y compris brouillons et articles programmés.
 - `npm run build` : contrôle (`scripts/verifier.mjs`) puis construction. Une erreur bloque.
-- **Programmer un article :** mettre une date future dans `date`, avec l'heure et le fuseau (`2027-01-15T09:30:00+01:00`). Le Worker relance le site dans les 5 minutes (`worker/publication.js`, secret `DEPLOY_HOOK` à créer dans Cloudflare). Secours : un build chaque matin (`.github/workflows/publication.yml`).
+- **Programmer un article :** mettre une date future dans `publication.date`, avec l'heure et le fuseau (`2027-01-15T09:30:00+01:00`). Le Worker relance le site dans les 5 minutes (`worker/publication.js`, secret `DEPLOY_HOOK` à créer dans Cloudflare). Secours : un build chaque matin (`.github/workflows/publication.yml`).
 - **Planning :** `/planning` montre les articles programmés et les brouillons (`worker/planning.js`). Protégé par le secret `PLANNING_CODE`, à créer dans Cloudflare. Ne jamais écrire ces titres dans `dist`.
 - **Lancer le site :** `enConstruction: false`. Avant cela, tout est en noindex. Impossible tant que les mentions légales sont incomplètes.
 - **Réseaux sociaux :** adresses dans `reseaux` (site.json). Affichés en pied de page, donc partout. Adresse manquante : lien provisoire avant le lancement, puis blocage de la mise en ligne. Pas dans le menu ni avant l'article : ils feraient sortir le lecteur.
@@ -20,18 +21,18 @@ sites/<nom>/photos/     images d'origine, le site crée les versions légères
 - **Qui parle :** le site parle au nom de `nom` (« Retraite Libre utilise… »). La société éditrice n'est nommée que dans les mentions légales.
 - **Search Console :** validation par enregistrement DNS chez Cloudflare (propriété de domaine), à conserver ensuite. Rien à ajouter au code ni au bandeau. Le bandeau ne sert qu'à Google Analytics (`ga4`).
 - **Accueil :** textes et photos dans `accueil` (site.json). `aide` et `cles` sont facultatifs ; `joindre` mène au formulaire. Ne pas y parler du financement du site (choix du client).
-- **Ranger un article :** `section: <id>` dans l'article (id du groupe dans site.json). Il s'y place seul à sa sortie. `slugs` sert à choisir l'ordre à la main ; le premier du premier groupe est le guide « Pour commencer ».
-- **Éditeur Pages CMS (à l'essai) :** réglages dans `.pages.yml`, écrits par `npm run cms` à partir des `site.json`. À relancer après un changement de rubrique ou de section, et après `nouveau-site`.
+- **Ranger un article :** `classement.section: <id>` dans l'article (id du groupe dans site.json). Il s'y place seul à sa sortie. `slugs` sert à choisir l'ordre à la main ; le premier du premier groupe est le guide « Pour commencer ».
+- **Éditeur Pages CMS (à l'essai) :** réglages dans `.pages.yml`, écrits par `npm run cms` à partir des `site.json`. À relancer après un changement de rubrique ou de section, et après `nouveau-site`. L'en-tête d'un article suit les volets du formulaire : `image`, `classement`, `publication`, `meta` ; le code lit des champs simples (`src/content.config.ts` et `aplatir()` dans `src/data/adresse.mjs`, à garder d'accord). L'éditeur refuse un title de plus de 65 caractères et une meta description hors de 70 à 160.
 - **Pagination :** réglée par `pagination` (site.json). Au-delà de 6 guides, une section a sa page `/rubrique/section` ; au-delà de 24, les listes ont des pages numérotées. Ne plus changer un id de section une fois sa page en ligne.
 - Ne jamais changer l'URL d'un article en ligne sans l'ajouter à `redirections`.
 - Astro et son compilateur sont épinglés : une version plus récente (7.5.3) a été bloquée par le contrôle d'applications Windows du poste de développement.
 
 ## Contenu
 - La réponse d'abord. Le champ `essentiel` donne 3 à 5 réponses courtes, tirées de l'article.
-- Rien d'inventé. Info manquante entre crochets et `brouillon: true`. Chiffres d'argent, de droit ou de santé : source officielle dans `sources`.
+- Rien d'inventé. Info manquante entre crochets et `publication.brouillon: true`. Chiffres d'argent, de droit ou de santé : source officielle dans `sources`.
 - Une intention de recherche = une page. Enrichir l'existante plutôt qu'en créer une deuxième.
-- `updated` ne change qu'après une vraie mise à jour. Pas de faux auteur, pas de faux avis.
-- Pas d'image générée par IA présentée comme une vraie photo. Chaque photo a sa ligne dans `photos/CREDITS.md` et sa description dans `imageAlt`.
+- `publication.updated` ne change qu'après une vraie mise à jour. Pas de faux auteur, pas de faux avis.
+- Pas d'image générée par IA présentée comme une vraie photo. Chaque photo a sa ligne dans `photos/CREDITS.md` et sa description dans `image.alt`.
 - Lien rémunéré : champ `offre` (mention et `rel="sponsored"` automatiques). Article payé : champ `partenaire`.
 - Encadré de fin d'article : `contact` dans site.json par défaut, ou `action` (titre, texte, bouton, lien) dans une rubrique. Il s'efface si l'article a une `offre`.
 

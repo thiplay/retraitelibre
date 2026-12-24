@@ -26,17 +26,17 @@ content:
     view:
       fields:
         - title
-        - category
-        - date
-        - brouillon
+        - classement.category
+        - publication.date
+        - publication.brouillon
       primary: title
       sort:
-        - date
+        - publication.date
         - title
       search:
         - title
       default:
-        sort: date
+        sort: publication.date
         order: desc
     fields:
       - name: title
@@ -45,15 +45,26 @@ content:
         required: true
       - name: image
         label: Image à la une
-        type: image
+        type: object
         required: true
-        options:
-          media: photos-retraitelibre
-      - name: imageAlt
-        label: Description de l’image
+        collapsible: true
+        fields:
+          - name: photo
+            label: Photo
+            type: image
+            required: true
+            options:
+              media: photos-retraitelibre
+          - name: alt
+            label: Description de l’image
+            type: string
+            required: true
+            description: "Ce que l’on voit, en une phrase. Exemple : « Couple de dos face à la mer »."
+      - name: essentiel
+        label: L’essentiel
         type: string
-        required: true
-        description: "Ce que l’on voit, en une phrase. Exemple : « Couple de dos face à la mer »."
+        list: true
+        description: Facultatif. 3 à 5 réponses courtes, affichées en encadré avant le contenu.
       - name: body
         label: Contenu
         type: rich-text
@@ -61,84 +72,134 @@ content:
         description: "Titres : H2 pour les grandes parties, H3 pour les sous-parties."
         options:
           media: photos-retraitelibre
-      - name: category
-        label: Rubrique
-        type: select
+      - name: faq
+        label: Questions fréquentes
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {q}"
+        description: Facultatif. Affichées sous le contenu.
+        fields:
+          - name: q
+            label: Question
+            type: string
+            required: true
+          - name: a
+            label: Réponse
+            type: text
+            required: true
+      - name: classement
+        label: Classement
+        type: object
         required: true
-        options:
-          values:
-            - value: epargner
-              label: Épargner
-            - value: investissement
-              label: Investir
-            - value: transmettre
-              label: Transmettre
-            - value: profiter
-              label: Profiter
-            - value: amenager
-              label: Aménager
-      - name: section
-        label: Section
-        type: select
-        description: À choisir dans la même rubrique.
-        options:
-          values:
-            - value: augmenter-ses-revenus
-              label: "Épargner : Augmenter ses revenus"
-            - value: placer-son-argent
-              label: "Épargner : Choisir où placer son argent"
-            - value: se-proteger
-              label: "Épargner : Se protéger, soi et ses proches"
-            - value: emprunter-selon-son-age
-              label: "Investir : Emprunter, selon votre âge"
-            - value: financer-sans-vendre
-              label: "Investir : Financer sans vendre son logement"
-            - value: preparer-ses-revenus
-              label: "Investir : Préparer ses revenus futurs"
-            - value: anticiper
-              label: "Transmettre : S’y prendre à temps"
-            - value: transmettre-un-bien
-              label: "Transmettre : Transmettre un bien immobilier"
-            - value: voyager
-              label: "Profiter : Partir en voyage"
-            - value: forme-et-lien
-              label: "Profiter : Garder la forme et le lien"
-            - value: financer-ses-travaux
-              label: "Aménager : Financer ses travaux"
-            - value: equiper-son-logement
-              label: "Aménager : S’équiper"
-            - value: changer-de-logement
-              label: "Aménager : Changer de logement"
-      - name: date
-        label: Date et heure de publication
-        type: date
+        collapsible: true
+        fields:
+          - name: category
+            label: Rubrique
+            type: select
+            required: true
+            options:
+              values:
+                - value: epargner
+                  label: Épargner
+                - value: investissement
+                  label: Investir
+                - value: transmettre
+                  label: Transmettre
+                - value: profiter
+                  label: Profiter
+                - value: amenager
+                  label: Aménager
+          - name: section
+            label: Section
+            type: select
+            description: À choisir dans la même rubrique.
+            options:
+              values:
+                - value: augmenter-ses-revenus
+                  label: "Épargner : Augmenter ses revenus"
+                - value: placer-son-argent
+                  label: "Épargner : Choisir où placer son argent"
+                - value: se-proteger
+                  label: "Épargner : Se protéger, soi et ses proches"
+                - value: emprunter-selon-son-age
+                  label: "Investir : Emprunter, selon votre âge"
+                - value: financer-sans-vendre
+                  label: "Investir : Financer sans vendre son logement"
+                - value: preparer-ses-revenus
+                  label: "Investir : Préparer ses revenus futurs"
+                - value: anticiper
+                  label: "Transmettre : S’y prendre à temps"
+                - value: transmettre-un-bien
+                  label: "Transmettre : Transmettre un bien immobilier"
+                - value: voyager
+                  label: "Profiter : Partir en voyage"
+                - value: forme-et-lien
+                  label: "Profiter : Garder la forme et le lien"
+                - value: financer-ses-travaux
+                  label: "Aménager : Financer ses travaux"
+                - value: equiper-son-logement
+                  label: "Aménager : S’équiper"
+                - value: changer-de-logement
+                  label: "Aménager : Changer de logement"
+      - name: publication
+        label: Publication
+        type: object
         required: true
-        description: "Dans le futur : l’article est programmé et sort tout seul. Heure de Paris."
-        options:
-          time: true
-          timezone: Europe/Paris
-          format: yyyy-MM-dd'T'HH:mm:ssXXX
-      - name: brouillon
-        label: Brouillon
-        type: boolean
-        default: false
-        description: "Activé : l’article reste caché, même après sa date."
+        collapsible: true
+        fields:
+          - name: date
+            label: Date et heure de publication
+            type: date
+            required: true
+            description: "Dans le futur : l’article est programmé et sort tout seul. Heure de Paris."
+            options:
+              time: true
+              timezone: Europe/Paris
+              format: yyyy-MM-dd'T'HH:mm:ssXXX
+          - name: updated
+            label: Mis à jour le
+            type: date
+            default: ""
+            description: "À remplir seulement après une vraie mise à jour : cette date remplace alors la date de publication sur l’article."
+            options:
+              format: yyyy-MM-dd
+          - name: auteur
+            label: Auteur
+            type: reference
+            description: "Vide : « Par la rédaction ». Pour ajouter une personne : menu « Auteurs »."
+            options:
+              collection: auteurs-retraitelibre
+              value: "{basename}"
+              label: "{fields.nom}"
+              search: fields.nom
+          - name: brouillon
+            label: Brouillon
+            type: boolean
+            default: false
+            description: "Activé : l’article reste caché, même après sa date."
       - name: meta
         label: Méta éléments
         type: object
         required: true
-        collapsible:
-          collapsed: false
+        collapsible: true
         fields:
           - name: title
             label: Title
             type: string
-            description: "Titre affiché dans Google. 65 signes au maximum. Vide : reprend le titre H1."
+            pattern:
+              regex: ^.{0,65}$
+              message: "Title trop long : 65 caractères au maximum, espaces compris."
+            description: "Titre affiché dans Google. 65 caractères au maximum. Vide : reprend le titre H1."
           - name: description
             label: Meta description
             type: text
             required: true
-            description: Texte affiché sous le titre dans Google. De 70 à 160 signes.
+            pattern:
+              regex: ^[\s\S]{70,160}$
+              message: La meta description doit faire de 70 à 160 caractères, espaces compris.
+            description: Texte affiché sous le titre dans Google. De 70 à 160 caractères.
           - name: url
             label: URL
             type: string
@@ -146,6 +207,46 @@ content:
               regex: ^[a-z0-9-]*$
               message: Minuscules sans accent, chiffres et tirets seulement.
             description: "Fin de l’adresse, après www.retraitelibre.fr/blog/. Vide : créée à partir du titre. Ne plus la changer une fois l’article en ligne."
+  - name: auteurs-retraitelibre
+    label: Auteurs Retraite Libre
+    type: collection
+    path: sites/retraitelibre/auteurs
+    subfolders: false
+    format: yaml
+    filename: "{primary}.yml"
+    create:
+      label: Nouvel auteur
+    operations:
+      rename: false
+      delete: false
+    view:
+      fields:
+        - nom
+        - fonction
+      primary: nom
+      sort:
+        - nom
+      search:
+        - nom
+    fields:
+      - name: nom
+        label: Nom
+        type: string
+        required: true
+        description: Une vraie personne, qui a donné son accord.
+      - name: fonction
+        label: Fonction
+        type: string
+        description: "Exemple : « Conseillère en gestion de patrimoine »."
+      - name: bio
+        label: Présentation
+        type: text
+        description: Une ou deux phrases, affichées à la fin de ses articles.
+      - name: photo
+        label: Photo
+        type: image
+        options:
+          media: photos-retraitelibre
 settings:
   content:
     merge: true

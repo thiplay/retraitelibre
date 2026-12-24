@@ -1,9 +1,12 @@
 ---
 title: "Travaux pour seniors : Guide complet des aides financières après 60 ans"
-category: "amenager"
-date: 2025-11-07
-image: "../photos/travaux-pour-seniors.jpg"
-imageAlt: "Homme coupant une planche à la scie dans une pièce en travaux"
+image:
+  photo: "../photos/travaux-pour-seniors.jpg"
+  alt: "Homme coupant une planche à la scie dans une pièce en travaux"
+classement:
+  category: "amenager"
+publication:
+  date: 2025-11-07
 meta:
   title: "Travaux pour seniors après 60 ans : aides, financements à connaitre en 2025"
   description: "Découvrez toutes les aides pour financer vos travaux après 60 ans : MaPrimeAdapt’, caisses de retraite, collectivités locales et prêt viager hypothécaire. Améliorez confort, sécurité et autonomie à domicile sans stress financier."

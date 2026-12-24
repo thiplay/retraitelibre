@@ -1,9 +1,12 @@
 ---
 title: "Quelles aides pour adapter son logement à la retraite ? Guide complet 2025"
-category: "amenager"
-date: 2025-11-07
-image: "../photos/aides-amenagement-domicile.jpg"
-imageAlt: "Salle de bain adaptée avec barres d’appui et douche de plain-pied"
+image:
+  photo: "../photos/aides-amenagement-domicile.jpg"
+  alt: "Salle de bain adaptée avec barres d’appui et douche de plain-pied"
+classement:
+  category: "amenager"
+publication:
+  date: 2025-11-07
 meta:
   title: "Quelles aides pour adapter son logement à la retraite ? Guide 2025"
   description: "Ma Prime Adapt’, CNAV, APA… Tour d’horizon 2025 des aides pour sécuriser votre logement et rester autonome plus longtemps."

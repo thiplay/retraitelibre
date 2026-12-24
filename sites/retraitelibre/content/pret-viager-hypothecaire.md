@@ -1,9 +1,12 @@
 ---
 title: "Prêt viager hypothécaire : une solution de financement flexible pour les seniors"
-category: "investissement"
-date: 2025-11-07
-image: "../photos/pret-viager-hypothecaire.jpg"
-imageAlt: "Maison ancienne en pierre au toit d’ardoise, entourée d’un jardin"
+image:
+  photo: "../photos/pret-viager-hypothecaire.jpg"
+  alt: "Maison ancienne en pierre au toit d’ardoise, entourée d’un jardin"
+classement:
+  category: "investissement"
+publication:
+  date: 2025-11-07
 meta:
   title: "Prêt viager hypothécaire : financer sa retraite tout en restant propriétaire"
   description: "Découvrez le prêt viager hypothécaire : une solution pour obtenir des fonds à la retraite tout en restant propriétaire de votre bien immobilier."

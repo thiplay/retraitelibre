@@ -1,9 +1,12 @@
 ---
 title: "Comment optimiser vos revenus à la retraite"
-category: "epargner"
-date: 2025-07-25
-image: "../photos/augmenter-sa-retraite.jpg"
-imageAlt: "Femme âgée lisant à la table de sa cuisine, une canne à la main"
+image:
+  photo: "../photos/augmenter-sa-retraite.jpg"
+  alt: "Femme âgée lisant à la table de sa cuisine, une canne à la main"
+classement:
+  category: "epargner"
+publication:
+  date: 2025-07-25
 meta:
   title: "Comment augmenter sa retraite"
   description: "Découvrez des stratégies efficaces pour augmenter votre retraite et profiter pleinement de votre temps libre. Améliorez vos revenus avec nos conseils pratiques."

@@ -1,9 +1,12 @@
 ---
 title: "Anticiper la transmission de son patrimoine : guide complet"
-category: "transmettre"
-date: 2025-11-14
-image: "../photos/ancitiper-transmission-patrimoine.jpg"
-imageAlt: "Main d’un bébé posée sur celle d’une personne âgée"
+image:
+  photo: "../photos/ancitiper-transmission-patrimoine.jpg"
+  alt: "Main d’un bébé posée sur celle d’une personne âgée"
+classement:
+  category: "transmettre"
+publication:
+  date: 2025-11-14
 meta:
   title: "Anticiper la transmission de son patrimoine : guide complet et pratique"
   description: "Découvrez comment organiser votre succession, réduire les droits de succession et protéger vos héritiers grâce aux donations, assurance-vie et SCI."

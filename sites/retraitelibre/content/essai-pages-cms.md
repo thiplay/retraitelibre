@@ -1,11 +1,14 @@
 ---
 title: Essai Pages CMS
-category: amenager
-section: changer-de-logement
-date: 2027-01-15
-brouillon: false
-image: ../photos/aides-amenagement-domicile.jpg
-imageAlt: une phrase courte
+image:
+  photo: ../photos/aides-amenagement-domicile.jpg
+  alt: une phrase courte
+classement:
+  category: amenager
+  section: changer-de-logement
+publication:
+  date: 2027-01-15
+  brouillon: false
 meta:
   title: Essai Pages CMS
   description: >-

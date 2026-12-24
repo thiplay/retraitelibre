@@ -1,9 +1,12 @@
 ---
 title: "Lutter contre l’isolement des personnes âgées : conseils et solutions pour rester connecté"
-category: "profiter"
-date: 2026-01-13
-image: "../photos/isolement-personnes-ages.jpg"
-imageAlt: "Personnes âgées discutant et souriant autour d’une boisson"
+image:
+  photo: "../photos/isolement-personnes-ages.jpg"
+  alt: "Personnes âgées discutant et souriant autour d’une boisson"
+classement:
+  category: "profiter"
+publication:
+  date: 2026-01-13
 meta:
   title: "Lutter contre l’isolement des seniors : conseils et solutions pratiques"
   description: "Découvrez nos conseils pour maintenir le lien social, rompre la solitude et profiter pleinement de la vie en restant actif et entouré à tout âge."

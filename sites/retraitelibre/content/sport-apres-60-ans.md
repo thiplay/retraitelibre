@@ -1,9 +1,12 @@
 ---
 title: "Sport après 60 ans : Bienfaits, activités et conseils pratiques"
-category: "profiter"
-date: 2026-01-13
-image: "../photos/sport-apres-60-ans.jpg"
-imageAlt: "Randonneur avec sac à dos et bâton de marche face à un lac de montagne"
+image:
+  photo: "../photos/sport-apres-60-ans.jpg"
+  alt: "Randonneur avec sac à dos et bâton de marche face à un lac de montagne"
+classement:
+  category: "profiter"
+publication:
+  date: 2026-01-13
 meta:
   title: "Sport après 60 ans : Bienfaits, activités et conseils pratiques"
   description: "Découvrez les meilleurs sports après 60 ans, leurs bienfaits pour la santé, comment se muscler, prévenir les blessures et rester actif en toute sécurité."

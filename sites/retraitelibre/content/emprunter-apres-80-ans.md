@@ -1,9 +1,12 @@
 ---
 title: "Emprunter après 80 ans : Guide pratique sur le crédit senior"
-category: "investissement"
-date: 2026-01-13
-image: "../photos/emprunter-apres-80-ans.jpg"
-imageAlt: "Homme âgé écrivant sur une feuille à table"
+image:
+  photo: "../photos/emprunter-apres-80-ans.jpg"
+  alt: "Homme âgé écrivant sur une feuille à table"
+classement:
+  category: "investissement"
+publication:
+  date: 2026-01-13
 meta:
   title: "Emprunter après 80 ans : Explication"
   description: "Découvrez comment emprunter après 80 ans avec des conseils pratiques sur le crédit senior, pour financer vos projets et profiter pleinement de votre retraite."

@@ -38,9 +38,10 @@ for (const f of fs.readdirSync(D).filter((f) => f.startsWith('blog__'))) {
   await sharp(buf).rotate().resize({ width: 1800, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(`sites/retraitelibre/photos/${slug}.jpg`);
   const h1 = clean($('h1').first().text());
   const d = new Date($('.js-date').first().text() + ' UTC').toISOString().slice(0, 10);
-  const fm = { title: h1, seoTitle: clean($('title').text()) || h1, description: clean($('meta[name="description"]').attr('content') || ''), category: MOVE[slug] || CAT[clean($('.blog_post_categorie_tag').first().text())], date: d, image: `../photos/${slug}.jpg`, imageAlt: '' };
-  let y = Object.entries(fm).map(([k, v]) => `${k}: ${k === 'date' ? v : JSON.stringify(v)}`).join('\n');
+  const category = MOVE[slug] || CAT[clean($('.blog_post_categorie_tag').first().text())];
+  const fm = { title: h1, image: { photo: `../photos/${slug}.jpg`, alt: '' }, classement: { category }, publication: { date: d }, meta: { title: clean($('title').text()) || h1, description: clean($('meta[name="description"]').attr('content') || ''), url: slug } };
+  let y = Object.entries(fm).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n');
   if (faq.length) y += '\nfaq:\n' + faq.map((x) => `  - q: ${JSON.stringify(x.q)}\n    a: ${JSON.stringify(x.a)}`).join('\n');
   fs.writeFileSync(`sites/retraitelibre/content/${slug}.md`, `---\n${y}\n---\n\n${md}\n`);
-  console.log(slug, fm.category, d, clean(body.text()).split(' ').length, 'mots html /', md.split(/\s+/).length, 'md');
+  console.log(slug, category, d, clean(body.text()).split(' ').length, 'mots html /', md.split(/\s+/).length, 'md');
 }

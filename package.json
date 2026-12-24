@@ -1,8 +1,34 @@
 {
-  "name": "socle-medias", "private": true, "type": "module", "version": "0.1.0",
-  "engines": { "node": ">=22" },
-  "scripts": { "dev": "astro dev", "check": "node scripts/verifier.mjs", "build": "node scripts/verifier.mjs && astro build", "preview": "astro preview", "nouveau-site": "node scripts/nouveau-site.mjs" },
-  "dependencies": { "@astrojs/sitemap": "3.7.4", "@fontsource-variable/gabarito": "^5.2.0", "@fontsource/atkinson-hyperlegible": "^5.2.0", "astro": "7.3.8", "sharp": "0.35.5" },
-  "devDependencies": { "cheerio": "^1.2.0", "turndown": "^7.2.5", "turndown-plugin-gfm": "^1.0.2" },
-  "overrides": { "@astrojs/compiler-binding": "0.5.1", "@astrojs/compiler-rs": "0.5.1" }
+  "name": "socle-medias",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "node scripts/verifier.mjs",
+    "build": "node scripts/verifier.mjs && astro build",
+    "preview": "astro preview",
+    "nouveau-site": "node scripts/nouveau-site.mjs",
+    "cms": "node scripts/pages-cms.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.4",
+    "@fontsource-variable/gabarito": "^5.2.0",
+    "@fontsource/atkinson-hyperlegible": "^5.2.0",
+    "astro": "7.3.8",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "@astrojs/compiler-binding": "0.5.1",
+    "@astrojs/compiler-rs": "0.5.1"
+  }
 }

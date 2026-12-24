@@ -10,11 +10,11 @@ const articles = defineCollection({
       seoTitle: z.string(),
       description: z.string(),
       category: z.string().refine((c) => c in site.rubriques, 'Rubrique absente de site.json'),
-      section: z.string().optional(), // id d'un groupe de la rubrique (site.json) : l'article s'y range tout seul
+      section: z.string().nullish(), // id d'un groupe de la rubrique (site.json) : l'article s'y range tout seul
       date: z.coerce.date(), // une date future = article programmé
       updated: z.coerce.date().optional(),
       image: image(),
-      imageAlt: z.string().default(''),
+      imageAlt: z.string().nullish().transform((t) => t ?? ''),
       brouillon: z.boolean().default(false),
       partenaire: z.string().optional(), // article sponsorisé : mention affichée
       offre: z.object({ titre: z.string(), texte: z.string(), bouton: z.string(), url: z.url() }).optional(), // lien rémunéré, toujours signalé

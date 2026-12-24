@@ -1,0 +1,135 @@
+# Écrit par « npm run cms ». Ne pas modifier à la main.
+media:
+  - name: photos-retraitelibre
+    label: Photos Retraite Libre
+    input: sites/retraitelibre/photos
+    output: ../photos
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+    rename: safe
+    maxsize: 10MB
+content:
+  - name: articles-retraitelibre
+    label: Articles Retraite Libre
+    type: collection
+    path: sites/retraitelibre/content
+    subfolders: false
+    filename:
+      template: "{primary}.md"
+      field: create
+    operations:
+      rename: false
+      delete: false
+    view:
+      fields:
+        - title
+        - category
+        - date
+        - brouillon
+      primary: title
+      sort:
+        - date
+        - title
+      search:
+        - title
+        - description
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: seoTitle
+        label: Titre pour Google
+        type: string
+        required: true
+        description: 65 signes au maximum. Différent pour chaque article.
+      - name: description
+        label: Résumé
+        type: text
+        required: true
+        description: De 70 à 160 signes. Affiché dans Google et en tête de certaines listes.
+      - name: category
+        label: Rubrique
+        type: select
+        required: true
+        options:
+          values:
+            - value: epargner
+              label: Épargner
+            - value: investissement
+              label: Investir
+            - value: transmettre
+              label: Transmettre
+            - value: profiter
+              label: Profiter
+            - value: amenager
+              label: Aménager
+      - name: section
+        label: Section
+        type: select
+        description: Choisir une section de la même rubrique.
+        options:
+          values:
+            - value: augmenter-ses-revenus
+              label: "Épargner : Augmenter ses revenus"
+            - value: placer-son-argent
+              label: "Épargner : Choisir où placer son argent"
+            - value: se-proteger
+              label: "Épargner : Se protéger, soi et ses proches"
+            - value: emprunter-selon-son-age
+              label: "Investir : Emprunter, selon votre âge"
+            - value: financer-sans-vendre
+              label: "Investir : Financer sans vendre son logement"
+            - value: preparer-ses-revenus
+              label: "Investir : Préparer ses revenus futurs"
+            - value: anticiper
+              label: "Transmettre : S’y prendre à temps"
+            - value: transmettre-un-bien
+              label: "Transmettre : Transmettre un bien immobilier"
+            - value: voyager
+              label: "Profiter : Partir en voyage"
+            - value: forme-et-lien
+              label: "Profiter : Garder la forme et le lien"
+            - value: financer-ses-travaux
+              label: "Aménager : Financer ses travaux"
+            - value: equiper-son-logement
+              label: "Aménager : S’équiper"
+            - value: changer-de-logement
+              label: "Aménager : Changer de logement"
+      - name: date
+        label: Date de publication
+        type: date
+        required: true
+        description: "Une date future programme l’article : il sort ce jour-là, le matin."
+      - name: brouillon
+        label: Brouillon (caché sur le site)
+        type: boolean
+        default: false
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        options:
+          media: photos-retraitelibre
+      - name: imageAlt
+        label: Description de la photo
+        type: string
+        required: true
+        description: Ce que l’on voit, en une phrase, pour les personnes qui ne voient pas l’image.
+      - name: body
+        label: Texte
+        type: rich-text
+        description: Commencer les grandes parties par un titre de niveau 2.
+        options:
+          media: photos-retraitelibre
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user

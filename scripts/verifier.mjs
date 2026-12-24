@@ -1,10 +1,12 @@
 // Contrôle d'un site avant build : SITE=<nom> npm run check. Les erreurs bloquent, les alertes non.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { parse } from 'yaml';
 const S = process.env.SITE || 'retraitelibre', D = `sites/${S}`, err = [], al = [];
 const site = JSON.parse(readFileSync(`${D}/site.json`, 'utf8'));
 const A = readdirSync(`${D}/content`).filter((f) => f.endsWith('.md')).map((f) => {
   const [, y, ...b] = readFileSync(`${D}/content/${f}`, 'utf8').replace(/\r/g, '').split(/^---$/m);
-  const v = (k) => y.match(new RegExp(`^${k}: *"?(.*?)"?$`, 'm'))?.[1] ?? '';
+  let d = {}; try { d = parse(y) ?? {}; } catch (e) { err.push(`${f} : en-tête illisible (${e.message.split('\n')[0]})`); }
+  const v = (k) => String(d[k] ?? '');
   return { id: f.slice(0, -3), v, body: b.join('---') };
 });
 const dehors = (a) => a.v('brouillon') === 'true' || new Date(a.v('date')) > new Date();

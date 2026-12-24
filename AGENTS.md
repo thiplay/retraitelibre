@@ -20,6 +20,7 @@ sites/<nom>/photos/     images d'origine, le site crée les versions légères
 - **Search Console :** validation par enregistrement DNS chez Cloudflare (propriété de domaine), à conserver ensuite. Rien à ajouter au code ni au bandeau. Le bandeau ne sert qu'à Google Analytics (`ga4`).
 - **Accueil :** textes et photos dans `accueil` (site.json). `aide` et `cles` sont facultatifs ; `joindre` mène au formulaire. Ne pas y parler du financement du site (choix du client).
 - **Ranger un article :** `section: <id>` dans l'article (id du groupe dans site.json). Il s'y place seul à sa sortie. `slugs` sert à choisir l'ordre à la main ; le premier du premier groupe est le guide « Pour commencer ».
+- **Éditeur Pages CMS (à l'essai) :** réglages dans `.pages.yml`, écrits par `npm run cms` à partir des `site.json`. À relancer après un changement de rubrique ou de section, et après `nouveau-site`.
 - **Pagination :** réglée par `pagination` (site.json). Au-delà de 6 guides, une section a sa page `/rubrique/section` ; au-delà de 24, les listes ont des pages numérotées. Ne plus changer un id de section une fois sa page en ligne.
 - Ne jamais changer l'URL d'un article en ligne sans l'ajouter à `redirections`.
 - Astro et son compilateur sont épinglés : une version plus récente (7.5.3) a été bloquée par le contrôle d'applications Windows du poste de développement.

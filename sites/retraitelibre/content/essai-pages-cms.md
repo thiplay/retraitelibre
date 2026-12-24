@@ -19,7 +19,7 @@ classement:
 publication:
   date: 2027-01-15T02:04:00+01:00
   updated: 2026-12-25
-  auteur: jeanne
+  auteur: paulo
   brouillon: false
 meta:
   title: Essai Pages CMS

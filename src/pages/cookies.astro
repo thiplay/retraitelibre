@@ -2,4 +2,13 @@
 import Page from '../layouts/Page.astro';
 import { SITE } from '../data/site';
 ---
-<Page title="Cookies" noindex>{SITE.ga4 ? <p>Avec votre accord seulement, Google Analytics mesure les pages consultées. Rien n’est chargé avant votre choix, modifiable à tout moment avec « Gérer les cookies » en bas de page. Aucun cookie publicitaire.</p> : <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience.</p>}<p>Si vous agrandissez le texte d’un guide, ce choix est enregistré dans votre navigateur, sur votre appareil uniquement. Vous pouvez l’effacer en revenant au texte normal.</p></Page>
+<Page title="Cookies" noindex>
+{SITE.ga4 ? <>
+<p>{SITE.nom} n’utilise aucun cookie publicitaire. Avec votre accord seulement, Google Analytics compte les visites et les pages lues, pour nous aider à améliorer les guides. Rien n’est chargé avant votre choix.</p>
+<h2>Les cookies de mesure d’audience</h2>
+<dl><dt>_ga</dt><dd>Distingue un visiteur d’un autre. Déposé par Google Analytics, gardé 13 mois au maximum.</dd><dt>_ga_ suivi d’un code</dt><dd>Regroupe les pages vues pendant une même visite. Déposé par Google Analytics, gardé 13 mois au maximum.</dd></dl>
+<h2>Changer d’avis</h2><p>Utilisez le bouton « Gérer les cookies », en bas de chaque page. Si vous refusez après avoir accepté, ces cookies sont effacés. Votre choix est gardé 6 mois, puis la question vous est posée à nouveau.</p>
+</> : <p>{SITE.nom} ne dépose aucun cookie, ni publicitaire, ni de mesure d’audience.</p>}
+<h2>Ce qui reste sur votre appareil</h2>
+<p>Si vous agrandissez le texte d’un guide, ce réglage est enregistré dans votre navigateur pour vos prochaines lectures.{SITE.ga4 && ' Votre choix sur les cookies l’est aussi.'} Ces informations ne nous sont pas transmises. Vous pouvez les effacer dans les réglages de votre navigateur.</p>
+<p>Pour en savoir plus sur vos données, lisez les <a href="/mentions-legales#donnees">mentions légales</a>.</p></Page>

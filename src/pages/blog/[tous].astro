@@ -1,0 +1,8 @@
+---
+// Fragment, pas une page : toutes les cartes, lues par la recherche quand « Tous les guides » a plusieurs pages.
+import Carte from '../../components/Carte.astro';
+import { articlesPublies, decouper } from '../../data/site';
+export const partial = true;
+export async function getStaticPaths() { return decouper(await articlesPublies()).length > 1 ? [{ params: { tous: 'tous' } }] : []; }
+---
+{(await articlesPublies()).map((a) => <Carte a={a} niveau="h2" />)}

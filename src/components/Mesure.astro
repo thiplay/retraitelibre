@@ -1,5 +1,6 @@
 ---
 // Google Analytics : chargé uniquement après accord, refus aussi simple que l'accord, choix gardé 6 mois.
+// Cookies limités à 13 mois, sans prolongation à chaque visite (par défaut chez Google : 2 ans, prolongés).
 import { SITE } from '../data/site';
 const id = SITE.ga4 as string | null;
 ---
@@ -9,7 +10,7 @@ const id = SITE.ga4 as string | null;
   if (m) {
     const id = m.dataset.ga4!, w = window as any, K = 'mesure';
     const lire = () => { try { const c = JSON.parse(localStorage.getItem(K) || 'null'); return c && Date.now() - c.t < 182 * 864e5 ? c.ok : null; } catch { return null; } };
-    const charger = () => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.append(s); w.dataLayer = []; w.gtag = function () { w.dataLayer.push(arguments); }; w.gtag('js', new Date()); w.gtag('config', id); };
+    const charger = () => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.append(s); w.dataLayer = []; w.gtag = function () { w.dataLayer.push(arguments); }; w.gtag('js', new Date()); w.gtag('config', id, { cookie_expires: 33696000, cookie_update: false }); };
     const choix = (ok: boolean) => { const avant = lire(); try { localStorage.setItem(K, JSON.stringify({ ok, t: Date.now() })); } catch {} m.hidden = true; if (ok && !avant) charger(); if (!ok && avant) { document.cookie.split('; ').filter((c) => c.startsWith('_ga')).forEach((c) => { document.cookie = `${c.split('=')[0]}=;max-age=0;path=/;domain=.${location.hostname.replace(/^www\./, '')}`; }); location.reload(); } };
     const c = lire(); if (c === null) m.hidden = false; else if (c) charger();
     m.querySelector('[data-oui]')!.addEventListener('click', () => choix(true)); m.querySelector('[data-non]')!.addEventListener('click', () => choix(false));

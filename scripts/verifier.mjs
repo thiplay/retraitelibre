@@ -23,6 +23,19 @@ for (const a of A) {
   const y = [...(a.v('title') + a.v('seoTitle')).matchAll(/20\d\d/g)].find(([x]) => +x < an); if (y) al.push(`${a.id} : année ${y[0]} dans le titre`);
 }
 for (const [r, x] of Object.entries(site.rubriques)) for (const g of x.groupes) for (const s of g.slugs) if (!A.some((a) => a.id === s && a.v('category') === r)) err.push(`site.json : ${s} n'est pas un article de ${r}`);
+for (const [k, v] of Object.entries(site.reseaux ?? {})) if (v && !/^https:\/\/[^\s]+\.[^\s]+\/\S+/.test(v)) err.push(`site.json, réseau ${k} : adresse complète attendue (https://…)`);
+if (!site.contact.email) (site.enConstruction ? al : err).push('site.json, contact.email : adresse qui reçoit le formulaire à remplir');
+else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contact.email)) err.push('site.json, contact.email : adresse invalide');
+for (const [r, x] of Object.entries(site.rubriques)) { const ids = x.groupes.map((g) => g.id); if (ids.some((i) => !/^[a-z0-9-]+$/.test(i ?? '')) || new Set([...ids, 'autres-guides']).size !== ids.length + 1) err.push(`site.json : dans ${r}, chaque section doit avoir un id unique (minuscules, chiffres, tirets)`); }
+for (const a of A) {
+  if (['tous', 'page'].includes(a.id)) err.push(`${a.id} : nom de fichier réservé`);
+  const g = site.rubriques[a.v('category')]?.groupes ?? [], s = a.v('section');
+  if (s && !g.some((x) => x.id === s)) err.push(`${a.id} : section « ${s} » absente de la rubrique ${a.v('category')}`);
+  if (!s && g.length && !g.some((x) => x.slugs.includes(a.id))) al.push(`${a.id} : sans section, il ira dans « Autres guides »`);
+}
+for (const k of ['aide', 'cles']) { const b = site.accueil[k]; if (b?.image && !existsSync(`sites/${S}/photos/${b.image}`)) err.push(`site.json, accueil.${k} : photo ${b.image} introuvable`); for (const r of Object.keys(b?.items ?? {})) if (!(r in site.rubriques)) err.push(`site.json, accueil.cles : rubrique ${r} inconnue`); }
+const sansAdresse = Object.entries(site.reseaux ?? {}).filter(([, v]) => !v).map(([k]) => k);
+if (sansAdresse.length) (site.enConstruction ? al : err).push(`réseaux sociaux sans adresse (à remplir, ou à retirer de site.json) : ${sansAdresse.join(', ')}`);
 const vides = Object.entries(site.editeur).filter(([, v]) => !v).map(([k]) => k);
 if (vides.length) (site.enConstruction ? al : err).push(`mentions légales à compléter : ${vides.join(', ')}`);
 al.forEach((x) => console.log('alerte  ' + x)); err.forEach((x) => console.error('ERREUR  ' + x));

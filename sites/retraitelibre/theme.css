@@ -1,6 +1,11 @@
-/* Tout ce qui change d'un site à l'autre : polices, couleurs, arrondis */
-@import '@fontsource-variable/gabarito/wght.css';
-@import '@fontsource/atkinson-hyperlegible/latin-400.css';
-@import '@fontsource/atkinson-hyperlegible/latin-700.css';
-@import '@fontsource/atkinson-hyperlegible/latin-400-italic.css';
-:root{--encre:#14323d;--doux:#48616a;--lien:#0b5f78;--fond:#fff;--brume:#eef6f8;--trait:#c9d9de;--accent:#9bd9ea;--c:var(--accent);--titre:'Gabarito Variable',sans-serif;--texte:'Atkinson Hyperlegible',sans-serif;--r:18px}
+/* Tout ce qui change d'un site à l'autre : polices, couleurs, arrondis (préchargement : polices.ts) */
+/* fallback : le texte attend la police 0,1 s ; au-delà, secours au même gabarit puis bascule discrète. */
+@font-face{font-family:'Gabarito';font-weight:400 900;font-style:normal;font-display:fallback;src:url('@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Atkinson';font-weight:400;font-style:normal;font-display:fallback;src:url('@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Atkinson';font-weight:700;font-style:normal;font-display:fallback;src:url('@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Atkinson';font-weight:400;font-style:italic;font-display:fallback;src:url('@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2')}
+/* Secours : police système mise au même gabarit, si la vraie police arrive trop tard. */
+@font-face{font-family:'Titre secours';font-weight:700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Helvetica Bold');size-adjust:93.2%;ascent-override:100.9%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'Texte secours';font-weight:400;src:local('Arial'),local('Roboto'),local('Helvetica');size-adjust:99.2%;ascent-override:95.8%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Texte secours';font-weight:700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Helvetica Bold');size-adjust:100.3%;ascent-override:94.7%;descent-override:28.9%;line-gap-override:0%}
+:root{--encre:#14323d;--doux:#48616a;--lien:#0b5f78;--fond:#fff;--brume:#eef6f8;--trait:#c9d9de;--accent:#9bd9ea;--c:var(--accent);--titre:'Gabarito','Titre secours',sans-serif;--texte:'Atkinson','Texte secours',sans-serif;--r:18px}

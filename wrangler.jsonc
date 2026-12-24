@@ -1,5 +1,8 @@
 {
   "name": "retraitelibre",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "drop-trailing-slash" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page", "html_handling": "drop-trailing-slash" },
+  // Envoi du formulaire : gratuit vers une adresse de destination vérifiée dans Cloudflare.
+  "send_email": [{ "name": "EMAIL" }]
 }

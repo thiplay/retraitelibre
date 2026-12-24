@@ -1,27 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import Carte from '../components/Carte.astro';
-import { articlesPublies, RUBRIQUES, SITE } from '../data/site';
-const liste = await articlesPublies();
+import Guides from '../components/Guides.astro';
 ---
-<Base title={`Tous nos guides | ${SITE.nom}`} description={SITE.blog.description}>
-<div class="tete" style="--c:var(--brume)"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>Tous les guides</nav><h1>{SITE.blog.titre}</h1>
-  <label class="champ"><span>{SITE.blog.aide}</span><input type="search" id="q" autocomplete="off"></label>
-  <div class="filtres" role="group" aria-label="Filtrer par rubrique"><button data-f="" aria-pressed="true">Tout</button>{Object.entries(RUBRIQUES).map(([s, r]) => <button data-f={s} aria-pressed="false" style={`--c:${r.couleur}`}>{r.nom}</button>)}</div>
-</div></div>
-<div class="w sec"><p class="meta" id="n" aria-live="polite">{liste.length} guides</p><div class="grille">{liste.map((a) => <Carte a={a} niveau="h2" />)}</div></div>
-</Base>
-<script>
-  // Arrivée depuis « Rechercher » : le curseur est déjà dans le champ.
-  if (location.hash === '#q') document.getElementById('q')!.focus();
-  const q = document.querySelector<HTMLInputElement>('#q')!, n = document.getElementById('n')!, cartes = [...document.querySelectorAll<HTMLElement>('.carte')], bs = [...document.querySelectorAll<HTMLButtonElement>('[data-f]')];
-  const net = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); let f = '';
-  const maj = () => { let c = 0; const mots = net(q.value).split(/\s+/).filter(Boolean); cartes.forEach((k) => { const ok = (!f || k.dataset.rubrique === f) && mots.every((m) => net(k.dataset.texte!).includes(m)); k.hidden = !ok; if (ok) c++; }); n.textContent = c ? `${c} guide${c > 1 ? 's' : ''}` : 'Aucun guide ne correspond. Essayez un mot plus court ou une autre rubrique.'; };
-  q.addEventListener('input', maj);
-  bs.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f!; bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); maj(); }));
-</script>
-<style>
-.champ span{display:block;margin-bottom:.4rem}.champ input{width:min(100%,34rem);min-height:56px;padding:0 1.2rem;font:1.1rem var(--texte);color:var(--encre);border:2px solid var(--encre);border-radius:14px;background:#fff}
-.filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}.filtres button{min-height:46px;padding:0 1.1rem;border-radius:99px;border:2px solid transparent;background:#fff;color:var(--encre);font:1rem var(--texte);cursor:pointer}.filtres button:hover{border-color:var(--encre)}.filtres [aria-pressed=true]{background:var(--c);border-color:var(--encre);font-weight:700}
-:global(.carte[hidden]){display:none}
-</style>
+<Guides n={1} />

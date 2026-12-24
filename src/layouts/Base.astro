@@ -1,8 +1,13 @@
 ---
 import '@site/theme.css';
 import '../styles/global.css';
-import { Image } from 'astro:assets';
-import logo from '@site/logo.png';
+import polices from '@site/polices';
+// Lettrage du logo, facultatif : sans nom.svg, le nom s'affiche dans la police des titres.
+const noms = import.meta.glob<{ default: any }>('@site/nom*.svg', { eager: true });
+const lettrage = (f: string) => Object.entries(noms).find(([k]) => k.endsWith(`/${f}.svg`))?.[1].default;
+const Nom = lettrage('nom'), NomMobile = lettrage('nom-mobile') ?? Nom;
+import Logo from '@site/logo.svg';
+import Reseaux from '../components/Reseaux.astro';
 import Mesure from '../components/Mesure.astro';
 import { RUBRIQUES, SITE } from '../data/site';
 interface Props { title: string; description?: string; image?: string; type?: string; jsonld?: object[]; noindex?: boolean }
@@ -17,7 +22,8 @@ const url = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), SITE.url).href
 <title>{title}</title>
 {description && <meta name="description" content={description}>}
 {(noindex || SITE.enConstruction) && <meta name="robots" content="noindex">}
-<link rel="canonical" href={url}><link rel="icon" href="/favicon.png">
+{polices.map((p) => <link rel="preload" href={p} as="font" type="font/woff2" crossorigin>)}
+<link rel="canonical" href={url}><link rel="icon" href="/favicon.png"><meta name="theme-color" content="#ffffff">
 <meta property="og:title" content={title}><meta property="og:type" content={type}><meta property="og:url" content={url}><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content={SITE.nom}>
 {description && <meta property="og:description" content={description}>}
 {image && <meta property="og:image" content={new URL(image, SITE.url).href}>}
@@ -28,7 +34,7 @@ const url = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), SITE.url).href
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header><div class="w barre">
-  <a class="logo" href="/"><Image src={logo} alt="" width={36} loading="eager" />{SITE.nom}</a>
+  <a class="logo" href="/" aria-label={SITE.nom}><Logo width={36} height={42} aria-hidden="true" />{Nom ? <><Nom class="lettres large" aria-hidden="true" /><NomMobile class="lettres etroit" aria-hidden="true" /></> : SITE.nom}</a>
   <a class="btn contact" href="/contact"><span class="long">{SITE.contact.bouton}</span><span class="court">{SITE.contact.court}</span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Rubriques">
@@ -37,28 +43,48 @@ const url = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), SITE.url).href
   </nav>
 </div></header>
 <main id="contenu"><slot /></main>
-<footer><div class="w pied">
-  <div><strong class="nom">{SITE.nom}</strong><p>{SITE.baseline}</p></div>
-  <nav aria-label="Rubriques, bas de page">{Object.entries(RUBRIQUES).map(([s, r]) => <a href={`/${s}`}>{r.nom}</a>)}</nav>
-  <nav aria-label="Informations"><a href="/blog">Tous les guides</a><a href="/a-propos-de-nous">À propos</a><a href="/contact">Contact</a><a href="/mentions-legales">Mentions légales</a><a href="/cookies">Cookies</a>{SITE.ga4 && <button type="button" data-choix>Gérer les cookies</button>}</nav>
+<footer><div class="w">
+  <div class="pied">
+    <div class="marque"><strong class="nom"><img src={Logo.src} alt="" width="44" height="52" loading="lazy" />{Nom ? <Nom class="lettres" role="img" aria-label={SITE.nom} /> : SITE.nom}</strong><p>{SITE.baseline}</p></div>
+    <nav aria-labelledby="pied-guides"><p class="tp" id="pied-guides">Nos guides</p><ul class="deux">{Object.entries(RUBRIQUES).map(([s, r]) => <li><a href={`/${s}`}>{r.nom}</a></li>)}<li><a href="/blog">Tous les guides</a></li></ul></nav>
+    <div><nav aria-labelledby="pied-nous"><p class="tp" id="pied-nous">Qui sommes-nous</p><ul><li><a href="/a-propos-de-nous">À propos</a></li><li><a href="/contact">Nous contacter</a></li></ul></nav></div>
+    <Reseaux />
+  </div>
+  <nav class="legal" aria-label="Informations légales"><span>© {new Date().getFullYear()} {SITE.nom}</span><a href="/mentions-legales">Mentions légales</a><a href="/cookies">Cookies</a>{SITE.ga4 && <button type="button" data-choix>Gérer les cookies</button>}</nav>
 </div></footer>
 <Mesure />
 <script>
   const b = document.querySelector<HTMLButtonElement>('.menu')!;
   b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(o)); document.getElementById('nav')!.classList.toggle('ouvert', o); });
+  // L'en-tête s'efface quand on descend et revient dès qu'on remonte un peu.
+  const h = document.querySelector<HTMLElement>('body > header')!, racine = document.documentElement;
+  let avant = scrollY;
+  const cacher = (c: boolean) => { h.classList.toggle('cache', c); racine.classList.toggle('entete', !c && scrollY > h.offsetHeight); };
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY), d = y - avant;
+    if (y <= h.offsetHeight) cacher(false);
+    else if (Math.abs(d) < 8) return;
+    else cacher(d > 0 && b.getAttribute('aria-expanded') !== 'true' && !h.querySelector(':focus-visible'));
+    avant = y;
+  }, { passive: true });
+  h.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) cacher(false); });
 </script>
 <style>
-header{border-bottom:1px solid var(--trait)}
+header{position:sticky;top:0;z-index:4;background:#fff;box-shadow:0 -4px 0 #fff;border-bottom:1px solid var(--trait);transition:transform .3s}header.cache{transform:translateY(-101%)}header:has(#nav.ouvert){max-height:100dvh;overflow:auto}
+.etroit{display:none}.lettres{height:25px;width:auto;margin-top:-4px;--mot2:var(--lien)}footer .lettres{--mot2:#9bd8ea}
 .barre{display:flex;align-items:center;gap:.6rem;min-height:76px;flex-wrap:wrap}
 .logo{margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--titre);letter-spacing:-.02em;color:var(--encre);text-decoration:none}
 .court{display:none}.contact{order:3;white-space:nowrap;padding-inline:1.15rem}#nav{display:flex;gap:.1rem}.chercher{display:flex;align-items:center;gap:.4rem;--c:var(--brume)}#nav a{color:var(--encre);text-decoration:none;padding:.6rem .75rem;border-radius:99px}#nav a:hover,#nav a[aria-current]{background:var(--c)}
 .menu{display:none;min-height:48px;padding:0 1.2rem;border-radius:99px;border:2px solid var(--encre);background:#fff;color:var(--encre);font:700 1rem var(--texte)}
 @media(max-width:1120px){.menu{display:block;order:4}#nav{order:5;display:none;width:100%;flex-direction:column;padding-bottom:1rem}#nav.ouvert{display:flex}#nav a{padding:.8rem .75rem}}
-@media(max-width:480px){.long{display:none}.court{display:inline}.barre{gap:.4rem}.logo{font-size:1.08rem;gap:.35rem}.logo :global(img){width:28px}.contact,.menu{font-size:.9rem;padding-inline:.75rem}}
-@media(max-width:350px){.logo :global(img){display:none}}
-footer{background:var(--encre);color:#fff;padding:3rem 0}
-.pied{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}.pied p{color:#cfe0e5;max-width:36ch;margin:.5rem 0 0}.nom{font:700 1.3rem var(--titre)}
-.pied nav{display:flex;flex-direction:column}.pied nav a,.pied nav button{color:#fff;padding:.5rem 0}.pied nav button{background:none;border:0;font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
-@media(max-width:700px){.pied{grid-template-columns:1fr 1fr}.pied>div{grid-column:1/-1}}
+@media(max-width:480px){.long{display:none}.court{display:inline}.barre{gap:.4rem}.logo{font-size:1.08rem;gap:.35rem}.logo :global(svg:first-child){width:28px;height:33px}.logo .large{display:none}.logo .etroit{display:block;height:42px;margin-top:-3px}.contact,.menu{font-size:.9rem;padding-inline:.75rem}}
+@media(max-width:372px){.barre{gap:.3rem}.contact,.menu{padding-inline:.6rem}}
+@media(max-width:350px){.logo :global(svg:first-child){display:none}}
+footer{background:var(--encre);color:#fff;padding:3.25rem 0 1.25rem}
+.pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2.5rem 3.5rem}.marque{flex:0 1 21rem}.marque p{color:#cfe0e5;margin:.9rem 0 0}.nom{display:flex;align-items:center;gap:.6rem;font:700 1.3rem var(--titre)}
+footer :global(ul){list-style:none;margin:0;padding:0}footer :global(li){margin:0}footer .deux{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;column-gap:2.75rem}footer :global(.tp){font:700 1.08rem var(--titre);color:#fff;margin:0 0 .5rem}
+footer :global(nav a),footer nav button{display:inline-flex;align-items:center;min-height:44px;color:#e4eef1;text-decoration:none}footer :global(nav a:hover),footer nav button:hover{color:#fff;text-decoration:underline}footer nav button{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.75rem;margin-top:2.25rem;padding-top:.9rem;border-top:1px solid #3d5761;font-size:.94rem;color:#cfe0e5}.legal span{margin-right:auto}
+@media(max-width:700px){footer{padding-top:2.5rem}.pied{gap:2rem}.pied>*{flex:1 0 38%}.pied>:nth-child(-n+2){flex-basis:100%}.legal span{flex:1 0 100%}}
 </style>
 </body></html>

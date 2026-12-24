@@ -1,0 +1,20 @@
+---
+// Page d'une section, créée seulement quand la rubrique ne peut plus montrer tous ses guides.
+import Base from '../../../layouts/Base.astro';
+import Carte from '../../../components/Carte.astro';
+import Pages from '../../../components/Pages.astro';
+import { articlesPublies, decouper, RUBRIQUES, sections, SITE } from '../../../data/site';
+export async function getStaticPaths() {
+  const tous = await articlesPublies();
+  return Object.keys(RUBRIQUES).flatMap((rubrique) => sections(rubrique, tous).sections.filter((g) => g.page).flatMap((g) => decouper(g.items).map(({ n, items }, _, l) => ({ params: { rubrique, section: g.id, page: n > 1 ? String(n) : undefined }, props: { titre: g.titre, nombre: g.items.length, n, items, total: l.length } }))));
+}
+const { rubrique, section } = Astro.params, { titre, nombre, n, items, total } = Astro.props;
+const r = RUBRIQUES[rubrique], base = `/${rubrique}/${section}`, suite = n > 1 ? `, page ${n}` : '';
+const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Accueil', '/'], [r.nom, `/${rubrique}`], [titre, base]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + u })) }];
+---
+<Base title={`${titre} : ${nombre} guides${suite} | ${SITE.nom}`} description={`${titre} : ${nombre} guides pratiques de ${SITE.nom}, dans la rubrique « ${r.nom} »${suite}.`} jsonld={ld}>
+<div style={`--c:${r.couleur}`}>
+  <div class="tete"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span><a href={`/${rubrique}`}>{r.nom}</a><span>/</span>{titre}</nav><h1>{titre}</h1><p class="intro">{nombre} guides{n > 1 && `, page ${n} sur ${total}`}</p></div></div>
+  <div class="w sec"><div class="grille">{items.map((a, i) => <Carte a={a} rubrique={false} tot={i < 3} niveau="h2" />)}</div><Pages n={n} total={total} lien={(x) => x > 1 ? `${base}/${x}` : base} /></div>
+</div>
+</Base>

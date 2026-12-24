@@ -1,0 +1,6 @@
+---
+import Guides from '../../../components/Guides.astro';
+import { articlesPublies, decouper } from '../../../data/site';
+export async function getStaticPaths() { return decouper(await articlesPublies()).slice(1).map(({ n }) => ({ params: { n: String(n) } })); }
+---
+<Guides n={Number(Astro.params.n)} />

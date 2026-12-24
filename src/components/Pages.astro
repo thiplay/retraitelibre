@@ -1,0 +1,16 @@
+---
+// Pagination : de vrais liens, que Google peut suivre. Rien ne s'affiche s'il n'y a qu'une page.
+interface Props { n: number; total: number; lien: (n: number) => string }
+const { n, total, lien } = Astro.props;
+const montrees = [...new Set([1, n - 1, n, n + 1, total])].filter((x) => x >= 1 && x <= total);
+---
+{total > 1 && <nav class="pages" aria-label="Pages">
+  {n > 1 && <a class="btn clair" rel="prev" href={lien(n - 1)}>Précédent</a>}
+  <ol>{montrees.map((x, i) => <>{i > 0 && x - montrees[i - 1] > 1 && <li class="trou" aria-hidden="true">…</li>}<li><a href={lien(x)} aria-label={`Page ${x}`} aria-current={x === n ? 'page' : undefined}>{x}</a></li></>)}</ol>
+  {n < total && <a class="btn clair" rel="next" href={lien(n + 1)}>Suivant</a>}
+</nav>}
+<style>
+.pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem 1.25rem;margin-top:3rem}.pages[hidden]{display:none}
+ol{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0;padding:0}li a,.trou{display:grid;place-items:center;min-width:46px;height:46px;border-radius:99px;color:var(--encre);text-decoration:none}li a:hover{background:var(--brume);text-decoration:underline}li a[aria-current]{background:var(--encre);color:#fff;font-weight:700}
+@media(max-width:480px){ol{order:-1;width:100%;justify-content:center;gap:0}li a{min-width:44px}.trou{min-width:1.1rem}}
+</style>

@@ -1,10 +1,26 @@
 ---
 import Page from '../layouts/Page.astro';
 import { EDITEUR, SITE } from '../data/site';
+// Le site parle au nom de SITE.nom ; la société n'est nommée ici que comme éditrice et responsable des données.
+const societe = EDITEUR['Éditeur (nom ou raison sociale)'] ?? 'la société éditrice', mail = SITE.contact.email;
+const { 'Directeur de la publication': directeur, ...identite } = EDITEUR;
+const domaine = new URL(SITE.url).hostname;
 ---
 <Page title="Mentions légales" noindex>
-<h2>Éditeur du site</h2><dl>{Object.entries(EDITEUR).map(([k, v]) => <><dt>{k}</dt><dd>{v ?? <mark>À compléter</mark>}</dd></>)}</dl>
-<h2>Hébergement</h2><p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. cloudflare.com</p>
-<h2>Propriété intellectuelle</h2><p>Les contenus de {new URL(SITE.url).hostname} sont protégés par le droit de la propriété intellectuelle. Toute reproduction, totale ou partielle, nécessite l’accord écrit préalable de l’éditeur.</p>
-<h2>Données personnelles</h2><p>Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression des données vous concernant. Pour l’exercer, écrivez-nous depuis la <a href="/contact">page contact</a>.</p>
-<h2>Responsabilité</h2><p>Les informations publiées sont générales et ne remplacent pas l’avis d’un professionnel. L’éditeur ne peut garantir leur exhaustivité ni leur exactitude à tout moment.</p></Page>
+<h2>Éditeur du site</h2><p>{SITE.nom} est édité par la société {societe}. Une équipe dédiée s’occupe du site et répond aux lecteurs.</p>
+<dl>{Object.entries(identite).map(([k, v]) => <><dt>{k}</dt><dd>{v ?? <mark>À compléter</mark>}</dd></>)}<dt>E-mail</dt><dd>{mail ? <a href={`mailto:${mail}`}>{mail}</a> : <mark>À compléter</mark>}</dd><dt>Directeur de la publication</dt><dd>{directeur ?? <mark>À compléter</mark>}</dd></dl>
+<h2>Hébergement</h2><p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 (650) 319-8930. Site web : cloudflare.com</p>
+<h2>Propriété intellectuelle</h2><p>Les textes, le logo et la mise en page de {domaine} sont protégés par le droit de la propriété intellectuelle. Toute reproduction, totale ou partielle, nécessite notre accord écrit préalable. Vous pouvez en revanche partager librement un lien vers nos pages.</p><p>Les photos proviennent d’Unsplash et restent soumises à sa licence.</p>
+<h2>Liens et partenariats</h2><p>Un article payé par un partenaire porte la mention « Article sponsorisé ». Un lien qui peut nous rapporter une commission est signalé comme « lien partenaire ». Nos guides renvoient aussi vers d’autres sites, dont nous ne contrôlons pas le contenu.</p>
+<h2 id="donnees">Données personnelles</h2><p>La société {societe} est responsable des données recueillies par {SITE.nom}, au sens du RGPD et de la loi Informatique et Libertés.</p>
+<h3>Quand vous nous écrivez</h3>
+<ul><li><strong>Données :</strong> votre nom, votre adresse e-mail et le contenu de votre message. Le site ne les enregistre pas : il les transmet à notre messagerie.</li><li><strong>Usage :</strong> répondre à votre demande, sur la base de notre intérêt légitime à vous répondre.</li><li><strong>Conservation :</strong> 3 ans au maximum après notre dernier échange.</li></ul>
+<h3>Quand vous consultez le site</h3>
+<ul><li><strong>Données techniques :</strong> notre hébergeur traite votre adresse IP pour afficher les pages et protéger le site, sur la base de notre intérêt légitime à assurer sa sécurité.</li>{SITE.ga4 && <li><strong>Mesure d’audience :</strong> avec votre accord seulement, Google Analytics compte les visites. Vous pouvez retirer cet accord à tout moment avec « Gérer les cookies », en bas de page.</li>}</ul>
+<h3>Qui y a accès</h3><p>L’équipe de {SITE.nom} et ses prestataires techniques : notre messagerie et Cloudflare, qui héberge le site et achemine les messages{SITE.ga4 && ', ainsi que Google pour la mesure d’audience'}. Cloudflare{SITE.ga4 && ' et Google'} étant {SITE.ga4 ? 'des sociétés américaines' : 'une société américaine'}, certaines données peuvent être traitées hors de l’Union européenne. Cloudflare s’appuie pour cela sur l’accord entre l’Union européenne et les États-Unis sur la protection des données (Data Privacy Framework).</p>
+<h3>Vos droits</h3><p>Vous pouvez demander à consulter, corriger, effacer ou récupérer vos données, à en limiter l’usage ou vous y opposer. Écrivez-nous {mail ? <>à <a href={`mailto:${mail}`}>{mail}</a></> : <>avec le <a href="/contact">formulaire de contact</a></>} ou par courrier à l’adresse ci-dessus. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+<h2>Cookies</h2><p>Le détail est sur la <a href="/cookies">page cookies</a>.</p>
+<h2>Portée des informations</h2><p>Nos guides donnent des informations générales. Ils ne remplacent pas l’avis d’un notaire, d’un médecin, d’un conseiller financier ou d’un autre professionnel. Nous les préparons avec soin, mais des règles ou des montants peuvent avoir changé depuis leur publication. Une erreur ? <a href="/contact">Signalez-la-nous</a>.</p>
+<h2>Droit applicable</h2><p>Ces mentions légales sont régies par le droit français.</p>
+<p class="maj">Dernière mise à jour : 24 décembre 2026.</p></Page>
+<style>h3{margin:1.5rem 0 .5rem}li{margin-bottom:.4rem}.maj{font-size:.92rem;color:var(--doux)}</style>

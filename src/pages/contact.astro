@@ -1,8 +1,51 @@
 ---
 import Page from '../layouts/Page.astro';
-import { EDITEUR } from '../data/site';
-const mail = EDITEUR['E-mail'];
+import { SITE } from '../data/site';
+const mail = SITE.contact.email;
 ---
-<Page title="Contact" h1="Nous écrire" description="Une question, une erreur à signaler, une proposition de partenariat ? Écrivez à Retraite Libre.">
-<p>Une question sur un guide, une erreur à nous signaler, une proposition de partenariat ? Écrivez-nous.</p>
-{mail ? <p><a class="btn" href={`mailto:${mail}`}>{mail}</a></p> : <p><mark>Adresse e-mail à compléter</mark></p>}</Page>
+<Page title="Contact" h1="Nous écrire" description={`Une question, une erreur à signaler, une proposition de partenariat ? Écrivez à ${SITE.nom}.`}>
+<p>Une question sur un guide, une erreur à nous signaler, une proposition de partenariat ? Écrivez-nous ici, nous vous répondrons par e-mail.</p>
+<form class="contact-f" action="/api/contact" method="post">
+  <p class="bilan" role="alert" hidden></p>
+  <div class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required aria-describedby="nom-e"><p class="err" id="nom-e" hidden></p></div>
+  <div class="champ"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-a email-e"><p class="aide" id="email-a">Pour vous répondre, rien d’autre.</p><p class="err" id="email-e" hidden></p></div>
+  <div class="champ"><label for="message">Votre message</label><textarea id="message" name="message" rows="7" maxlength="5000" required aria-describedby="message-e"></textarea><p class="err" id="message-e" hidden></p></div>
+  <div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn">Envoyer mon message</button>
+  <p class="rgpd">Les trois champs sont nécessaires pour vous répondre. {SITE.nom} utilise ces informations uniquement pour traiter votre demande et les garde 3 ans au maximum. Vous pouvez demander à les consulter, les corriger ou les effacer : <a href="/mentions-legales#donnees">vos droits et vos données</a>.</p>
+</form>
+{mail && <p>Vous préférez votre messagerie ? Écrivez à <a href={`mailto:${mail}`}>{mail}</a>.</p>}
+</Page>
+<script>
+  const f = document.querySelector<HTMLFormElement>('.contact-f')!, bilan = f.querySelector<HTMLElement>('.bilan')!, b = f.querySelector('button')!;
+  f.noValidate = true; // nos messages, plus clairs et plus grands que ceux du navigateur
+  const champ = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  const NOMS = ['nom', 'email', 'message'];
+  const TEXTES: Record<string, string> = { nom: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail complète, par exemple nom@exemple.fr.', message: 'Écrivez votre message.' };
+  const marquer = (n: string, t = '') => { const p = document.getElementById(n + '-e')!; p.textContent = t; p.hidden = !t; if (t) champ(n).setAttribute('aria-invalid', 'true'); else champ(n).removeAttribute('aria-invalid'); };
+  const faux = (n: string) => !champ(n).value.trim() || (n === 'email' && !/^\S+@\S+\.\S{2,}$/.test(champ(n).value.trim()));
+  const dire = (t: string) => { bilan.textContent = t; bilan.hidden = !t; };
+  NOMS.forEach((n) => champ(n).addEventListener('input', () => { if (champ(n).hasAttribute('aria-invalid') && !faux(n)) marquer(n); }));
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); dire('');
+    NOMS.forEach((n) => marquer(n, faux(n) ? TEXTES[n] : ''));
+    const premier = NOMS.find(faux); if (premier) { champ(premier).focus(); return; }
+    b.disabled = true; b.textContent = 'Envoi en cours…';
+    let erreur = 'Votre message n’a pas pu partir. Votre texte est conservé ici : réessayez dans quelques minutes.';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { accept: 'application/json' } }), j = await r.json();
+      if (r.ok && j.ok) { location.href = '/message-envoye'; return; }
+      erreur = j.erreur || erreur; Object.entries((j.champs ?? {}) as Record<string, string>).forEach(([n, t]) => marquer(n, t));
+    } catch {}
+    dire(erreur); b.disabled = false; b.textContent = 'Envoyer mon message'; bilan.scrollIntoView({ block: 'center' });
+  });
+  addEventListener('pageshow', () => { b.disabled = false; b.textContent = 'Envoyer mon message'; });
+</script>
+<style>
+.contact-f{margin:2rem 0 2.5rem}.champ{margin-bottom:1.5rem}label{display:block;font-weight:700;margin-bottom:.4rem}
+input,textarea{width:100%;min-height:52px;padding:.7rem .9rem;border:2px solid #6b828b;border-radius:12px;background:#fff;color:var(--encre);font:inherit}textarea{resize:vertical;line-height:1.5}
+input:focus-visible,textarea:focus-visible{border-radius:12px}[aria-invalid]{border-color:#b3261e;border-width:3px}
+.aide{margin:.35rem 0 0;font-size:.94rem;color:var(--doux)}.err{margin:.4rem 0 0;color:#b3261e;font-weight:700}.bilan{border:2px solid #b3261e;border-radius:12px;padding:.9rem 1.1rem;color:#b3261e;font-weight:700}
+.piege{position:absolute;left:-9999px}.rgpd{margin:1.25rem 0 0;font-size:.92rem;color:var(--doux)}button:disabled{opacity:.7;cursor:progress}
+@media(max-width:480px){.contact-f .btn{width:100%;justify-content:center}}
+</style>

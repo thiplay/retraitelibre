@@ -2,28 +2,27 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Carte from '../components/Carte.astro';
-import { articlesPublies, minutes, RUBRIQUES, SITE } from '../data/site';
+import { articlesPublies, minutes, RUBRIQUES, sections, SITE } from '../data/site';
 export function getStaticPaths() { return Object.keys(RUBRIQUES).map((rubrique) => ({ params: { rubrique } })); }
 const { rubrique } = Astro.params;
 const r = RUBRIQUES[rubrique];
-const liste = (await articlesPublies()).filter((a) => a.data.category === rubrique);
-const une = liste.find((a) => a.id === r.groupes[0].slugs[0]) ?? liste[0];
-const classes = new Set(r.groupes.flatMap((g) => g.slugs));
-const groupes = [...r.groupes.map((g) => ({ titre: g.titre, items: g.slugs.map((s) => liste.find((a) => a.id === s)).filter((a) => a && a !== une) })), { titre: 'Autres guides', items: liste.filter((a) => !classes.has(a.id)) }].filter((g) => g.items.length);
+const { liste, une, sections: toutes } = sections(rubrique, await articlesPublies());
+const groupes = toutes.filter((g) => g.visibles.length);
 const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: r.nom, url: `${SITE.url}/${rubrique}`, hasPart: liste.map((a) => ({ '@type': 'Article', headline: a.data.title, url: `${SITE.url}/blog/${a.id}` })) }];
 ---
 <Base title={`${r.question} : nos guides | ${SITE.nom}`} description={r.intro} jsonld={ld}>
 <div style={`--c:${r.couleur}`}>
-  <div class="tete"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>{r.nom}</nav><h1>{r.question}</h1><p class="intro">{r.intro}</p></div></div>
+  <div class="tete"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>{r.nom}</nav><h1>{r.question}</h1><p class="intro">{r.intro}</p>
+    {groupes.length > 1 && <nav class="acces" aria-label="Aller à un sujet">{groupes.map((g, i) => <a href={`#sujet-${i + 1}`}>{g.titre}</a>)}</nav>}</div></div>
   <div class="w">
-    {une && <article class="une"><Image src={une.data.image} alt="" widths={[480, 800, 1100]} sizes="(max-width:800px) 100vw, 620px" width={1100} height={730} fit="cover" loading="eager" quality={72} /><div><p class="puce">Pour commencer</p><h2><a href={`/blog/${une.id}`}>{une.data.title}</a></h2><p>{une.data.description}</p><p class="meta">{minutes(une)} min de lecture</p></div></article>}
-    {groupes.map((g) => <section class="groupe"><h2>{g.titre}</h2><div class="grille">{g.items.map((a) => <Carte a={a!} rubrique={false} />)}</div></section>)}
+    {une && <article class="une"><Image src={une.data.image} alt="" widths={[480, 640, 800]} sizes="(max-width:600px) calc(100vw - 2.5rem), 300px" width={800} height={533} fit="cover" loading="eager" fetchpriority="high" quality={60} /><div><p class="puce">Pour commencer</p><h2><a href={`/blog/${une.id}`}>{une.data.title}</a></h2><p>{une.data.description}</p><p class="meta">{minutes(une)} min de lecture</p></div></article>}
+    {groupes.map((g, i) => <section class="groupe" id={`sujet-${i + 1}`}><h2>{g.titre}</h2><div><div class="grille">{g.visibles.slice(0, SITE.pagination.section).map((a) => <Carte a={a} rubrique={false} seule={g.visibles.length === 1} />)}</div>{g.page && <p class="plus"><a class="btn clair" href={`/${rubrique}/${g.id}`}>Voir les {g.items.length} guides <span class="cache-txt">« {g.titre} »</span></a></p>}</div></section>)}
   </div>
 </div>
 </Base>
 <style>
-.une{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.25rem,4vw,3rem);align-items:center;padding-block:3rem}.une img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}.une .puce{margin-bottom:.9rem}.une h2{margin-bottom:.8rem}.une h2 a{color:var(--encre);text-decoration:none}.une h2 a::after{content:'';position:absolute;inset:0}.une:hover h2 a{text-decoration:underline}
-.groupe{display:grid;grid-template-columns:240px 1fr;gap:1.5rem 3rem;padding-block:2.5rem;border-top:1px solid var(--trait)}.groupe h2{font-size:1.45rem}.groupe:last-child{padding-bottom:4.5rem}
-@media(max-width:800px){.une,.groupe{grid-template-columns:1fr}}
+.une{position:relative;display:grid;grid-template-columns:300px 1fr;gap:1.25rem 2rem;align-items:center;padding-block:1.5rem}.une img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}.une .puce{margin-bottom:.6rem}.une h2{font-size:clamp(1.4rem,2.4vw,1.75rem);margin-bottom:.5rem}.une p{margin-bottom:.4rem;max-width:62ch}.acces{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.acces a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.05rem;border-radius:99px;border:2px solid transparent;background:#fff;color:var(--encre)}.acces a:hover{border-color:var(--encre)}.une h2 a{color:var(--encre);text-decoration:none}.une h2 a::after{content:'';position:absolute;inset:0}.une:hover h2 a{text-decoration:underline}
+.groupe{display:grid;grid-template-columns:240px 1fr;gap:1.5rem 3rem;padding-block:2rem;border-top:1px solid var(--trait)}.groupe h2{font-size:1.45rem}.plus{margin:1.75rem 0 0}.groupe:last-child{padding-bottom:4.5rem}
+@media(max-width:800px){.groupe{grid-template-columns:1fr}}@media(max-width:600px){.une{grid-template-columns:1fr}}
 .groupe :global(.grille){grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}
 </style>

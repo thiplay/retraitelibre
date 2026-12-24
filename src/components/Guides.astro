@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Carte from './Carte.astro';
+import Pages from './Pages.astro';
+import { articlesPublies, decouper, RUBRIQUES, SITE } from '../data/site';
+const { n } = Astro.props as { n: number };
+const liste = await articlesPublies(), pages = decouper(liste), { items } = pages[n - 1];
+const compte = `${liste.length} guides${n > 1 ? `, page ${n} sur ${pages.length}` : ''}`;
+---
+<Base title={`Tous nos guides${n > 1 ? `, page ${n}` : ''} | ${SITE.nom}`} description={SITE.blog.description + (n > 1 ? ` Page ${n}.` : '')}>
+<div class="tete" style="--c:var(--brume)"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>Tous les guides</nav><h1>{SITE.blog.titre}</h1>
+  <label class="champ"><span>{SITE.blog.aide}</span><input type="search" id="q" autocomplete="off"></label>
+  <div class="filtres" role="group" aria-label="Filtrer par rubrique"><button data-f="" aria-pressed="true">Tout</button>{Object.entries(RUBRIQUES).map(([s, r]) => <button data-f={s} aria-pressed="false" style={`--c:${r.couleur}`}>{r.nom}</button>)}</div>
+</div></div>
+<div class="w sec" id="guides" data-suite={pages.length > 1 ? '/blog/tous' : undefined} data-par={SITE.pagination.page}><p class="meta" id="n" aria-live="polite">{compte}</p><div class="grille">{items.map((a, i) => <Carte a={a} tot={i < 3} niveau="h2" />)}</div>
+  <p class="encore" hidden><button class="btn clair" type="button">Afficher plus de guides</button></p>
+  <Pages n={n} total={pages.length} lien={(x) => x > 1 ? `/blog/page/${x}` : '/blog'} /></div>
+</Base>
+<script>
+  // Arrivée depuis « Rechercher » : le curseur est déjà dans le champ.
+  if (location.hash === '#q') document.getElementById('q')!.focus();
+  const q = document.querySelector<HTMLInputElement>('#q')!, n = document.getElementById('n')!, zone = document.getElementById('guides')!, grille = zone.querySelector('.grille')!, encore = zone.querySelector<HTMLElement>('.encore')!, pages = zone.querySelector<HTMLElement>('.pages'), bs = [...document.querySelectorAll<HTMLButtonElement>('[data-f]')];
+  const net = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), PAR = Number(zone.dataset.par);
+  const depart = [...grille.querySelectorAll<HTMLElement>('.carte')], texte = n.textContent;
+  let f = '', max = PAR, toutes = zone.dataset.suite ? null : depart, attente: Promise<void> | null = null;
+  // Plusieurs pages : la liste complète n'est chargée qu'à la première recherche.
+  const charger = () => attente ??= fetch(zone.dataset.suite!).then((r) => { if (!r.ok) throw r; return r.text(); }).then((h) => { toutes = [...new DOMParser().parseFromString(h, 'text/html').querySelectorAll<HTMLElement>('.carte')].map((c) => document.importNode(c, true)); }).catch((e) => { attente = null; throw e; });
+  const maj = async () => {
+    const mots = net(q.value).split(/\s+/).filter(Boolean), actif = !!f || mots.length > 0;
+    if (pages) pages.hidden = actif;
+    if (!actif) { grille.replaceChildren(...depart); encore.hidden = true; n.textContent = texte; return; }
+    if (!toutes) { try { await charger(); } catch { n.textContent = 'La recherche ne répond pas. Vérifiez votre connexion, puis réessayez.'; if (pages) pages.hidden = false; return; } return maj(); }
+    const ok = toutes.filter((k) => (!f || k.dataset.rubrique === f) && mots.every((m) => net(k.dataset.texte!).includes(m)));
+    grille.replaceChildren(...ok.slice(0, max)); encore.hidden = ok.length <= max;
+    n.textContent = ok.length ? `${ok.length} guide${ok.length > 1 ? 's' : ''}` : 'Aucun guide ne correspond. Essayez un mot plus court ou une autre rubrique.';
+  };
+  q.addEventListener('input', () => { max = PAR; maj(); });
+  bs.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f!; max = PAR; bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); maj(); }));
+  encore.firstElementChild!.addEventListener('click', async () => { const avant = max; max += PAR; await maj(); grille.children[avant]?.querySelector('a')?.focus(); });
+  if (q.value) maj(); // retour arrière : le navigateur a gardé le mot cherché
+</script>
+<style>
+.encore{text-align:center;margin:3rem 0 0}.encore[hidden]{display:none}
+.champ span{display:block;margin-bottom:.4rem}.champ input{width:min(100%,34rem);min-height:56px;padding:0 1.2rem;font:1.1rem var(--texte);color:var(--encre);border:2px solid var(--encre);border-radius:14px;background:#fff}
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}.filtres button{min-height:46px;padding:0 1.1rem;border-radius:99px;border:2px solid transparent;background:#fff;color:var(--encre);font:1rem var(--texte);cursor:pointer}.filtres button:hover{border-color:var(--encre)}.filtres [aria-pressed=true]{background:var(--c);border-color:var(--encre);font-weight:700}
+</style>

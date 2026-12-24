@@ -1,0 +1,7 @@
+---
+// Réseaux sociaux de site.json, en pied de page. De simples liens, en toutes lettres : aucun script ni cookie des plateformes.
+// Avant le lancement, une adresse manquante est remplacée par l'accueil de la plateforme ; le contrôle bloque la mise en ligne tant qu'elle manque.
+import { SITE } from '../data/site';
+const liens = Object.entries(SITE.reseaux as Record<string, string | null>).map(([nom, url]) => [nom, url ?? (SITE.enConstruction ? `https://www.${nom.toLowerCase()}.com/` : null)] as const).filter(([, url]) => url);
+---
+{liens.length > 0 && <nav aria-labelledby="pied-suivre"><p class="tp" id="pied-suivre">Nous suivre</p><ul>{liens.map(([nom, url]) => <li><a href={url} rel="me noopener">{nom}</a></li>)}</ul></nav>}

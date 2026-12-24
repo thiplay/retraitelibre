@@ -10,6 +10,7 @@ const articles = defineCollection({
       seoTitle: z.string(),
       description: z.string(),
       category: z.string().refine((c) => c in site.rubriques, 'Rubrique absente de site.json'),
+      section: z.string().optional(), // id d'un groupe de la rubrique (site.json) : l'article s'y range tout seul
       date: z.coerce.date(), // une date future = article programmé
       updated: z.coerce.date().optional(),
       image: image(),

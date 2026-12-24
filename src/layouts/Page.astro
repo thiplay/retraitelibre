@@ -4,4 +4,4 @@ import { SITE } from '../data/site';
 const { title, h1, noindex, description } = Astro.props;
 ---
 <Base title={`${title} | ${SITE.nom}`} noindex={noindex} description={description}><div class="tete" style="--c:var(--brume)"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>{title}</nav><h1>{h1 ?? title}</h1></div></div><div class="w sec txt"><slot /></div></Base>
-<style>.txt{max-width:42rem;margin-left:max(1.25rem,calc((100% - 1160px)/2))}.txt :global(h2){margin:2.25rem 0 .8rem}.txt :global(mark){background:#ffd45c;padding:.1em .4em;border-radius:5px}.txt :global(dt){font-weight:700}.txt :global(dd){margin:0 0 .9rem}</style>
+<style>.txt{max-width:42rem;margin-left:max(1.25rem,calc((100% - 1160px)/2))}.txt :global(h2){margin:2.25rem 0 .8rem}.txt :global(>:first-child){margin-top:0}.txt :global(mark){background:#ffd45c;padding:.1em .4em;border-radius:5px}.txt :global(dt){font-weight:700}.txt :global(dd){margin:0 0 .9rem}</style>

@@ -3,14 +3,53 @@
   "url": "https://www.retraitelibre.fr",
   "enConstruction": true,
   "ga4": null,
-  "baseline": "Des guides clairs pour décider de sa retraite : argent, logement, famille et temps libre.",
+  "reseaux": { "Instagram": null, "YouTube": null, "TikTok": null },
+  "baseline": "Des guides clairs pour décider de sa retraite : argent, logement, famille et temps libre.",
   "accueil": {
     "titre": "La retraite, comme vous l’entendez",
     "intro": "Des guides clairs sur l’argent, le logement, la famille et le temps libre. Par quoi voulez-vous commencer ?",
     "seoTitre": "Retraite Libre : guides pratiques pour préparer et vivre sa retraite",
     "description": "Épargne, crédit après 60 ans, succession, voyages, logement : des guides clairs pour préparer votre retraite et en profiter.",
-    "aproposTitre": "Un média indépendant, sans jargon",
-    "aproposTexte": "Retraite Libre s’adresse à celles et ceux qui veulent faire leurs propres choix : comprendre avant de signer, comparer avant de placer, et garder du temps pour le reste.",
+    "aide": {
+      "titre": "On vous aide à avoir une retraite libre",
+      "textes": [
+        "Argent, logement, famille, loisirs : Retraite Libre réunit des guides pratiques pour préparer votre retraite, puis en profiter.",
+        "Nous expliquons simplement les choix qui s’offrent à vous, pour que vous puissiez décider par vous-même."
+      ],
+      "image": "voyager-apres-65-ans.jpg",
+      "imageAlt": "Quatre personnes attablées en terrasse au bord de l’eau"
+    },
+    "cles": {
+      "titre": "Les clés pour préparer votre retraite et en profiter",
+      "image": "transmettre-patrimoine-enfants.jpg",
+      "imageAlt": "Famille réunie dans un jardin, grands-parents et petits-enfants",
+      "items": {
+        "epargner": {
+          "titre": "Gérer votre budget",
+          "texte": "Des repères pour compléter votre pension et choisir où placer votre argent."
+        },
+        "investissement": {
+          "titre": "Investir et financer vos projets",
+          "texte": "Ce qu’il faut savoir pour emprunter selon votre âge ou préparer des revenus futurs."
+        },
+        "transmettre": {
+          "titre": "Transmettre votre patrimoine",
+          "texte": "Des conseils pour préparer la transmission de vos biens à vos proches."
+        },
+        "profiter": {
+          "titre": "Profiter pleinement de votre retraite",
+          "texte": "Des idées pour voyager, garder la forme et entretenir des liens."
+        },
+        "amenager": {
+          "titre": "Aménager votre cadre de vie",
+          "texte": "Des guides pour adapter votre logement, vous équiper et trouver des aides."
+        }
+      }
+    },
+    "joindre": {
+      "titre": "Comment nous joindre ?",
+      "texte": "Une question sur un guide, une erreur à signaler ? Écrivez-nous avec le formulaire de contact."
+    },
     "imageAlt": "Couple de dos sous un parasol, face à la mer"
   },
   "blog": {
@@ -18,21 +57,25 @@
     "aide": "Un mot suffit : prêt, voyage, fauteuil…",
     "description": "Tous les guides de Retraite Libre : épargne, crédit, succession, voyages, santé et logement. Cherchez par sujet ou par mot-clé."
   },
+  "pagination": { "section": 6, "page": 24 },
   "contact": {
+    "email": null,
     "bouton": "Nous contacter",
     "court": "Contact",
     "titre": "Une question sur ce sujet ?",
     "texte": "Un point n’est pas clair, ou une information a changé ? Écrivez à la rédaction."
   },
   "note": "Ce guide donne une information générale. Avant de vous engager, vérifiez les montants en vigueur et parlez-en à un notaire, à votre banque ou à un conseiller agréé.",
+  "noteDate": "Guide publié le {date}. Les montants et les taux cités ont pu changer depuis : vérifiez-les avant de décider.",
   "editeur": {
-    "Éditeur (nom ou raison sociale)": null,
-    "Forme juridique": null,
-    "Adresse": null,
-    "SIRET": null,
-    "E-mail": null,
+    "Éditeur (nom ou raison sociale)": "SPARK",
+    "Forme juridique": "Société par actions simplifiée (SAS) au capital de 600 €",
+    "Adresse": "14 avenue du Général de Gaulle, 94160 Saint-Mandé, France",
+    "Immatriculation": "RCS de Créteil, 849 335 203",
+    "SIRET": "849 335 203 00022",
+    "TVA intracommunautaire": "FR18 849 335 203",
     "Téléphone": null,
-    "Directeur de la publication": null
+    "Directeur de la publication": "Robin Trefcon"
   },
   "redirections": {
     "/categorie/:slug": "/:slug",
@@ -48,6 +91,7 @@
       "intro": "Compléter sa pension, choisir entre un PER et un PEL, protéger ses proches : les bases pour garder la main sur son budget.",
       "groupes": [
         {
+          "id": "augmenter-ses-revenus",
           "titre": "Augmenter ses revenus",
           "slugs": [
             "augmenter-sa-retraite",
@@ -55,6 +99,7 @@
           ]
         },
         {
+          "id": "placer-son-argent",
           "titre": "Choisir où placer son argent",
           "slugs": [
             "meilleurs-placement-pour-la-retraite",
@@ -63,6 +108,7 @@
           ]
         },
         {
+          "id": "se-proteger",
           "titre": "Se protéger, soi et ses proches",
           "slugs": [
             "prevoyance-retraite"
@@ -78,6 +124,7 @@
       "intro": "Oui, on peut encore emprunter. Ce que les banques regardent selon votre âge, et les autres façons de financer un projet.",
       "groupes": [
         {
+          "id": "emprunter-selon-son-age",
           "titre": "Emprunter, selon votre âge",
           "slugs": [
             "pret-immobilier-senior",
@@ -87,12 +134,14 @@
           ]
         },
         {
+          "id": "financer-sans-vendre",
           "titre": "Financer sans vendre son logement",
           "slugs": [
             "pret-viager-hypothecaire"
           ]
         },
         {
+          "id": "preparer-ses-revenus",
           "titre": "Préparer ses revenus futurs",
           "slugs": [
             "placements-retraite"
@@ -108,6 +157,7 @@
       "intro": "Donner de son vivant, transmettre un logement, limiter les droits : les étapes à anticiper pour ses enfants.",
       "groupes": [
         {
+          "id": "anticiper",
           "titre": "S’y prendre à temps",
           "slugs": [
             "ancitiper-transmission-patrimoine",
@@ -115,6 +165,7 @@
           ]
         },
         {
+          "id": "transmettre-un-bien",
           "titre": "Transmettre un bien immobilier",
           "slugs": [
             "transmettre-patrimoine-enfants"
@@ -130,6 +181,7 @@
       "intro": "Préparer un voyage, choisir un sport adapté, garder des liens : des idées pour occuper son temps comme on l’entend.",
       "groupes": [
         {
+          "id": "voyager",
           "titre": "Partir en voyage",
           "slugs": [
             "voyager-apres-60-ans",
@@ -137,6 +189,7 @@
           ]
         },
         {
+          "id": "forme-et-lien",
           "titre": "Garder la forme et le lien",
           "slugs": [
             "sport-apres-60-ans",
@@ -153,6 +206,7 @@
       "intro": "Adapter son logement, trouver les aides, choisir le bon équipement ou envisager une résidence.",
       "groupes": [
         {
+          "id": "financer-ses-travaux",
           "titre": "Financer ses travaux",
           "slugs": [
             "aides-amenagement-domicile",
@@ -160,12 +214,14 @@
           ]
         },
         {
+          "id": "equiper-son-logement",
           "titre": "S’équiper",
           "slugs": [
             "choisir-son-fauteuil-reveleur"
           ]
         },
         {
+          "id": "changer-de-logement",
           "titre": "Changer de logement",
           "slugs": [
             "residence-senior-ou-ehpad"

@@ -6,10 +6,6 @@ category: "amenager"
 date: 2025-07-18
 image: "../photos/residence-senior-ou-ehpad.jpg"
 imageAlt: "Deux personnes marchant sur une terrasse, l’une avec un déambulateur"
-essentiel:
-  - "La résidence senior s’adresse aux personnes autonomes, qui veulent un logement privatif et des services à la carte."
-  - "L’EHPAD est médicalisé, pour les personnes dépendantes ou semi-dépendantes qui ont besoin de soins quotidiens."
-  - "Le premier critère de choix est le niveau d’autonomie, avant le budget."
 ---
 
 Lorsqu’on avance en âge, il devient essentiel de réfléchir à son avenir, notamment en matière de **logement pour personnes âgées**. Deux solutions sont souvent envisagées : la **résidence senior** et l’**EHPAD**. Bien qu'elles aient un but similaire, à savoir offrir un cadre de vie adapté aux seniors, elles diffèrent sur de nombreux aspects essentiels. Dans cet article, nous allons explorer en détail les différences entre résidence senior et EHPAD, afin de vous aider à faire un choix éclairé.

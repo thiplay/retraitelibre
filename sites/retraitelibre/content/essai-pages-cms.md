@@ -3,11 +3,23 @@ title: Essai Pages CMS
 image:
   photo: ../photos/aides-amenagement-domicile.jpg
   alt: une phrase courte
+essentiel:
+  - test 1
+  - >-
+    test 1test 1test 1test 1test 1test 1test 1test 1test 1test 1test 1test 1test
+    1test 1test 1test 1test 1test 1
+faq:
+  - q: Saviez-vous que ?
+    a: blabmabma
+  - q: quid de ?
+    a: blablabla
 classement:
   category: amenager
   section: changer-de-logement
 publication:
-  date: 2027-01-15
+  date: 2027-01-15T02:04:00+01:00
+  updated: 2026-12-25
+  auteur: jeanne
   brouillon: false
 meta:
   title: Essai Pages CMS
@@ -16,7 +28,9 @@ meta:
     site.
   url: essai-pages-cms
 ---
-# test
+## test
+
+blablablablza
 
 ## test
 

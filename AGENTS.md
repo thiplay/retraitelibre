@@ -7,7 +7,7 @@ sites/<nom>/site.json   nom, URL, rubriques, textes d'accueil, éditeur, redirec
 sites/<nom>/theme.css   polices et couleurs (polices.ts : celles à précharger)
 sites/<nom>/nom.svg     lettrage du logo, facultatif (sinon : police des titres). nom-mobile.svg : version sur deux lignes
 sites/<nom>/content/    un article = un fichier .md (URL : `meta.url`, sinon le nom du fichier)
-sites/<nom>/auteurs/    une fiche .yml par personne qui signe, reliée par `publication.auteur` (vide : la rédaction)
+sites/<nom>/auteurs/    une fiche .yml par personne qui signe, reliée par `publication.auteur` (vide : la rédaction). Sa page `/auteur/<fichier>` se crée à la sortie de son premier article
 sites/<nom>/photos/     images d'origine, le site crée les versions légères
 ```
 

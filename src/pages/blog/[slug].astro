@@ -7,7 +7,7 @@ import { articlesPublies, dateFr, minutes, RUBRIQUES, sections, SITE } from '../
 export async function getStaticPaths() { return (await articlesPublies()).map((a) => ({ params: { slug: a.id }, props: { a } })); }
 const { a } = Astro.props;
 const d = a.data, r = RUBRIQUES[d.category];
-const auteur = d.auteur ? (await getEntry('auteurs', d.auteur))?.data : undefined;
+const auteur = d.auteur ? (await getEntry('auteurs', d.auteur))?.data : undefined, ficheAuteur = `/auteur/${d.auteur}`;
 const { Content, headings } = await render(a);
 const titres = headings.filter((h) => (h.depth === 2 || h.depth === 3) && !/^(conclusion|en résumé)/i.test(h.text));
 // Peu de grandes parties : le sommaire descend d'un niveau, sinon l'article long n'aurait aucun repère.
@@ -20,7 +20,7 @@ const suite = tous.filter((x) => x.id !== a.id && x.data.category === d.category
 const og = await getImage({ src: d.image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const url = `${SITE.url}/blog/${a.id}`;
 const ld: object[] = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, image: SITE.url + og.src, datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(), inLanguage: 'fr', mainEntityOfPage: url, author: auteur ? { '@type': 'Person', name: auteur.nom, jobTitle: auteur.fonction } : { '@type': 'Organization', name: SITE.nom, url: SITE.url + '/a-propos-de-nous' }, publisher: { '@type': 'Organization', name: SITE.nom, url: SITE.url } },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, image: SITE.url + og.src, datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(), inLanguage: 'fr', mainEntityOfPage: url, author: auteur ? { '@type': 'Person', name: auteur.nom, jobTitle: auteur.fonction, url: SITE.url + ficheAuteur } : { '@type': 'Organization', name: SITE.nom, url: SITE.url + '/a-propos-de-nous' }, publisher: { '@type': 'Organization', name: SITE.nom, url: SITE.url } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Accueil', SITE.url + '/'], [r.nom, `${SITE.url}/${d.category}`], [d.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
 ];
 ---
@@ -31,15 +31,15 @@ const ld: object[] = [
       <nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span><a href={`/${d.category}`}>{r.nom}</a></nav>
       <h1>{d.title}</h1>
       {d.partenaire && <p class="puce sponso">Article sponsorisé par {d.partenaire}</p>}
-      <p class="infos">Par {auteur?.nom ?? 'la rédaction'}. {d.updated ? `Mis à jour le ${dateFr(d.updated)}` : `Publié le ${dateFr(d.date)}`}, {minutes(a)} min de lecture</p>
+      <p class="infos">Par {auteur ? <a href={ficheAuteur}>{auteur.nom}</a> : 'la rédaction'}. {d.updated ? `Mis à jour le ${dateFr(d.updated)}` : `Publié le ${dateFr(d.date)}`}, {minutes(a)} min de lecture</p>
       <button class="btn clair taille" aria-pressed="false">Agrandir le texte</button>
     </div>
     <Image class="photo" src={d.image} alt={d.imageAlt} widths={[480, 800, 1120]} sizes="(max-width:900px) calc(100vw - 2.5rem), 540px" width={1120} height={747} fit="cover" loading="eager" fetchpriority="high" quality={60} />
   </div></div>
-  <div class="w corps">
-    <aside class="cote">
-      {sommaire.length > 3 && <nav aria-label="Sur cette page"><p class="titre-som" aria-hidden="true">Sur cette page</p><details class="sommaire" id="sommaire" open><summary>Sur cette page</summary><ol>{sommaire.map((h) => <li class={h.depth === 3 ? 'sous' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details></nav>}
-    </aside>
+  <div class:list={['w corps', { seul: sommaire.length < 2 }]}>
+    {sommaire.length > 1 && <aside class="cote">
+      <nav aria-label="Sur cette page"><p class="titre-som" aria-hidden="true">Sur cette page</p><details class="sommaire" id="sommaire" open><summary>Sur cette page</summary><ol>{sommaire.map((h) => <li class={h.depth === 3 ? 'sous' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details></nav>
+    </aside>}
     <div class="lecture">
       {ancien && SITE.noteDate && <p class="date-note">{SITE.noteDate.replace('{date}', dateFr(d.date))}</p>}
       {d.essentiel && <section class="essentiel"><h2>L’essentiel</h2><ul>{d.essentiel.map((e) => <li>{e}</li>)}</ul></section>}
@@ -47,7 +47,7 @@ const ld: object[] = [
       {d.faq && <section class="faq"><h2>Questions fréquentes</h2>{d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>}
       {d.offre && <aside class="offre"><p class="meta">Lien partenaire : nous pouvons toucher une commission.</p><h2>{d.offre.titre}</h2><p>{d.offre.texte}</p><a class="btn" rel="sponsored nofollow noopener" href={d.offre.url}>{d.offre.bouton}</a></aside>}
       {d.sources && <section class="faq"><h2>Sources</h2><ul>{d.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul></section>}
-      {auteur && (auteur.fonction || auteur.bio) && <aside class="auteur" aria-label="L’auteur de cet article">{auteur.photo && <Image src={auteur.photo} alt="" width={144} height={144} fit="cover" />}<div><p class="qui">{auteur.nom}</p>{auteur.fonction && <p>{auteur.fonction}</p>}{auteur.bio && <p>{auteur.bio}</p>}</div></aside>}
+      {auteur && <aside class="auteur" aria-label="L’auteur de cet article">{auteur.photo && <Image src={auteur.photo} alt="" width={144} height={144} fit="cover" />}<div><p class="qui"><a href={ficheAuteur}>{auteur.nom}</a></p>{auteur.fonction && <p>{auteur.fonction}</p>}{auteur.bio && <p>{auteur.bio}</p>}<p class="siens"><a href={ficheAuteur}>Tous ses guides</a></p></div></aside>}
       {r.note && <p class="note"><strong>Bon à savoir.</strong> {SITE.note}</p>}
       {!d.offre && <aside class="action"><h2>{action.titre}</h2><p>{action.texte}</p><a class="btn" href={action.lien}>{action.bouton}</a></aside>}
     </div>
@@ -73,9 +73,11 @@ const ld: object[] = [
 </script>
 <style>
 .haut{background:var(--c)}.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-block:1.25rem 0}
-.intro{padding-bottom:2rem}h1{font-size:clamp(1.95rem,3.9vw,3rem);margin:1rem 0 1.1rem}.haut .fil,.haut .fil a,.infos{color:var(--encre)}.infos{margin:0}
+.intro{padding-bottom:2rem}h1{font-size:clamp(1.95rem,3.9vw,3rem);margin:1rem 0 1.1rem}.haut .fil,.haut .fil a,.infos,.infos a{color:var(--encre)}.infos{margin:0}
 .photo{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);margin-bottom:-3.5rem}
 .corps{display:grid;grid-template-columns:310px minmax(0,36rem);gap:clamp(2rem,5vw,4.5rem);padding-block:4.9rem 3rem}
+/* Pas de sommaire à montrer : le texte se centre, sans colonne vide. */
+.corps.seul{grid-template-columns:minmax(0,36rem);justify-content:center}
 .cote{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;scrollbar-width:thin;padding:4px;transition:top .3s}:global(html.entete) .cote{top:calc(76px + 1rem);max-height:calc(100vh - 76px - 2rem)}
 .taille{margin-top:1.1rem;background:none;min-height:44px;padding:.4rem 1.1rem;font-size:.92rem}.titre-som{font:700 1.1rem var(--titre);margin:0;padding:0 0 .5rem}.sommaire summary{display:none;font:700 1.1rem var(--titre);cursor:pointer;padding:.4rem 0}
 /* Un trait fin sépare les grandes parties ; les sous-parties restent groupées, en retrait. */
@@ -89,9 +91,9 @@ const ld: object[] = [
 .prose :global(.retour){display:none}
 .action{margin-top:2rem;padding:1.6rem;background:var(--c);border-radius:var(--r)}.action h2{font-size:1.4rem;margin-bottom:.6rem}
 .faq{margin-top:3rem}.faq h2{margin-bottom:1rem}.faq details{border-top:1px solid var(--trait)}.faq summary{padding:1rem 0;font-weight:700;cursor:pointer}
-.auteur{display:flex;gap:1.1rem;align-items:flex-start;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--trait)}.auteur img{width:72px;height:72px;border-radius:50%;flex:none}.auteur p{margin:0}.auteur .qui{font-weight:700}
+.auteur{display:flex;gap:1.1rem;align-items:flex-start;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--trait)}.auteur img{width:72px;height:72px;border-radius:50%;flex:none}.auteur p{margin:0}.auteur .qui{font-weight:700}.auteur .qui a{color:var(--encre);text-decoration:none}.auteur .qui a:hover{text-decoration:underline}.auteur .siens a{display:inline-block;padding-block:.5rem}
 .offre{margin-top:3rem;padding:1.5rem;border:2px solid var(--encre);border-radius:var(--r)}.offre h2{font-size:1.4rem;margin-bottom:.6rem}.sponso{background:#fff}
 .note{margin:3rem 0 0;padding:1.2rem 1.4rem;background:var(--brume);border-radius:var(--r);font-size:.96rem}
 .suite{background:var(--brume)}.suite h2{margin-bottom:1.75rem}.tout{margin:2.25rem 0 0}
-@media(max-width:900px){.duo{grid-template-columns:1fr;gap:0}.intro{padding-bottom:1.5rem}.corps{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:5rem}.cote{position:static;max-height:none}.titre-som{display:none}.sommaire summary{display:list-item;padding:.6rem 0}.prose :global(.retour){display:block;margin:1.75rem 0 0}.prose :global(.retour a){display:inline-block;padding:.6rem 0}.prose :global(.retour + h2){margin-top:1.25rem}.sommaire{background:var(--brume);border-radius:var(--r);padding:.6rem 1.1rem}.sommaire a{border:0;padding:.65rem 0;color:var(--encre)}.sommaire .sous a{padding:.45rem 0 .45rem 1rem}.sommaire a[aria-current]{background:none}}
+@media(max-width:900px){.duo{grid-template-columns:1fr;gap:0}.intro{padding-bottom:1.5rem}.corps,.corps.seul{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:5rem}.cote{position:static;max-height:none}.titre-som{display:none}.sommaire summary{display:list-item;padding:.6rem 0}.prose :global(.retour){display:block;margin:1.75rem 0 0}.prose :global(.retour a){display:inline-block;padding:.6rem 0}.prose :global(.retour + h2){margin-top:1.25rem}.sommaire{background:var(--brume);border-radius:var(--r);padding:.6rem 1.1rem}.sommaire a{border:0;padding:.65rem 0;color:var(--encre)}.sommaire .sous a{padding:.45rem 0 .45rem 1rem}.sommaire a[aria-current]{background:none}}
 </style>

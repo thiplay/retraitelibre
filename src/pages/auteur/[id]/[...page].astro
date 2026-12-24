@@ -1,0 +1,31 @@
+---
+// Fiche d'un auteur et ses guides en ligne. Créée à la sortie de son premier article.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Carte from '../../../components/Carte.astro';
+import Pages from '../../../components/Pages.astro';
+import { articlesPublies, decouper, SITE } from '../../../data/site';
+export async function getStaticPaths() {
+  const tous = await articlesPublies();
+  return (await getCollection('auteurs')).flatMap(({ id, data }) => {
+    const siens = tous.filter((a) => a.data.auteur === id);
+    return siens.length ? decouper(siens).map(({ n, items }, _, l) => ({ params: { id, page: n > 1 ? String(n) : undefined }, props: { auteur: data, nombre: siens.length, n, items, total: l.length } })) : [];
+  });
+}
+const { id } = Astro.params, { auteur, nombre, n, items, total } = Astro.props;
+const base = `/auteur/${id}`, suite = n > 1 ? `, page ${n}` : '', compte = `${nombre} guide${nombre > 1 ? 's' : ''}`;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: auteur.nom, jobTitle: auteur.fonction, description: auteur.bio, url: SITE.url + base, worksFor: { '@type': 'Organization', name: SITE.nom, url: SITE.url } } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Accueil', '/'], [auteur.nom, base]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + u })) },
+];
+---
+<Base title={`${auteur.nom} : ses guides${suite} | ${SITE.nom}`} description={`${[auteur.nom, auteur.fonction].filter(Boolean).join(', ')}. Tous ses guides sur ${SITE.nom}${suite}.`} jsonld={ld}>
+<div class="tete" style="--c:var(--brume)"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>{auteur.nom}</nav>
+  <div class="fiche">{auteur.photo && <Image src={auteur.photo} alt="" width={264} height={264} fit="cover" loading="eager" />}<div><h1>{auteur.nom}</h1>{auteur.fonction && <p class="fonction">{auteur.fonction}</p>}{auteur.bio && <p class="intro">{auteur.bio}</p>}</div></div>
+</div></div>
+<div class="w sec"><p class="meta">{compte}{n > 1 && `, page ${n} sur ${total}`}</p><div class="grille">{items.map((a, i) => <Carte a={a} tot={i < 3} seule={nombre === 1} niveau="h2" />)}</div><Pages n={n} total={total} lien={(x) => x > 1 ? `${base}/${x}` : base} /></div>
+</Base>
+<style>
+.fiche{display:flex;gap:clamp(1.1rem,3vw,2rem);align-items:center;padding-block:.6rem .8rem}.fiche img{width:clamp(88px,14vw,132px);height:auto;aspect-ratio:1;border-radius:50%;flex:none}.fonction{font-weight:700;margin:0 0 .4rem}
+</style>

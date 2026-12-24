@@ -1,11 +1,13 @@
 ---
 title: "Travaux pour seniors : Guide complet des aides financières après 60 ans"
-seoTitle: "Travaux pour seniors après 60 ans : aides, financements à connaitre en 2025"
-description: "Découvrez toutes les aides pour financer vos travaux après 60 ans : MaPrimeAdapt’, caisses de retraite, collectivités locales et prêt viager hypothécaire. Améliorez confort, sécurité et autonomie à domicile sans stress financier."
 category: "amenager"
 date: 2025-11-07
 image: "../photos/travaux-pour-seniors.jpg"
 imageAlt: "Homme coupant une planche à la scie dans une pièce en travaux"
+meta:
+  title: "Travaux pour seniors après 60 ans : aides, financements à connaitre en 2025"
+  description: "Découvrez toutes les aides pour financer vos travaux après 60 ans : MaPrimeAdapt’, caisses de retraite, collectivités locales et prêt viager hypothécaire. Améliorez confort, sécurité et autonomie à domicile sans stress financier."
+  url: travaux-pour-seniors
 ---
 
 Vieillir chez soi en toute autonomie et sécurité est un objectif partagé par de nombreux seniors. À partir de 60 ans, certaines limitations physiques et la perte progressive d’autonomie rendent souvent nécessaire l’adaptation du logement. Installer une douche accessible, élargir des portes, poser des barres d’appui ou un monte-escalier peut améliorer considérablement le confort et prévenir les accidents domestiques. Mais ces travaux représentent un coût non négligeable. Heureusement, plusieurs dispositifs financiers existent pour vous aider à réaliser ces aménagements, allant des aides publiques aux solutions de financement innovantes comme le **prêt viager hypothécaire**.

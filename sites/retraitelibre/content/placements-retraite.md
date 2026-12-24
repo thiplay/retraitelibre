@@ -1,11 +1,13 @@
 ---
 title: "Placement pour la retraite : comment préparer vos revenus futurs"
-seoTitle: "Placement pour la retraite : comment préparer vos revenus futurs"
-description: "Découvrez les meilleurs placements pour la retraite et comment constituer un revenu complémentaire pour profiter pleinement de vos années futures."
 category: "investissement"
 date: 2025-11-14
 image: "../photos/placements-retraite.jpg"
 imageAlt: "Deux hommes âgés jouant aux échecs"
+meta:
+  title: "Placement pour la retraite : comment préparer vos revenus futurs"
+  description: "Découvrez les meilleurs placements pour la retraite et comment constituer un revenu complémentaire pour profiter pleinement de vos années futures."
+  url: placements-retraite
 ---
 
 Préparer sa retraite est un enjeu financier majeur. Même si la pension versée par le régime de base ou complémentaire représente une partie de vos revenus futurs, elle ne suffira souvent pas à maintenir votre niveau de vie. Pour passer une retraite sereine, il est essentiel de se constituer un complément de revenus grâce à des placements adaptés à vos objectifs, votre horizon de placement et votre tolérance au risque.

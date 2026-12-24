@@ -1,11 +1,13 @@
 ---
 title: "Anticiper la transmission de son patrimoine : guide complet"
-seoTitle: "Anticiper la transmission de son patrimoine : guide complet et pratique"
-description: "Découvrez comment organiser votre succession, réduire les droits de succession et protéger vos héritiers grâce aux donations, assurance-vie et SCI."
 category: "transmettre"
 date: 2025-11-14
 image: "../photos/ancitiper-transmission-patrimoine.jpg"
 imageAlt: "Main d’un bébé posée sur celle d’une personne âgée"
+meta:
+  title: "Anticiper la transmission de son patrimoine : guide complet et pratique"
+  description: "Découvrez comment organiser votre succession, réduire les droits de succession et protéger vos héritiers grâce aux donations, assurance-vie et SCI."
+  url: ancitiper-transmission-patrimoine
 ---
 
 Transmettre son patrimoine n’est pas une démarche à improviser. Qu’il s’agisse de biens immobiliers, de placements financiers ou d’autres actifs, anticiper cette transmission permet de protéger ses héritiers, de réduire les droits de succession et de préserver sa qualité de vie. Cet article détaille les principales solutions disponibles et les bonnes pratiques pour organiser votre succession efficacement.

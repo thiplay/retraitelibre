@@ -1,13 +1,15 @@
 // Contrôle d'un site avant build : SITE=<nom> npm run check. Les erreurs bloquent, les alertes non.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
+import { adresse } from '../src/data/adresse.mjs';
 const S = process.env.SITE || 'retraitelibre', D = `sites/${S}`, err = [], al = [];
 const site = JSON.parse(readFileSync(`${D}/site.json`, 'utf8'));
 const A = readdirSync(`${D}/content`).filter((f) => f.endsWith('.md')).map((f) => {
   const [, y, ...b] = readFileSync(`${D}/content/${f}`, 'utf8').replace(/\r/g, '').split(/^---$/m);
   let d = {}; try { d = parse(y) ?? {}; } catch (e) { err.push(`${f} : en-tête illisible (${e.message.split('\n')[0]})`); }
-  const v = (k) => String(d[k] ?? '');
-  return { id: f.slice(0, -3), v, body: b.join('---') };
+  if (d.meta?.url && !/^[a-z0-9-]+$/.test(d.meta.url)) err.push(`${f} : URL « ${d.meta.url} » à corriger (minuscules sans accent, chiffres, tirets)`);
+  const v = (k) => String({ ...d, seoTitle: d.meta?.title || d.title, description: d.meta?.description }[k] ?? '');
+  return { id: adresse(f, d), v, body: b.join('---') };
 });
 const dehors = (a) => a.v('brouillon') === 'true' || new Date(a.v('date')) > new Date();
 const ok = new Set(['/', '/blog', '/contact', '/cookies', '/mentions-legales', '/a-propos-de-nous', ...Object.keys(site.rubriques).map((r) => `/${r}`), ...A.filter((a) => !dehors(a)).map((a) => `/blog/${a.id}`)]);
@@ -15,7 +17,8 @@ const vus = { seoTitle: {}, description: {} }, an = new Date().getFullYear();
 for (const a of A) {
   if (!existsSync(`${D}/content/${a.v('image')}`)) err.push(`${a.id} : image introuvable`);
   if (!(a.v('category') in site.rubriques)) err.push(`${a.id} : rubrique « ${a.v('category')} » absente de site.json`);
-  if (/^# /m.test(a.body)) err.push(`${a.id} : un titre de niveau 1 dans le texte (le H1 vient du champ title)`);
+  if (/^# /m.test(a.body)) al.push(`${a.id} : titre de niveau 1 dans le texte, affiché en niveau 2`);
+  if (A.some((b) => b !== a && b.id === a.id)) err.push(`${a.id} : deux articles ont la même URL`);
   if (!dehors(a) && /\[[^\]]+\](?!\()/.test(a.body)) err.push(`${a.id} : info entre crochets à compléter, ou passer brouillon: true`);
   for (const [, u] of a.body.matchAll(/\]\((\/[^)#\s]*)/g)) if (!ok.has(u)) (dehors(a) ? al : err).push(`${a.id} : lien interne vers une page absente ${u}`);
   for (const k in vus) { const t = a.v(k); if (vus[k][t]) err.push(`${a.id} : même ${k} que ${vus[k][t]}`); vus[k][t] = a.id; }

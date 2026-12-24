@@ -1,11 +1,13 @@
 ---
 title: "Guide complet pour choisir votre fauteuil releveur"
-seoTitle: "Fauteuil releveur : confort, sécurité et autonomie à domicile"
-description: "Découvrez comment choisir le fauteuil releveur idéal pour confort, sécurité et autonomie à domicile, adapté à votre morphologie et vos besoins."
 category: "amenager"
 date: 2026-01-13
 image: "../photos/choisir-son-fauteuil-reveleur.jpg"
 imageAlt: "Femme âgée souriante assise dans un fauteuil en cuir"
+meta:
+  title: "Fauteuil releveur : confort, sécurité et autonomie à domicile"
+  description: "Découvrez comment choisir le fauteuil releveur idéal pour confort, sécurité et autonomie à domicile, adapté à votre morphologie et vos besoins."
+  url: choisir-son-fauteuil-reveleur
 ---
 
 Un **fauteuil releveur** est un fauteuil électrique ou motorisé conçu pour permettre à une personne de s’asseoir et de se relever **en toute sécurité et sans effort**. Il combine confort, autonomie et bien-être, et s’adapte aux besoins des personnes âgées ou à mobilité réduite, mais aussi à toute personne souhaitant optimiser son confort à domicile.

@@ -1,11 +1,13 @@
 ---
 title: "Emprunter après 80 ans : Guide pratique sur le crédit senior"
-seoTitle: "Emprunter après 80 ans : Explication"
-description: "Découvrez comment emprunter après 80 ans avec des conseils pratiques sur le crédit senior, pour financer vos projets et profiter pleinement de votre retraite."
 category: "investissement"
 date: 2026-01-13
 image: "../photos/emprunter-apres-80-ans.jpg"
 imageAlt: "Homme âgé écrivant sur une feuille à table"
+meta:
+  title: "Emprunter après 80 ans : Explication"
+  description: "Découvrez comment emprunter après 80 ans avec des conseils pratiques sur le crédit senior, pour financer vos projets et profiter pleinement de votre retraite."
+  url: emprunter-apres-80-ans
 ---
 
 Passé 80 ans, il est tout à fait légitime d’avoir des projets nécessitant un financement : améliorer son logement, faire face à des dépenses imprévues, ou encore aider ses proches. Contrairement aux idées reçues, il est possible d’emprunter à cet âge. Ce guide a pour but de vous accompagner pas à pas, avec bienveillance et clarté, pour comprendre vos options et prendre les bonnes décisions.

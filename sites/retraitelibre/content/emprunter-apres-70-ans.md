@@ -1,11 +1,13 @@
 ---
 title: "Les enjeux du crédit après 70 ans"
-seoTitle: "Emprunter après 70 ans : Est-ce possible ?"
-description: "Emprunter après 70 ans peut sembler difficile. Découvrez nos conseils pour accéder à un crédit senior et réaliser vos projets sereinement."
 category: "investissement"
 date: 2026-01-13
 image: "../photos/emprunter-apres-70-ans.jpg"
 imageAlt: "Couple âgé regardant un ordinateur portable sur un canapé"
+meta:
+  title: "Emprunter après 70 ans : Est-ce possible ?"
+  description: "Emprunter après 70 ans peut sembler difficile. Découvrez nos conseils pour accéder à un crédit senior et réaliser vos projets sereinement."
+  url: emprunter-apres-70-ans
 ---
 
 ## Comprendre la situation financière des seniors

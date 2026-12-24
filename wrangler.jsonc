@@ -2,7 +2,9 @@
   "name": "retraitelibre",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page", "html_handling": "drop-trailing-slash" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/planning"], "not_found_handling": "404-page", "html_handling": "drop-trailing-slash" },
+  // Articles programmés : voir worker/publication.js
+  "triggers": { "crons": ["*/5 * * * *"] },
   // Envoi du formulaire : gratuit vers une adresse de destination vérifiée dans Cloudflare.
   "send_email": [{ "name": "EMAIL" }]
 }

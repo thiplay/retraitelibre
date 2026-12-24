@@ -6,13 +6,14 @@ Un seul code (`src/`), un dossier par site (`sites/<nom>/`). Premier site : `ret
 sites/<nom>/site.json   nom, URL, rubriques, textes d'accueil, éditeur, redirections, GA4
 sites/<nom>/theme.css   polices et couleurs (polices.ts : celles à précharger)
 sites/<nom>/nom.svg     lettrage du logo, facultatif (sinon : police des titres). nom-mobile.svg : version sur deux lignes
-sites/<nom>/content/    un article = un fichier .md (nom du fichier = URL)
+sites/<nom>/content/    un article = un fichier .md (URL : `meta.url`, sinon le nom du fichier)
 sites/<nom>/photos/     images d'origine, le site crée les versions légères
 ```
 
 - `SITE=<nom> npm run dev` : tout est visible, y compris brouillons et articles programmés.
 - `npm run build` : contrôle (`scripts/verifier.mjs`) puis construction. Une erreur bloque.
-- **Programmer un article :** mettre une date future dans `date`. Il sort au premier build après cette date (`.github/workflows/publication.yml`, chaque matin).
+- **Programmer un article :** mettre une date future dans `date`, avec l'heure et le fuseau (`2027-01-15T09:30:00+01:00`). Le Worker relance le site dans les 5 minutes (`worker/publication.js`, secret `DEPLOY_HOOK` à créer dans Cloudflare). Secours : un build chaque matin (`.github/workflows/publication.yml`).
+- **Planning :** `/planning` montre les articles programmés et les brouillons (`worker/planning.js`). Protégé par le secret `PLANNING_CODE`, à créer dans Cloudflare. Ne jamais écrire ces titres dans `dist`.
 - **Lancer le site :** `enConstruction: false`. Avant cela, tout est en noindex. Impossible tant que les mentions légales sont incomplètes.
 - **Réseaux sociaux :** adresses dans `reseaux` (site.json). Affichés en pied de page, donc partout. Adresse manquante : lien provisoire avant le lancement, puis blocage de la mise en ligne. Pas dans le menu ni avant l'article : ils feraient sortir le lecteur.
 - **Formulaire de contact :** `src/pages/contact.astro` envoie à `worker/contact.js`, qui écrit à `contact.email` (site.json). Côté Cloudflare : domaine activé dans Email Service (Email Sending) et adresse de destination vérifiée. `npm run preview` n'envoie rien.

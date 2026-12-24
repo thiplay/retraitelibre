@@ -1,11 +1,13 @@
 ---
 title: "Résidence Senior vs EHPAD : Quel choix pour vos proches ?"
-seoTitle: "Résidence senior ou EHPAD : quel logement senior choisir ?"
-description: "Résidence senior ou EHPAD : découvrez les différences clés pour choisir le bon hébergement."
 category: "amenager"
 date: 2025-07-18
 image: "../photos/residence-senior-ou-ehpad.jpg"
 imageAlt: "Deux personnes marchant sur une terrasse, l’une avec un déambulateur"
+meta:
+  title: "Résidence senior ou EHPAD : quel logement senior choisir ?"
+  description: "Résidence senior ou EHPAD : découvrez les différences clés pour choisir le bon hébergement."
+  url: residence-senior-ou-ehpad
 ---
 
 Lorsqu’on avance en âge, il devient essentiel de réfléchir à son avenir, notamment en matière de **logement pour personnes âgées**. Deux solutions sont souvent envisagées : la **résidence senior** et l’**EHPAD**. Bien qu'elles aient un but similaire, à savoir offrir un cadre de vie adapté aux seniors, elles diffèrent sur de nombreux aspects essentiels. Dans cet article, nous allons explorer en détail les différences entre résidence senior et EHPAD, afin de vous aider à faire un choix éclairé.

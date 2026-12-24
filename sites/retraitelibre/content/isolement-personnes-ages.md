@@ -1,11 +1,13 @@
 ---
 title: "Lutter contre l’isolement des personnes âgées : conseils et solutions pour rester connecté"
-seoTitle: "Lutter contre l’isolement des seniors : conseils et solutions pratiques"
-description: "Découvrez nos conseils pour maintenir le lien social, rompre la solitude et profiter pleinement de la vie en restant actif et entouré à tout âge."
 category: "profiter"
 date: 2026-01-13
 image: "../photos/isolement-personnes-ages.jpg"
 imageAlt: "Personnes âgées discutant et souriant autour d’une boisson"
+meta:
+  title: "Lutter contre l’isolement des seniors : conseils et solutions pratiques"
+  description: "Découvrez nos conseils pour maintenir le lien social, rompre la solitude et profiter pleinement de la vie en restant actif et entouré à tout âge."
+  url: isolement-personnes-ages
 ---
 
 La vie sociale est essentielle à tous les âges, mais elle prend une importance particulière à mesure que l’on vieillit. L’isolement peut avoir un impact réel sur le bien-être physique et mental des seniors. Heureusement, il existe de nombreuses solutions pour maintenir le lien social et préserver sa qualité de vie.

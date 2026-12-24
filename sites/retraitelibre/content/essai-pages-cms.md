@@ -1,15 +1,17 @@
 ---
 title: Essai Pages CMS
-seoTitle: Essai Pages CMS
-description: >-
-  Un article de test pour vérifier l'éditeur, la photo et la programmation du
-  site.
 category: amenager
 section: changer-de-logement
 date: 2027-01-15
 brouillon: false
 image: ../photos/aides-amenagement-domicile.jpg
 imageAlt: une phrase courte
+meta:
+  title: Essai Pages CMS
+  description: >-
+    Un article de test pour vérifier l'éditeur, la photo et la programmation du
+    site.
+  url: essai-pages-cms
 ---
 # test
 

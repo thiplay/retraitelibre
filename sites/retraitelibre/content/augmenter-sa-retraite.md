@@ -1,11 +1,13 @@
 ---
 title: "Comment optimiser vos revenus à la retraite"
-seoTitle: "Comment augmenter sa retraite"
-description: "Découvrez des stratégies efficaces pour augmenter votre retraite et profiter pleinement de votre temps libre. Améliorez vos revenus avec nos conseils pratiques."
 category: "epargner"
 date: 2025-07-25
 image: "../photos/augmenter-sa-retraite.jpg"
 imageAlt: "Femme âgée lisant à la table de sa cuisine, une canne à la main"
+meta:
+  title: "Comment augmenter sa retraite"
+  description: "Découvrez des stratégies efficaces pour augmenter votre retraite et profiter pleinement de votre temps libre. Améliorez vos revenus avec nos conseils pratiques."
+  url: augmenter-sa-retraite
 ---
 
 Prendre sa retraite ne signifie pas forcément renoncer à l’augmentation de ses revenus. Que ce soit par anticipation, par l’optimisation de votre patrimoine ou par des activités adaptées, plusieurs stratégies permettent d’améliorer votre niveau de vie. Voici des solutions concrètes pour compléter votre pension et profiter pleinement de cette nouvelle étape de vie.

@@ -25,5 +25,5 @@ export function sections(rubrique: string, tous: Article[]) {
 }
 /** Découpe en pages : [{ n, items }], toujours au moins une page. */
 export const decouper = <T>(l: T[], par = site.pagination.page) => Array.from({ length: Math.max(1, Math.ceil(l.length / par)) }, (_, i) => ({ n: i + 1, items: l.slice(i * par, (i + 1) * par) }));
-export const dateFr = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const dateFr = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
 export const minutes = (a: Article) => Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 200));

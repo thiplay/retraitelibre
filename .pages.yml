@@ -17,9 +17,9 @@ content:
     type: collection
     path: sites/retraitelibre/content
     subfolders: false
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"
+    create:
+      label: Nouvel article
     operations:
       rename: false
       delete: false
@@ -35,25 +35,32 @@ content:
         - title
       search:
         - title
-        - description
       default:
         sort: date
         order: desc
     fields:
       - name: title
-        label: Titre
+        label: Titre H1
         type: string
         required: true
-      - name: seoTitle
-        label: Titre pour Google
+      - name: image
+        label: Image à la une
+        type: image
+        required: true
+        options:
+          media: photos-retraitelibre
+      - name: imageAlt
+        label: Description de l’image
         type: string
         required: true
-        description: 65 signes au maximum. Différent pour chaque article.
-      - name: description
-        label: Résumé
-        type: text
+        description: "Ce que l’on voit, en une phrase. Exemple : « Couple de dos face à la mer »."
+      - name: body
+        label: Contenu
+        type: rich-text
         required: true
-        description: De 70 à 160 signes. Affiché dans Google et en tête de certaines listes.
+        description: "Titres : H2 pour les grandes parties, H3 pour les sous-parties."
+        options:
+          media: photos-retraitelibre
       - name: category
         label: Rubrique
         type: select
@@ -73,7 +80,7 @@ content:
       - name: section
         label: Section
         type: select
-        description: Choisir une section de la même rubrique.
+        description: À choisir dans la même rubrique.
         options:
           values:
             - value: augmenter-ses-revenus
@@ -103,31 +110,42 @@ content:
             - value: changer-de-logement
               label: "Aménager : Changer de logement"
       - name: date
-        label: Date de publication
+        label: Date et heure de publication
         type: date
         required: true
-        description: "Une date future programme l’article : il sort ce jour-là, le matin."
+        description: "Dans le futur : l’article est programmé et sort tout seul. Heure de Paris."
+        options:
+          time: true
+          timezone: Europe/Paris
+          format: yyyy-MM-dd'T'HH:mm:ssXXX
       - name: brouillon
-        label: Brouillon (caché sur le site)
+        label: Brouillon
         type: boolean
         default: false
-      - name: image
-        label: Photo
-        type: image
+        description: "Activé : l’article reste caché, même après sa date."
+      - name: meta
+        label: Méta éléments
+        type: object
         required: true
-        options:
-          media: photos-retraitelibre
-      - name: imageAlt
-        label: Description de la photo
-        type: string
-        required: true
-        description: Ce que l’on voit, en une phrase, pour les personnes qui ne voient pas l’image.
-      - name: body
-        label: Texte
-        type: rich-text
-        description: Commencer les grandes parties par un titre de niveau 2.
-        options:
-          media: photos-retraitelibre
+        collapsible:
+          collapsed: false
+        fields:
+          - name: title
+            label: Title
+            type: string
+            description: "Titre affiché dans Google. 65 signes au maximum. Vide : reprend le titre H1."
+          - name: description
+            label: Meta description
+            type: text
+            required: true
+            description: Texte affiché sous le titre dans Google. De 70 à 160 signes.
+          - name: url
+            label: URL
+            type: string
+            pattern:
+              regex: ^[a-z0-9-]*$
+              message: Minuscules sans accent, chiffres et tirets seulement.
+            description: "Fin de l’adresse, après www.retraitelibre.fr/blog/. Vide : créée à partir du titre. Ne plus la changer une fois l’article en ligne."
 settings:
   content:
     merge: true

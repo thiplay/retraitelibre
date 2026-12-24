@@ -1,11 +1,13 @@
 ---
 title: "Voyager sereinement à la retraite"
-seoTitle: "Voyager sereinement à la retraite"
-description: "Voyager après 65 ans, c’est possible et épanouissant : conseils, destinations et astuces pour des vacances sereines, adaptées et sans stress."
 category: "profiter"
 date: 2026-01-13
 image: "../photos/voyager-apres-65-ans.jpg"
 imageAlt: "Amis attablés à une terrasse au bord de la mer"
+meta:
+  title: "Voyager sereinement à la retraite"
+  description: "Voyager après 65 ans, c’est possible et épanouissant : conseils, destinations et astuces pour des vacances sereines, adaptées et sans stress."
+  url: voyager-apres-65-ans
 ---
 
 Caser entre deux obligations : c’est le moment idéal pour voyager à son rythme, selon ses envies, et pourquoi pas découvrir des lieux rêvés depuis longtemps. Mais bien voyager après 65 ans, ça ne s’improvise pas. Il s’agit de concilier plaisir, confort, sécurité… et une bonne dose de sérénité.  

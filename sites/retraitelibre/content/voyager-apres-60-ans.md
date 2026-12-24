@@ -1,11 +1,13 @@
 ---
 title: "Voyager sereinement après 60 ans : conseils et destinations pour un voyage inoubliable"
-seoTitle: "Voyager après 60 ans : Guide complet"
-description: "Voyager sereinement après 60 ans : conseils pratiques sur les destinations, la préparation, la sécurité, la santé et les équipements pour des vacances réussies."
 category: "profiter"
 date: 2026-01-13
 image: "../photos/voyager-apres-60-ans.jpg"
 imageAlt: "Train rouge longeant un lac de montagne turquoise"
+meta:
+  title: "Voyager après 60 ans : Guide complet"
+  description: "Voyager sereinement après 60 ans : conseils pratiques sur les destinations, la préparation, la sécurité, la santé et les équipements pour des vacances réussies."
+  url: voyager-apres-60-ans
 ---
 
 **Voyager après 60 ans** est une expérience unique qui permet de découvrir de nouveaux horizons tout en profitant pleinement de son temps libre. C’est l’occasion de s’offrir des moments de détente, de culture, et parfois de relever de nouveaux défis. Cependant, pour que chaque séjour soit une réussite, il est essentiel de bien le préparer, de choisir les bonnes destinations et de prendre des précautions en matière de santé et de sécurité. Voici un guide complet pour vous accompagner dans vos aventures, afin de voyager sereinement après 60 ans.

@@ -1,11 +1,13 @@
 ---
 title: "Prêt immobilier après 70 ans : nos conseils pour réussir"
-seoTitle: "Prêt immobilier après 70 ans : conseils clés"
-description: "Découvrez nos conseils pour obtenir un prêt immobilier après 70 ans. Profitez de votre retraite tout en réalisant vos projets immobiliers."
 category: "investissement"
 date: 2025-07-25
 image: "../photos/pret-immobilier-apres-70-ans.jpg"
 imageAlt: "Maison en pierre à la façade couverte de fleurs violettes"
+meta:
+  title: "Prêt immobilier après 70 ans : conseils clés"
+  description: "Découvrez nos conseils pour obtenir un prêt immobilier après 70 ans. Profitez de votre retraite tout en réalisant vos projets immobiliers."
+  url: pret-immobilier-apres-70-ans
 ---
 
 Avoir plus de 70 ans ne signifie pas renoncer à vos projets immobiliers. De nombreux seniors souhaitent encore investir dans la pierre : achat d'une nouvelle résidence principale, d'une maison de vacances, ou même d'un bien locatif. Si les conditions d'emprunt sont plus strictes avec l'âge, il existe des solutions adaptées pour les retraités. Voici un guide complet pour emprunter sereinement après 70 ans.

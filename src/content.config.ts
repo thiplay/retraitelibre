@@ -8,7 +8,7 @@ const vide = (v: unknown) => { const x = Array.isArray(v) ? v.filter((i) => i !=
 const facultatif = <T extends z.ZodType>(t: T) => z.preprocess(vide, t.optional());
 const auteurs = defineCollection({
   loader: glob({ pattern: '*.yml', base: `./sites/${import.meta.env.SITE_SLUG}/auteurs`, generateId: ({ entry }) => entry.replace(/\.yml$/, '') }),
-  schema: ({ image }) => z.object({ nom: z.string(), fonction: facultatif(z.string()), bio: facultatif(z.string()), photo: facultatif(image()) }),
+  schema: ({ image }) => z.object({ nom: z.string(), fonction: facultatif(z.string()), bio: facultatif(z.string()), photo: facultatif(image()), principal: z.boolean().nullish().transform((b) => !!b) }),
 });
 const articles = defineCollection({
   loader: glob({ pattern: '*.md', base: `./sites/${import.meta.env.SITE_SLUG}/content`, generateId: ({ entry, data }) => adresse(entry, data) }),

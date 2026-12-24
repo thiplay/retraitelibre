@@ -223,6 +223,7 @@ content:
       fields:
         - nom
         - fonction
+        - principal
       primary: nom
       sort:
         - nom
@@ -247,6 +248,11 @@ content:
         type: image
         options:
           media: photos-retraitelibre
+      - name: principal
+        label: Rédacteur principal
+        type: boolean
+        default: false
+        description: "Activé : la personne apparaît dans l’encart de la page « Qui sommes-nous ? »."
 settings:
   content:
     merge: true

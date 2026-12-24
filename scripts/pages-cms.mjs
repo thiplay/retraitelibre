@@ -46,12 +46,13 @@ const config = {
     name: `auteurs-${s}`, label: `Auteurs ${x.nom}`, type: 'collection', path: `sites/${s}/auteurs`, subfolders: false, format: 'yaml', filename: '{primary}.yml',
     create: { label: 'Nouvel auteur' },
     operations: { rename: false, delete: false }, // un article peut y être relié
-    view: { fields: ['nom', 'fonction'], primary: 'nom', sort: ['nom'], search: ['nom'] },
+    view: { fields: ['nom', 'fonction', 'principal'], primary: 'nom', sort: ['nom'], search: ['nom'] },
     fields: [
       { name: 'nom', label: 'Nom', type: 'string', required: true, description: 'Une vraie personne, qui a donné son accord.' },
       { name: 'fonction', label: 'Fonction', type: 'string', description: 'Exemple : « Conseillère en gestion de patrimoine ».' },
       { name: 'bio', label: 'Présentation', type: 'text', description: 'Une ou deux phrases, affichées à la fin de ses articles.' },
       { name: 'photo', label: 'Photo', type: 'image', options: { media: `photos-${s}` } },
+      { name: 'principal', label: 'Rédacteur principal', type: 'boolean', default: false, description: 'Activé : la personne apparaît dans l’encart de la page « Qui sommes-nous ? ».' },
     ],
   }]),
   settings: { content: { merge: true }, commit: { identity: 'user' } }, // merge : garde les champs absents du formulaire (faq, sources…)

@@ -1,0 +1,21 @@
+---
+// Rédacteurs principaux : fiches cochées « principal » dans auteurs/, ceux qui ont le plus de guides en ligne d'abord.
+// Rien ne s'affiche si aucune fiche n'est cochée. Lien vers la fiche dès le premier guide en ligne (avant, la page n'existe pas).
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { articlesPublies } from '../data/site';
+const tous = await articlesPublies();
+const equipe = (await getCollection('auteurs')).filter((a) => a.data.principal).map((a) => ({ ...a, nombre: tous.filter((x) => x.data.auteur === a.id).length })).sort((a, b) => b.nombre - a.nombre || a.data.nom.localeCompare(b.data.nom, 'fr'));
+---
+{equipe.length > 0 && <section><h2>Qui écrit nos guides ?</h2><ul>{equipe.map(({ id, data: d, nombre }) => <li>
+  {d.photo ? <Image src={d.photo} alt="" width={176} height={176} fit="cover" loading="lazy" /> : <span class="initiale" aria-hidden="true">{d.nom[0]}</span>}
+  <div><h3>{nombre ? <a href={`/auteur/${id}`}>{d.nom}</a> : d.nom}</h3>{d.fonction && <p class="fonction">{d.fonction}</p>}{d.bio && <p>{d.bio}</p>}{nombre > 0 && <p class="voir" aria-hidden="true">{nombre > 1 ? `Voir ses ${nombre} guides` : 'Voir son guide'}</p>}</div>
+</li>)}</ul></section>}
+<style>
+section{margin-block:2.75rem}ul{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+li{position:relative;display:flex;gap:1.25rem;align-items:flex-start;padding:1.3rem 1.4rem;background:var(--brume);border-radius:var(--r)}
+img,.initiale{width:88px;height:88px;border-radius:50%;flex:none}.initiale{display:grid;place-items:center;background:#fff;font:700 2rem var(--titre)}
+h3{font-size:1.25rem;margin:0 0 .2rem}h3 a{color:var(--encre);text-decoration:none}/* Toute la carte est cliquable. */h3 a::after{content:'';position:absolute;inset:0;border-radius:var(--r)}
+p{margin:.3rem 0 0}.fonction{font-weight:700;margin:0}.voir{color:var(--lien);text-decoration:underline;margin-top:.6rem}
+@media(max-width:480px){li{gap:1rem;padding:1.1rem}img,.initiale{width:64px;height:64px}}
+</style>

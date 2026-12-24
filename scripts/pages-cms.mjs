@@ -6,7 +6,7 @@ const volet = (name, label, fields) => ({ name, label, type: 'object', required:
 const champs = (s, x) => [
   { name: 'title', label: 'Titre H1', type: 'string', required: true },
   volet('image', 'Image à la une', [
-    { name: 'photo', label: 'Photo', type: 'image', required: true, options: { media: `photos-${s}` } },
+    { name: 'photo', label: 'Photo', type: 'image', required: true, description: 'Format paysage, 1 200 pixels de large ou plus, 10 Mo au maximum. Le site la recadre et la compresse tout seul.', options: { media: `photos-${s}` } },
     { name: 'alt', label: 'Description de l’image', type: 'string', required: true, description: 'Ce que l’on voit, en une phrase. Exemple : « Couple de dos face à la mer ».' },
   ]),
   { name: 'essentiel', label: 'L’essentiel', type: 'string', list: true, description: 'Facultatif. 3 à 5 réponses courtes, affichées en encadré avant le contenu.' },
@@ -29,7 +29,7 @@ const champs = (s, x) => [
   volet('meta', 'Méta éléments', [
     // Pas de compteur dans Pages CMS : la longueur est contrôlée à l'enregistrement.
     { name: 'title', label: 'Title', type: 'string', pattern: { regex: '^.{0,65}$', message: 'Title trop long : 65 caractères au maximum, espaces compris.' }, description: 'Titre affiché dans Google. 65 caractères au maximum. Vide : reprend le titre H1.' },
-    { name: 'description', label: 'Meta description', type: 'text', required: true, pattern: { regex: '^[\\s\\S]{70,160}$', message: 'La meta description doit faire de 70 à 160 caractères, espaces compris.' }, description: 'Texte affiché sous le titre dans Google. De 70 à 160 caractères.' },
+    { name: 'description', label: 'Meta description', type: 'text', pattern: { regex: '^[\\s\\S]{0,160}$', message: 'Meta description trop longue : 160 caractères au maximum, espaces compris.' }, description: 'Facultatif. Texte affiché sous le titre dans Google. 160 caractères au maximum. Vide : Google choisit un extrait de l’article.' },
     { name: 'url', label: 'URL', type: 'string', pattern: { regex: '^[a-z0-9-]*$', message: 'Minuscules sans accent, chiffres et tirets seulement.' }, description: `Fin de l’adresse, après ${x.url.replace('https://', '')}/blog/. Vide : créée à partir du titre. Ne plus la changer une fois l’article en ligne.` },
   ]),
 ];

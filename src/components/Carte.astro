@@ -5,10 +5,10 @@ interface Props { a: Article; rubrique?: boolean; seule?: boolean; tot?: boolean
 const { a, rubrique = true, seule = false, tot = false, niveau: H = 'h3' } = Astro.props;
 const r = RUBRIQUES[a.data.category];
 ---
-<article class:list={['carte', { seule }]} style={`--c:${r.couleur}`} data-rubrique={a.data.category} data-texte={(a.data.title + ' ' + a.data.description).toLowerCase()}>
+<article class:list={['carte', { seule }]} style={`--c:${r.couleur}`} data-rubrique={a.data.category} data-texte={(a.data.title + ' ' + (a.data.description ?? '')).toLowerCase()}>
   <Image src={a.data.image} alt="" widths={[360, 640]} sizes="(max-width:700px) calc(100vw - 2.5rem), 360px" width={640} height={427} fit="cover" quality={60} loading={tot ? 'eager' : 'lazy'} />
   <div class="texte"><div class="bas">{rubrique && <span class="puce">{r.nom}</span>}<span class="meta">{minutes(a)} min de lecture</span></div>
-  <H><a href={`/blog/${a.id}`}>{a.data.title}</a></H>{seule && <p>{a.data.description}</p>}</div>
+  <H><a href={`/blog/${a.id}`}>{a.data.title}</a></H>{seule && a.data.description && <p>{a.data.description}</p>}</div>
 </article>
 <style>
 .carte{position:relative}.carte img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}

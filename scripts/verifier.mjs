@@ -21,9 +21,9 @@ for (const a of A) {
   if (A.some((b) => b !== a && b.id === a.id)) err.push(`${a.id} : deux articles ont la même URL`);
   if (!dehors(a) && /\[[^\]]+\](?!\()/.test(a.body)) err.push(`${a.id} : info entre crochets à compléter, ou passer brouillon: true`);
   for (const [, u] of a.body.matchAll(/\]\((\/[^)#\s]*)/g)) if (!ok.has(u)) (dehors(a) ? al : err).push(`${a.id} : lien interne vers une page absente ${u}`);
-  for (const k in vus) { const t = a.v(k); if (vus[k][t]) err.push(`${a.id} : même ${k} que ${vus[k][t]}`); vus[k][t] = a.id; }
+  for (const k in vus) { const t = a.v(k); if (!t) continue; if (vus[k][t]) err.push(`${a.id} : même ${k} que ${vus[k][t]}`); vus[k][t] = a.id; }
   if (a.v('seoTitle').length > 65) al.push(`${a.id} : titre Google long (${a.v('seoTitle').length} caractères)`);
-  if (a.v('description').length > 160 || a.v('description').length < 70) al.push(`${a.id} : description de ${a.v('description').length} caractères (viser 70 à 160)`);
+  if (a.v('description') && (a.v('description').length > 160 || a.v('description').length < 70)) al.push(`${a.id} : description de ${a.v('description').length} caractères (viser 70 à 160)`);
   if (!a.v('imageAlt')) al.push(`${a.id} : imageAlt vide`);
   const y = [...(a.v('title') + a.v('seoTitle')).matchAll(/20\d\d/g)].find(([x]) => +x < an); if (y) al.push(`${a.id} : année ${y[0]} dans le titre`);
 }

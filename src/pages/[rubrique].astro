@@ -15,7 +15,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name:
   <div class="tete"><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span>/</span>{r.nom}</nav><h1>{r.question}</h1><p class="intro">{r.intro}</p>
     {groupes.length > 1 && <nav class="acces" aria-label="Aller à un sujet">{groupes.map((g, i) => <a href={`#sujet-${i + 1}`}>{g.titre}</a>)}</nav>}</div></div>
   <div class="w">
-    {une && <article class="une"><Image src={une.data.image} alt="" widths={[480, 640, 800]} sizes="(max-width:600px) calc(100vw - 2.5rem), 300px" width={800} height={533} fit="cover" loading="eager" fetchpriority="high" quality={60} /><div><p class="puce">Pour commencer</p><h2><a href={`/blog/${une.id}`}>{une.data.title}</a></h2><p>{une.data.description}</p><p class="meta">{minutes(une)} min de lecture</p></div></article>}
+    {une && <article class="une"><Image src={une.data.image} alt="" widths={[480, 640, 800]} sizes="(max-width:600px) calc(100vw - 2.5rem), 300px" width={800} height={533} fit="cover" loading="eager" fetchpriority="high" quality={60} /><div><p class="puce">Pour commencer</p><h2><a href={`/blog/${une.id}`}>{une.data.title}</a></h2>{une.data.description && <p>{une.data.description}</p>}<p class="meta">{minutes(une)} min de lecture</p></div></article>}
     {groupes.map((g, i) => <section class="groupe" id={`sujet-${i + 1}`}><h2>{g.titre}</h2><div><div class="grille">{g.visibles.slice(0, SITE.pagination.section).map((a) => <Carte a={a} rubrique={false} seule={g.visibles.length === 1} />)}</div>{g.page && <p class="plus"><a class="btn clair" href={`/${rubrique}/${g.id}`}>Voir les {g.items.length} guides <span class="cache-txt">« {g.titre} »</span></a></p>}</div></section>)}
   </div>
 </div>

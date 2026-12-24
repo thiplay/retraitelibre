@@ -53,6 +53,7 @@ content:
             label: Photo
             type: image
             required: true
+            description: Format paysage, 1 200 pixels de large ou plus, 10 Mo au maximum. Le site la recadre et la compresse tout seul.
             options:
               media: photos-retraitelibre
           - name: alt
@@ -195,11 +196,10 @@ content:
           - name: description
             label: Meta description
             type: text
-            required: true
             pattern:
-              regex: ^[\s\S]{70,160}$
-              message: La meta description doit faire de 70 à 160 caractères, espaces compris.
-            description: Texte affiché sous le titre dans Google. De 70 à 160 caractères.
+              regex: ^[\s\S]{0,160}$
+              message: "Meta description trop longue : 160 caractères au maximum, espaces compris."
+            description: "Facultatif. Texte affiché sous le titre dans Google. 160 caractères au maximum. Vide : Google choisit un extrait de l’article."
           - name: url
             label: URL
             type: string

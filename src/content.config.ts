@@ -27,7 +27,7 @@ const articles = defineCollection({
         auteur: facultatif(z.string()), // nom d'un fichier de auteurs/ ; vide : la rédaction
         brouillon: z.boolean().nullish().transform((b) => !!b),
       }),
-      meta: z.object({ title: z.string().nullish(), description: z.string(), url: z.string().nullish() }), // title vide : titre de l'article ; url vide : nom du fichier
+      meta: z.object({ title: z.string().nullish(), description: facultatif(z.string()), url: z.string().nullish() }), // title vide : titre de l'article ; description vide : pas de balise, Google choisit un extrait ; url vide : nom du fichier
       partenaire: z.string().optional(), // article sponsorisé : mention affichée
       offre: z.object({ titre: z.string(), texte: z.string(), bouton: z.string(), url: z.url() }).optional(), // lien rémunéré, toujours signalé
       essentiel: facultatif(z.array(z.string())),

@@ -1,8 +1,10 @@
 ---
 title: Essai 2 Sécurité à la maison
 image:
-  photo: ../photos/aides-amenagement-domicile.jpg
+  photo: ../photos/capture-d-ecran-2026-10-25-170655.png
   alt: Sécurité à la maison
+essentiel: []
+faq: []
 classement:
   category: epargner
   section: augmenter-ses-revenus

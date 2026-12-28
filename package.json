@@ -12,7 +12,8 @@
     "build": "node scripts/verifier.mjs && astro build",
     "preview": "astro preview",
     "nouveau-site": "node scripts/nouveau-site.mjs",
-    "cms": "node scripts/pages-cms.mjs"
+    "cms": "node scripts/pages-cms.mjs",
+    "relecture": "node relecture/local.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

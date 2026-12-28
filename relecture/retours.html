@@ -1,0 +1,34 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Retours | {{NOM}}</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eef6f8;color:#14323d;font:17px/1.55 system-ui,sans-serif}main{width:min(52rem,100% - 2rem);margin:2rem auto 5rem}h1{margin:0;font-size:1.9rem;line-height:1.2}h2{margin:2rem 0 .7rem;font-size:1.2rem;overflow-wrap:anywhere}a{color:#0b5f78}
+.outils{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}button{min-height:44px;padding:0 1.1rem;border:2px solid #14323d;border-radius:99px;background:#fff;color:inherit;font:700 1rem system-ui,sans-serif;cursor:pointer}button[aria-pressed=true]{background:#14323d;color:#fff}:focus-visible{outline:3px solid #0b5f78;outline-offset:3px}
+article{margin-bottom:.7rem;padding:1.1rem 1.25rem;background:#fff;border-radius:14px}article.ok{opacity:.7}.info{margin:0;color:#48616a;font-size:.95rem}.info b{color:#14323d}.texte{margin:.5rem 0;white-space:pre-wrap;overflow-wrap:anywhere}.cite{margin:0;padding-left:.8rem;border-left:4px solid #ffd45c;color:#48616a;font-size:.95rem;overflow-wrap:anywhere}.bas{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;margin-top:.7rem}label,.bas a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}input{width:22px;height:22px;accent-color:#14323d}.bas button{margin-left:auto;border-width:1px;font-weight:400}iframe{display:block;width:100%;aspect-ratio:16/9;margin:.7rem 0;border:0;border-radius:10px;background:#eef6f8}#etat{min-height:1.6em;font-weight:700}
+</style></head><body><main><h1>Retours sur {{NOM}}</h1><p id="compte"></p>
+<div class="outils"><button data-f="non" aria-pressed="true">À traiter</button><button data-f="oui" aria-pressed="false">Traités</button><button data-f="tous" aria-pressed="false">Tous</button><button id="copier">Copier la liste</button></div><p id="etat" role="status"></p><div id="liste"></div></main>
+<script>
+  const $ = (q) => document.querySelector(q), el = (t, p = {}, ...e) => { const n = Object.assign(document.createElement(t), p); n.append(...e); return n; };
+  let tous = [], filtre = 'non';
+  const montre = () => tous.filter((r) => filtre === 'tous' || !!r.traite === (filtre === 'oui'));
+  const appareil = (r) => r.largeur ? (r.largeur < 700 ? 'téléphone' : r.largeur < 1100 ? 'tablette ou petite fenêtre' : 'ordinateur') + ` (${r.largeur} px)` : '';
+  const lieu = (r) => r.ancre ? (r.extrait ? `Sur : « ${r.extrait} »` : 'Sur un endroit sans texte') : 'Sur toute la page';
+  const dit = (t) => { $('#etat').textContent = t; };
+  async function appel(m, c = '', d) { const r = await fetch('/_relecture/api' + c, { method: m, headers: d ? { 'content-type': 'application/json' } : {}, body: d && JSON.stringify(d) }), j = await r.json(); if (!r.ok) throw new Error(j.erreur); return j; }
+  function dessiner() {
+    const n = tous.filter((r) => !r.traite).length; $('#compte').textContent = tous.length ? `${tous.length} commentaire${tous.length > 1 ? 's' : ''}, dont ${n} à traiter.` : 'Aucun commentaire pour le moment.';
+    document.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === filtre));
+    const L = $('#liste'); L.replaceChildren(); let page = null;
+    for (const r of montre()) {
+      if (r.page !== page) { page = r.page; L.append(el('h2', { textContent: page === '/' ? 'Page d’accueil' : page })); }
+      const c = el('input', { type: 'checkbox', checked: !!r.traite }), s = el('button', { type: 'button', textContent: 'Supprimer' });
+      c.addEventListener('change', async () => { try { await appel('PATCH', '/' + r.id, { traite: c.checked }); r.traite = c.checked ? 1 : 0; dit(`Commentaire ${r.id} ${c.checked ? 'traité' : 'remis à traiter'}.`); dessiner(); } catch (x) { c.checked = !c.checked; dit(x.message || 'Changement non enregistré. Réessayez.'); } });
+      s.addEventListener('click', async () => { if (!confirm(`Supprimer définitivement le commentaire ${r.id} ?`)) return; try { await appel('DELETE', '/' + r.id, {}); tous = tous.filter((y) => y !== r); dit(`Commentaire ${r.id} supprimé.`); dessiner(); } catch (x) { dit(x.message || 'Suppression non enregistrée. Réessayez.'); } });
+      L.append(el('article', { className: r.traite ? 'ok' : '' }, el('p', { className: 'info' }, el('b', { textContent: `${r.id}. ${r.prenom}` }), `, le ${new Date(r.cree).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}${appareil(r) ? `, ${appareil(r)}` : ''}`), ...(r.texte ? [el('p', { className: 'texte', textContent: r.texte })] : []), ...(r.video ? [el('iframe', { src: r.video.replace('/share/', '/embed/'), title: `Vidéo du commentaire ${r.id}`, loading: 'lazy', allow: 'fullscreen' }), el('p', { className: 'info' }, el('a', { href: r.video, target: '_blank', rel: 'noopener', textContent: 'Ouvrir la vidéo dans Loom' }))] : []), el('p', { className: 'cite', textContent: lieu(r) }), el('div', { className: 'bas' }, el('label', {}, c, 'Traité'), el('a', { href: `${r.page}#retour-${r.id}`, textContent: 'Voir sur la page' }), s)));
+    }
+    if (tous.length && !L.children.length) L.append(el('p', { textContent: 'Rien dans cette liste.' }));
+  }
+  document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { filtre = b.dataset.f; dit(''); dessiner(); }));
+  $('#copier').addEventListener('click', async () => {
+    const t = montre().map((r) => `${r.id}. Page ${r.page}, ${r.prenom}, ${appareil(r)}\n${lieu(r)}\n${[r.texte, r.video && `Vidéo : ${r.video}`].filter(Boolean).join('\n')}`).join('\n\n'); if (!t) return dit('Rien à copier.');
+    try { await navigator.clipboard.writeText(t); dit('Liste copiée.'); } catch { dit('Copie refusée par le navigateur.'); }
+  });
+  appel('GET').then((d) => { tous = d.retours; dessiner(); }).catch((x) => dit(x.message || 'Liste indisponible. Rechargez la page.'));
+</script></body></html>

@@ -2,10 +2,12 @@
 // Mise en ligne : npx wrangler deploy -c wrangler.relecture.jsonc
 // Deux secrets à créer dans Cloudflare : ACCES_CODE (pour le client) et RETOURS_CODE (pour nous). Sans eux, rien ne s'affiche.
 {
-  "name": "retraitelibre-test",
+  "name": "retraitelibre", // projet du compte Cloudflare de test ; le site final ira sur le compte du client
   "main": "relecture/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": [] }, // pas de publication programmée sur la version test
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "404-page", "html_handling": "drop-trailing-slash" },
   // Les commentaires sont gardés dans une petite base SQLite créée avec le Worker : rien à préparer.
   "durable_objects": { "bindings": [{ "name": "RETOURS", "class_name": "Retours" }] },

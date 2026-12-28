@@ -5,7 +5,10 @@ export class Retours {
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS retours (id INTEGER PRIMARY KEY, page TEXT NOT NULL, prenom TEXT NOT NULL, texte TEXT NOT NULL, ancre TEXT, extrait TEXT, x REAL, y REAL, largeur INTEGER, video TEXT, cle TEXT NOT NULL, cree TEXT NOT NULL, traite INTEGER NOT NULL DEFAULT 0, supprime INTEGER NOT NULL DEFAULT 0)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS essais (qui TEXT NOT NULL, t INTEGER NOT NULL)`);
+    this.menage();
   }
+  // Plus aucun commentaire : la numérotation repart à 1.
+  menage() { this.sql.exec('DELETE FROM retours WHERE NOT EXISTS (SELECT 1 FROM retours WHERE supprime = 0)'); }
   async fetch(req) { const { op, ...d } = await req.json(); return Response.json(this[`op_${op}`](d) ?? null); }
   lignes(q, ...v) { return this.sql.exec(q, ...v).toArray(); }
 
@@ -24,6 +27,10 @@ export class Retours {
     return { id, cle };
   }
   op_traite({ id, traite }) { return this.lignes('UPDATE retours SET traite = ? WHERE id = ? AND supprime = 0 RETURNING id', traite ? 1 : 0, id).length > 0; }
-  // La ligne reste, vidée de son contenu : le numéro d'un commentaire ne sert jamais deux fois.
-  op_supprime({ id, cle, proprio }) { return this.lignes(`UPDATE retours SET supprime = 1, prenom = '', texte = '', extrait = NULL, video = NULL WHERE id = ? AND supprime = 0 AND (? = 1 OR cle = ?) RETURNING id`, id, proprio ? 1 : 0, cle ?? '').length > 0; }
+  // La ligne reste, vidée de son contenu : un numéro ne sert pas deux fois tant qu'il reste des commentaires.
+  op_supprime({ id, cle, proprio }) {
+    const fait = this.lignes(`UPDATE retours SET supprime = 1, prenom = '', texte = '', extrait = NULL, video = NULL WHERE id = ? AND supprime = 0 AND (? = 1 OR cle = ?) RETURNING id`, id, proprio ? 1 : 0, cle ?? '').length > 0;
+    if (fait) this.menage();
+    return fait;
+  }
 }
